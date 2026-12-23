@@ -1,0 +1,1186 @@
+{
+ "updated": "2026-12-23",
+ "districts": {
+  "kentro": {
+   "range": "c",
+   "belt": "city",
+   "reg": "k1",
+   "regWide": true
+  },
+  "aristotelous": {
+   "range": "c",
+   "belt": "city",
+   "reg": "k1",
+   "regWide": true
+  },
+  "ladadika": {
+   "range": "c",
+   "belt": "city",
+   "reg": "k1",
+   "regWide": true
+  },
+  "ano-poli": {
+   "belt": "city",
+   "reg": "k3",
+   "regWide": true
+  },
+  "vardaris": {
+   "belt": "city",
+   "reg": "k2",
+   "regWide": true
+  },
+  "rotonda": {
+   "range": "c",
+   "belt": "city",
+   "reg": "k1",
+   "regWide": true
+  },
+  "navarinou": {
+   "range": "c",
+   "belt": "city",
+   "reg": "k1",
+   "regWide": true
+  },
+  "toumba": {
+   "range": "t",
+   "belt": "city",
+   "reg": "k4",
+   "regWide": true
+  },
+  "charilaou": {
+   "range": "t",
+   "belt": "city",
+   "reg": "k5",
+   "regWide": true
+  },
+  "triandria": {
+   "belt": "city",
+   "reg": "triandria",
+   "regWide": false
+  },
+  "depo": {
+   "belt": "city",
+   "reg": "k5",
+   "regWide": true
+  },
+  "faliro": {
+   "belt": "city",
+   "reg": "k5",
+   "regWide": true
+  },
+  "kalamaria": {
+   "range": "k",
+   "belt": "east",
+   "reg": "kalamaria",
+   "regWide": false
+  },
+  "nea-krini": {
+   "range": "k",
+   "belt": "east",
+   "reg": "kalamaria",
+   "regWide": true
+  },
+  "aretsou": {
+   "range": "k",
+   "belt": "east",
+   "reg": "kalamaria",
+   "regWide": true
+  },
+  "evosmos": {
+   "range": "e",
+   "belt": "west",
+   "reg": "evosmos",
+   "regWide": false
+  },
+  "kordelio": {
+   "belt": "west",
+   "reg": "kordelio",
+   "regWide": false
+  },
+  "stavroupoli": {
+   "range": "e",
+   "belt": "west",
+   "reg": "stavroupoli",
+   "regWide": false
+  },
+  "ampelokipoi": {
+   "belt": "west",
+   "reg": "ampelokipoi",
+   "regWide": false
+  },
+  "menemeni": {
+   "belt": "west",
+   "reg": "menemeni",
+   "regWide": false
+  },
+  "neapoli": {
+   "belt": "west",
+   "reg": "neapoli",
+   "regWide": false
+  },
+  "sykies": {
+   "belt": "west",
+   "reg": "sykies",
+   "regWide": false
+  },
+  "polichni": {
+   "belt": "west",
+   "reg": "polichni",
+   "regWide": false
+  },
+  "oraiokastro": {
+   "reg": "oraiokastro",
+   "regWide": false
+  },
+  "pylaia": {
+   "range": "p",
+   "belt": "east",
+   "reg": "pylaia",
+   "regWide": false
+  },
+  "panorama": {
+   "range": "p",
+   "belt": "east",
+   "reg": "panorama",
+   "regWide": false
+  },
+  "thermi": {
+   "reg": "thermi",
+   "regWide": false
+  },
+  "triadi": {
+   "reg": "thermi-all",
+   "regWide": true
+  },
+  "neo-rysio": {
+   "reg": "thermi-all",
+   "regWide": true
+  },
+  "kardia": {
+   "reg": "mikra",
+   "regWide": true
+  },
+  "peraia": {
+   "reg": "peraia",
+   "regWide": false
+  },
+  "nei-epivates": {
+   "reg": "nei-epivates",
+   "regWide": false
+  },
+  "agia-triada": {
+   "reg": "agia-triada",
+   "regWide": false
+  },
+  "epanomi": {
+   "reg": "epanomi",
+   "regWide": false
+  }
+ },
+ "ranges": {
+  "items": {
+   "c": {
+    "new": [
+     4200,
+     5500
+    ],
+    "old": [
+     2300,
+     3200
+    ],
+    "rnew": [
+     14,
+     18
+    ],
+    "rold": [
+     10,
+     12.5
+    ]
+   },
+   "k": {
+    "new": [
+     3500,
+     4800
+    ],
+    "old": [
+     2100,
+     2600
+    ],
+    "rnew": [
+     11.5,
+     14.5
+    ],
+    "rold": [
+     8.5,
+     10.5
+    ]
+   },
+   "t": {
+    "new": [
+     2800,
+     3600
+    ],
+    "old": [
+     1700,
+     2200
+    ],
+    "rnew": [
+     10,
+     12
+    ],
+    "rold": [
+     7.5,
+     9
+    ]
+   },
+   "e": {
+    "new": [
+     1900,
+     2400
+    ],
+    "old": [
+     1200,
+     1500
+    ],
+    "rnew": [
+     7,
+     8.5
+    ],
+    "rold": [
+     5.5,
+     6.5
+    ]
+   },
+   "p": {
+    "new": [
+     3200,
+     4200
+    ],
+    "old": [
+     1900,
+     2400
+    ],
+    "rnew": [
+     11,
+     13
+    ],
+    "rold": [
+     8,
+     9.5
+    ]
+   }
+  },
+  "period": "2026-07",
+  "source": "VALUES / eMakedonia",
+  "url": "https://www.emakedonia.gr/thessaloniki-kaysonas-sta-akinita-me-anases-drosias-sto-vathos-pinakes-me-times-ana-periochi"
+ },
+ "deals": {
+  "items": {
+   "city": [
+    3763,
+    2713
+   ],
+   "west": [
+    2107,
+    1306
+   ],
+   "east": [
+    2800,
+    1840
+   ]
+  },
+  "period": "2025",
+  "source": "REMAX Ελλάς / eMakedonia",
+  "url": "https://www.emakedonia.gr/thessaloniki-fotia-ta-neodmita-se-ano-poli-toympa-oi-pio-oikonomikes-perioches"
+ },
+ "str": {
+  "adr": 88,
+  "occ": 37.4,
+  "year": 9449,
+  "n": 3502,
+  "period": "2025-12 – 2026-11",
+  "source": "AirROI",
+  "url": "https://www.airroi.com/airbnb-data/greece/central-macedonia/thessaloniki"
+ },
+ "registry": {
+  "updated": "2026-12-24",
+  "from": "2024-12-02",
+  "to": "2026-12-01",
+  "url": "https://webapps.gsis.gr/dsae2/trxregistry/",
+  "items": {
+   "k1": {
+    "name": "1η Κοινότητα Θεσσαλονίκης",
+    "all": [
+     1809,
+     383
+    ],
+    "mid": [
+     1210,
+     2500
+    ],
+    "new": null,
+    "old": [
+     1709,
+     353
+    ],
+    "raw": null
+   },
+   "k2": {
+    "name": "2η Κοινότητα Θεσσαλονίκης",
+    "all": [
+     1321,
+     184
+    ],
+    "mid": [
+     890,
+     2070
+    ],
+    "new": [
+     2262,
+     10
+    ],
+    "old": [
+     1035,
+     117
+    ],
+    "raw": [
+     2713,
+     40
+    ]
+   },
+   "k3": {
+    "name": "3η Κοινότητα Θεσσαλονίκης",
+    "all": [
+     1212,
+     49
+    ],
+    "mid": [
+     831,
+     1846
+    ],
+    "new": null,
+    "old": [
+     1212,
+     35
+    ],
+    "raw": null
+   },
+   "k4": {
+    "name": "4η Κοινότητα Θεσσαλονίκης",
+    "all": [
+     1686,
+     222
+    ],
+    "mid": [
+     1234,
+     2231
+    ],
+    "new": null,
+    "old": [
+     1584,
+     184
+    ],
+    "raw": null
+   },
+   "k5": {
+    "name": "5η Κοινότητα Θεσσαλονίκης",
+    "all": [
+     1668,
+     727
+    ],
+    "mid": [
+     1187,
+     2167
+    ],
+    "new": [
+     1923,
+     13
+    ],
+    "old": [
+     1641,
+     673
+    ],
+    "raw": [
+     2748,
+     11
+    ]
+   },
+   "triandria": {
+    "name": "Τριανδρία",
+    "all": [
+     1457,
+     41
+    ],
+    "mid": [
+     1131,
+     1724
+    ],
+    "new": null,
+    "old": [
+     1369,
+     39
+    ],
+    "raw": null
+   },
+   "kalamaria": {
+    "name": "Δήμος Καλαμαριάς",
+    "all": [
+     1986,
+     286
+    ],
+    "mid": [
+     1429,
+     2536
+    ],
+    "new": null,
+    "old": [
+     1881,
+     215
+    ],
+    "raw": null
+   },
+   "evosmos": {
+    "name": "Εύοσμος",
+    "all": [
+     1567,
+     225
+    ],
+    "mid": [
+     1081,
+     1914
+    ],
+    "new": [
+     1730,
+     11
+    ],
+    "old": [
+     1593,
+     101
+    ],
+    "raw": [
+     1256,
+     12
+    ]
+   },
+   "kordelio": {
+    "name": "Ελευθέριο - Κορδελιό",
+    "all": [
+     1082,
+     57
+    ],
+    "mid": [
+     822,
+     1444
+    ],
+    "new": null,
+    "old": [
+     1064,
+     35
+    ],
+    "raw": null
+   },
+   "stavroupoli": {
+    "name": "Σταυρούπολη",
+    "all": [
+     1163,
+     147
+    ],
+    "mid": [
+     848,
+     1430
+    ],
+    "new": null,
+    "old": [
+     1132,
+     107
+    ],
+    "raw": null
+   },
+   "ampelokipoi": {
+    "name": "Αμπελόκηποι",
+    "all": [
+     1002,
+     180
+    ],
+    "mid": [
+     670,
+     1404
+    ],
+    "new": null,
+    "old": [
+     943,
+     149
+    ],
+    "raw": null
+   },
+   "menemeni": {
+    "name": "Μενεμένη",
+    "all": [
+     1074,
+     56
+    ],
+    "mid": [
+     796,
+     1429
+    ],
+    "new": null,
+    "old": [
+     882,
+     33
+    ],
+    "raw": null
+   },
+   "neapoli": {
+    "name": "Νεάπολη",
+    "all": [
+     1111,
+     143
+    ],
+    "mid": [
+     833,
+     1385
+    ],
+    "new": null,
+    "old": [
+     1111,
+     137
+    ],
+    "raw": null
+   },
+   "sykies": {
+    "name": "Συκιές",
+    "all": [
+     1069,
+     136
+    ],
+    "mid": [
+     814,
+     1556
+    ],
+    "new": null,
+    "old": [
+     1000,
+     111
+    ],
+    "raw": null
+   },
+   "polichni": {
+    "name": "Πολίχνη",
+    "all": [
+     1155,
+     77
+    ],
+    "mid": [
+     846,
+     1671
+    ],
+    "new": null,
+    "old": [
+     1016,
+     53
+    ],
+    "raw": null
+   },
+   "oraiokastro": {
+    "name": "Ωραιόκαστρο",
+    "all": [
+     1265,
+     55
+    ],
+    "mid": [
+     946,
+     1569
+    ],
+    "new": null,
+    "old": [
+     1222,
+     23
+    ],
+    "raw": null
+   },
+   "pylaia": {
+    "name": "Πυλαία",
+    "all": [
+     1771,
+     71
+    ],
+    "mid": [
+     1398,
+     2386
+    ],
+    "new": null,
+    "old": [
+     1786,
+     22
+    ],
+    "raw": null
+   },
+   "panorama": {
+    "name": "Πανόραμα",
+    "all": [
+     1641,
+     45
+    ],
+    "mid": [
+     1209,
+     2049
+    ],
+    "new": null,
+    "old": [
+     1239,
+     26
+    ],
+    "raw": null
+   },
+   "thermi": {
+    "name": "Θέρμη",
+    "all": [
+     1980,
+     120
+    ],
+    "mid": [
+     1513,
+     2235
+    ],
+    "new": [
+     2000,
+     21
+    ],
+    "old": [
+     1356,
+     15
+    ],
+    "raw": [
+     2029,
+     77
+    ]
+   },
+   "thermi-all": {
+    "name": "Δημοτική Ενότητα Θέρμης",
+    "all": [
+     1871,
+     140
+    ],
+    "mid": [
+     1356,
+     2222
+    ],
+    "new": [
+     1980,
+     22
+    ],
+    "old": [
+     1328,
+     21
+    ],
+    "raw": [
+     2029,
+     77
+    ]
+   },
+   "mikra": {
+    "name": "Δημοτική Ενότητα Μίκρας",
+    "all": [
+     1146,
+     28
+    ],
+    "mid": [
+     803,
+     1360
+    ],
+    "new": null,
+    "old": null,
+    "raw": null
+   },
+   "peraia": {
+    "name": "Περαία",
+    "all": [
+     2029,
+     110
+    ],
+    "mid": [
+     1254,
+     2434
+    ],
+    "new": null,
+    "old": [
+     2112,
+     82
+    ],
+    "raw": null
+   },
+   "nei-epivates": {
+    "name": "Νέοι Επιβάτες",
+    "all": [
+     1578,
+     27
+    ],
+    "mid": [
+     792,
+     2000
+    ],
+    "new": null,
+    "old": [
+     1224,
+     16
+    ],
+    "raw": null
+   },
+   "agia-triada": {
+    "name": "Αγία Τριάδα",
+    "all": [
+     1631,
+     23
+    ],
+    "mid": [
+     1200,
+     2289
+    ],
+    "new": null,
+    "old": [
+     1471,
+     14
+    ],
+    "raw": null
+   },
+   "epanomi": {
+    "name": "Επανομή",
+    "all": [
+     1154,
+     28
+    ],
+    "mid": [
+     732,
+     1375
+    ],
+    "new": null,
+    "old": null,
+    "raw": null
+   }
+  }
+ },
+ "local": {
+  "updated": "2026-12-24",
+  "from": "2025-12-24",
+  "sources": {
+   "viestate.gr": 106
+  },
+  "items": {
+   "kentro": {
+    "sale": null,
+    "rent": [
+     9.2,
+     1
+    ],
+    "shell": null,
+    "fin": null,
+    "cond": {}
+   },
+   "pylaia": {
+    "sale": [
+     3644,
+     9
+    ],
+    "rent": [
+     7.9,
+     1
+    ],
+    "shell": null,
+    "fin": [
+     3174,
+     4
+    ],
+    "cond": {
+     "ready": [
+      3593,
+      2
+     ],
+     "newfin": [
+      3087,
+      2
+     ],
+     "uc": [
+      4019,
+      5
+     ]
+    }
+   },
+   "thermi": {
+    "sale": [
+     2852,
+     36
+    ],
+    "rent": null,
+    "shell": [
+     2623,
+     7
+    ],
+    "fin": [
+     2752,
+     4
+    ],
+    "cond": {
+     "shell": [
+      2623,
+      7
+     ],
+     "ready": [
+      2752,
+      2
+     ],
+     "renov": [
+      2099,
+      1
+     ],
+     "newfin": [
+      4571,
+      1
+     ],
+     "uc": [
+      2836,
+      16
+     ]
+    }
+   },
+   "nei-epivates": {
+    "sale": [
+     4706,
+     10
+    ],
+    "rent": null,
+    "shell": null,
+    "fin": [
+     4874,
+     6
+    ],
+    "cond": {
+     "newfin": [
+      4874,
+      6
+     ],
+     "uc": [
+      3500,
+      1
+     ]
+    }
+   },
+   "kalamaria": {
+    "sale": [
+     4068,
+     15
+    ],
+    "rent": [
+     8.3,
+     2
+    ],
+    "shell": [
+     4182,
+     5
+    ],
+    "fin": [
+     4522,
+     5
+    ],
+    "cond": {
+     "reno": [
+      2657,
+      1
+     ],
+     "shell": [
+      4183,
+      4
+     ],
+     "ready": [
+      4588,
+      4
+     ],
+     "renov": [
+      2461,
+      1
+     ],
+     "uc": [
+      3731,
+      3
+     ]
+    }
+   },
+   "peraia": {
+    "sale": [
+     3305,
+     4
+    ],
+    "rent": null,
+    "shell": null,
+    "fin": [
+     3210,
+     1
+    ],
+    "cond": {
+     "ready": [
+      3210,
+      1
+     ],
+     "uc": [
+      3400,
+      3
+     ]
+    }
+   },
+   "panorama": {
+    "sale": [
+     3620,
+     10
+    ],
+    "rent": [
+     20.0,
+     1
+    ],
+    "shell": null,
+    "fin": [
+     3642,
+     7
+    ],
+    "cond": {
+     "ready": [
+      3000,
+      1
+     ],
+     "newfin": [
+      3801,
+      6
+     ],
+     "uc": [
+      3307,
+      3
+     ]
+    }
+   },
+   "nea-krini": {
+    "sale": [
+     4509,
+     2
+    ],
+    "rent": null,
+    "shell": null,
+    "fin": [
+     4018,
+     1
+    ],
+    "cond": {
+     "newfin": [
+      4018,
+      1
+     ],
+     "uc": [
+      5000,
+      1
+     ]
+    }
+   },
+   "charilaou": {
+    "sale": [
+     3434,
+     2
+    ],
+    "rent": null,
+    "shell": null,
+    "fin": [
+     3434,
+     2
+    ],
+    "cond": {
+     "ready": [
+      3500,
+      1
+     ],
+     "renov": [
+      3367,
+      1
+     ]
+    }
+   },
+   "navarinou": {
+    "sale": [
+     761,
+     1
+    ],
+    "rent": null,
+    "shell": null,
+    "fin": [
+     761,
+     1
+    ],
+    "cond": {
+     "renov": [
+      761,
+      1
+     ]
+    }
+   },
+   "aretsou": {
+    "sale": [
+     3500,
+     1
+    ],
+    "rent": null,
+    "shell": null,
+    "fin": [
+     3500,
+     1
+    ],
+    "cond": {
+     "ready": [
+      3500,
+      1
+     ]
+    }
+   },
+   "kardia": {
+    "sale": null,
+    "rent": [
+     5.8,
+     1
+    ],
+    "shell": null,
+    "fin": null,
+    "cond": {}
+   },
+   "depo": {
+    "sale": [
+     3488,
+     1
+    ],
+    "rent": [
+     11.9,
+     1
+    ],
+    "shell": null,
+    "fin": [
+     3488,
+     1
+    ],
+    "cond": {
+     "renov": [
+      3488,
+      1
+     ]
+    }
+   },
+   "sykies": {
+    "sale": [
+     2500,
+     1
+    ],
+    "rent": null,
+    "shell": null,
+    "fin": [
+     2500,
+     1
+    ],
+    "cond": {
+     "renov": [
+      2500,
+      1
+     ]
+    }
+   },
+   "aristotelous": {
+    "sale": [
+     5778,
+     1
+    ],
+    "rent": null,
+    "shell": null,
+    "fin": [
+     5778,
+     1
+    ],
+    "cond": {
+     "renov": [
+      5778,
+      1
+     ]
+    }
+   },
+   "ampelokipoi": {
+    "sale": [
+     3510,
+     2
+    ],
+    "rent": null,
+    "shell": null,
+    "fin": [
+     3510,
+     2
+    ],
+    "cond": {
+     "renov": [
+      3510,
+      2
+     ]
+    }
+   },
+   "vardaris": {
+    "sale": [
+     3675,
+     2
+    ],
+    "rent": null,
+    "shell": [
+     4003,
+     1
+    ],
+    "fin": [
+     3347,
+     1
+    ],
+    "cond": {
+     "shell": [
+      4003,
+      1
+     ],
+     "renov": [
+      3347,
+      1
+     ]
+    }
+   },
+   "rotonda": {
+    "sale": [
+     3333,
+     1
+    ],
+    "rent": null,
+    "shell": null,
+    "fin": [
+     3333,
+     1
+    ],
+    "cond": {
+     "renov": [
+      3333,
+      1
+     ]
+    }
+   },
+   "faliro": {
+    "sale": [
+     2639,
+     1
+    ],
+    "rent": null,
+    "shell": null,
+    "fin": [
+     2639,
+     1
+    ],
+    "cond": {
+     "renov": [
+      2639,
+      1
+     ]
+    }
+   }
+  }
+ }
+}
