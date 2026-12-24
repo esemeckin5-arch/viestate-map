@@ -7,6 +7,8 @@ window.VIMAP_CONFIG = {
   // Подложка с улицами. Можно заменить на MapTiler/Mapbox с ключом. '' = только встроенная схема.
   tiles: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
   tilesAttribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
+  // Подпись источника у цен предложений: 'link' = имя и ссылка, 'name' = имя, 'off' = не показывать.
+  askCredit: 'off',
   // Официальная выгрузка объектов города (формат в README). Пусто = слой не показывается.
   cityFeed: ''
 };
