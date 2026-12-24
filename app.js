@@ -22,7 +22,7 @@ deals:'Цены реальных сделок',dealsBelt:{city:'муниципа
 str:'Посуточная аренда',strCity:'По городу в целом, не по району',adr:'Средняя цена за ночь',occ:'Загрузка',yr:'Доход в год на объект',
 pros:'Плюсы',cons:'Минусы',dist:'Расстояния по прямой',dc:'До центра',ds:'До моря',da:'До аэропорта',dm:'Ближайшее метро',
 infra:'Инфраструктура в районе',i:{metro:'Станции метро',bus:'Остановки автобусов',school:'Школы',kinder:'Детские сады',uni:'Вузы и кампусы',clinic:'Больницы и клиники',shop:'Супермаркеты',park:'Парки, га'},
-objs:'Объекты в районе',noObj:'Сейчас у агентства нет объектов в этом районе.',allAg:'Все объекты Vi.Estate',showOn:'Показать на карте',
+objs:'Объекты в районе',noObj:'Сейчас у агентства нет объектов в этом районе.',hideP:'Свернуть панель',showP:'Открыть панель',allAg:'Все объекты Vi.Estate',showOn:'Показать на карте',
 calc:'Калькулятор',m2:'Площадь, м²',buy:'Покупка',rentM:'Аренда в месяц',
 ak:{t:'Цены предложений, аренда и рост',y:'Ориентиры на',g:'рост',to:'к',ck:'сверено',m:'методика и первоисточники описаны на карте автора',cT:'Оценка по состоянию',no:'Нужен ремонт',reno:'С ремонтом',neu:'Новостройка или полная реконструкция',cN:'Расчётная оценка: средняя цена района с поправкой на состояние, не данные о продажах',rm:'Аренда, €/м² в мес.',ry:'Аренда в год',est:'оценка по соседним районам',near:'рост по соседней зоне',yT:'Доходность, расчёт',yN:'Аренда за год к средней цене предложений, до налогов и расходов. Наш расчёт',vs:'Объекты Vi.Estate, продажа',vr:'Объекты Vi.Estate, аренда',av:'Средняя цена предложений',mid:'На карте аренда показана по середине диапазона',avs:'средняя цена'},offer:'Цены предложений, не сделок',zone:'Зона',wide:'Отдельной цифры для района нет, показана более широкая зона',upd:'обновлено',src:'Источник',
 addC:'Добавить к сравнению',rmC:'Убрать из сравнения',cmp:'Сравнить',cmpT:'Сравнение районов',cmpN:'Выбрано районов',cmpMax:'Можно сравнить до 4 районов',close:'Закрыть',back:'К списку районов',
@@ -46,7 +46,7 @@ deals:'Τιμές πραγματικών συναλλαγών',dealsBelt:{city:'
 str:'Βραχυχρόνια μίσθωση',strCity:'Για όλη την πόλη, όχι για την περιοχή',adr:'Μέση τιμή διανυκτέρευσης',occ:'Πληρότητα',yr:'Ετήσιο έσοδο ανά ακίνητο',
 pros:'Πλεονεκτήματα',cons:'Μειονεκτήματα',dist:'Αποστάσεις σε ευθεία',dc:'Από το κέντρο',ds:'Από τη θάλασσα',da:'Από το αεροδρόμιο',dm:'Κοντινότερο μετρό',
 infra:'Υποδομές στην περιοχή',i:{metro:'Σταθμοί μετρό',bus:'Στάσεις λεωφορείων',school:'Σχολεία',kinder:'Νηπιαγωγεία',uni:'Πανεπιστημιακές μονάδες',clinic:'Νοσοκομεία και κλινικές',shop:'Σούπερ μάρκετ',park:'Πάρκα, εκτάρια'},
-objs:'Ακίνητα στην περιοχή',noObj:'Το γραφείο δεν έχει τώρα ακίνητα σε αυτή την περιοχή.',allAg:'Όλα τα ακίνητα Vi.Estate',showOn:'Προβολή στον χάρτη',
+objs:'Ακίνητα στην περιοχή',noObj:'Το γραφείο δεν έχει τώρα ακίνητα σε αυτή την περιοχή.',hideP:'Απόκρυψη πίνακα',showP:'Εμφάνιση πίνακα',allAg:'Όλα τα ακίνητα Vi.Estate',showOn:'Προβολή στον χάρτη',
 calc:'Υπολογισμός',m2:'Εμβαδόν, τ.μ.',buy:'Αγορά',rentM:'Ενοίκιο ανά μήνα',
 ak:{t:'Ζητούμενες τιμές, ενοίκια και μεταβολή',y:'Ενδεικτικές τιμές',g:'μεταβολή',to:'έναντι',ck:'έλεγχος',m:'η μέθοδος και οι αρχικές πηγές αναφέρονται στον χάρτη της δημιουργού',cT:'Εκτίμηση ανά κατάσταση',no:'Χρήζει ανακαίνισης',reno:'Ανακαινισμένο',neu:'Νεόδμητο ή πλήρης ανακατασκευή',cN:'Υπολογιστική εκτίμηση: μέση τιμή της περιοχής προσαρμοσμένη στην κατάσταση, όχι στοιχεία πωλήσεων',rm:'Ενοίκιο, €/τ.μ. τον μήνα',ry:'Ενοίκιο ανά έτος',est:'εκτίμηση από γειτονικές περιοχές',near:'μεταβολή γειτονικής ζώνης',yT:'Απόδοση, υπολογισμός',yN:'Ετήσιο ενοίκιο προς τη μέση ζητούμενη τιμή, προ φόρων και εξόδων. Δικός μας υπολογισμός',vs:'Ακίνητα Vi.Estate, πώληση',vr:'Ακίνητα Vi.Estate, ενοικίαση',av:'Μέση ζητούμενη τιμή',mid:'Στον χάρτη το ενοίκιο εμφανίζεται στο μέσο του εύρους',avs:'μέση τιμή'},offer:'Ζητούμενες τιμές, όχι συναλλαγών',zone:'Ζώνη',wide:'Δεν υπάρχει ξεχωριστή τιμή για την περιοχή, εμφανίζεται ευρύτερη ζώνη',upd:'ενημέρωση',src:'Πηγή',
 addC:'Προσθήκη στη σύγκριση',rmC:'Αφαίρεση από τη σύγκριση',cmp:'Σύγκριση',cmpT:'Σύγκριση περιοχών',cmpN:'Επιλεγμένες περιοχές',cmpMax:'Έως 4 περιοχές',close:'Κλείσιμο',back:'Στη λίστα περιοχών',
@@ -70,7 +70,7 @@ deals:'Actual sale prices',dealsBelt:{city:'Municipality of Thessaloniki',west:'
 str:'Short lets',strCity:'Citywide, not for this district',adr:'Average nightly rate',occ:'Occupancy',yr:'Yearly revenue per listing',
 pros:'Pros',cons:'Cons',dist:'Straight-line distances',dc:'To the centre',ds:'To the sea',da:'To the airport',dm:'Nearest metro',
 infra:'Amenities in the district',i:{metro:'Metro stations',bus:'Bus stops',school:'Schools',kinder:'Kindergartens',uni:'University sites',clinic:'Hospitals and clinics',shop:'Supermarkets',park:'Parks, hectares'},
-objs:'Properties in the district',noObj:'The agency has no properties here right now.',allAg:'All Vi.Estate properties',showOn:'Show on map',
+objs:'Properties in the district',noObj:'The agency has no properties here right now.',hideP:'Hide panel',showP:'Show panel',allAg:'All Vi.Estate properties',showOn:'Show on map',
 calc:'Calculator',m2:'Area, m²',buy:'Purchase',rentM:'Monthly rent',
 ak:{t:'Asking prices, rents and change',y:'Benchmarks for',g:'change',to:'vs',ck:'checked',m:'method and primary sources are described on the author’s map',cT:'Estimate by condition',no:'Needs renovation',reno:'Renovated',neu:'New build or full reconstruction',cN:'Calculated estimate: the district average adjusted for condition, not sales data',rm:'Rent, €/m² per month',ry:'Rent per year',est:'estimated from nearby districts',near:'change for the nearest zone',yT:'Yield, calculated',yN:'Annual rent against the average asking price, before tax and costs. Our calculation',vs:'Vi.Estate listings, sale',vr:'Vi.Estate listings, rent',av:'Average asking price',mid:'The map uses the middle of the rent range',avs:'average price'},offer:'Asking prices, not sale prices',zone:'Zone',wide:'No separate figure for this district; a wider zone is shown',upd:'updated',src:'Source',
 addC:'Add to comparison',rmC:'Remove from comparison',cmp:'Compare',cmpT:'District comparison',cmpN:'Districts selected',cmpMax:'Up to 4 districts',close:'Close',back:'Back to districts',
@@ -79,7 +79,7 @@ types:{flat:'Apartment',maisonette:'Maisonette',villa:'Villa',house:'House',stud
 state:'Condition',market:'Market',prim:'New',sec:'Resale',rooms:'Bedrooms from',found:'Properties',ask:'–',bnd:'Boundary',bs:{mun:'Municipality of Thessaloniki planning unit, Gazette 199/D/2024',part:'Based on planning units and communities; the line with the neighbouring district is approximate',elstat:'Community boundary, ELSTAT 2021',osm:'OpenStreetMap, no official boundary exists',approx:'Approximate, along streets; no official boundary exists',hand:'Edited manually'},mo:'/month',bd:'bed',fl:'floor',approx:'Location is approximate',open:'Open listing',thess:'Thessaloniki',halk:'Halkidiki',region:'Where',
 price:'Price',noGeo:'without a map point',km:'km',perN:'€ a night',err:'Map data failed to load. Please refresh.',opened:'open since',photo:'Photo',approxB:'Boundaries: Municipality of Thessaloniki, ELSTAT 2021, OpenStreetMap. Districts without an official boundary are marked in their card.',less3:'No data: fewer than 3 properties',less:'under',more:'over'}};
 var t=function(){return I[lang]};
-var RAMP=['#fbebb0','#f9cf4a','#f0913a','#d8433b','#a4478f','#552a80'],NOD='#d3d7da';
+var RAMP=['#f8e8c3','#c7e2cf','#85cbc3','#4ca9ae','#227995','#154c6e'],NOD='#d3d7da';
 var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})};
 var loc=function(){return{ru:'ru-RU',el:'el-GR',en:'en-GB'}[lang]};
@@ -148,8 +148,8 @@ function mObj(o){
 
 /* каркас */
 function shell(){
- $('#app').innerHTML='<div class="top"></div><div class="mapwrap"><div id="map"></div><div class="legend"></div><div class="cmpwrap"></div></div><div class="side" tabindex="-1"></div><dialog></dialog>';
- $('#app').dataset.mode=S.mode;$('.mapwrap').addEventListener('click',onAct);$('.top').addEventListener('click',onAct);$('.side').addEventListener('click',onAct);$('dialog').addEventListener('click',function(e){if(e.target===this)this.close();else onAct(e)});
+ $('#app').innerHTML='<div class="top"></div><div class="mapwrap"><div id="map"></div><div class="legend"></div><div class="cmpwrap"></div></div><div class="panel"><button class="tab" data-a="panel" aria-controls="side"></button><div class="side" id="side" tabindex="-1"></div></div><dialog></dialog>';
+ $('#app').dataset.mode=S.mode;$('.mapwrap').addEventListener('click',onAct);$('.top').addEventListener('click',onAct);$('.panel').addEventListener('click',onAct);$('dialog').addEventListener('click',function(e){if(e.target===this)this.close();else onAct(e)});
  $('.side').addEventListener('input',onInput);
 }
 function top(){
@@ -159,6 +159,7 @@ function top(){
 function onAct(e){
  var b=e.target.closest('[data-a]');if(!b)return;var a=b.dataset.a,v=b.dataset.v;
  if(a==='mode')setMode(v);
+ else if(a==='panel')panel(off());
  else if(a==='lang'){lang=v;render()}
  else if(a==='kind'){if(S.mode==='city')S.deal=S.metric=v;else{S.deal=S.deal===v?'':v;S.metric=S.deal||'sale'}if(S.metric==='rent'&&S.ready==='uc')S.ready='';S.maxP=0;S.limit=30;render()}
  else if(a==='ready'){S.ready=S.ready===v?'':v;S.limit=30;render()}
@@ -189,8 +190,18 @@ function onInput(e){
 }
 function rangeTxt(k){var v=S[k];return v?eur(v,k==='maxRent'?1:0):t().any}
 function setMode(m){S.mode=m;S.d='';S.limit=30;if(map)map.closePopup();render();m==='city'?fit():fitObj()}
+/* телефон: закладка сворачивает панель, карта занимает весь экран. Панель едет поверх карты, размер карты меняется один раз */
+var panT;
+function off(){return $('#app').dataset.panel==='off'}
+function tabTxt(){var b=$('.tab'),o=!off();b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',b.title=o?t().hideP:t().showP)}
+function panel(open,then){
+ var a=$('#app'),end=function(){delete a.dataset.panel;map.invalidateSize({pan:false});then&&then()};clearTimeout(panT);
+ if(!open){a.dataset.panel='off';map.invalidateSize({pan:false})}
+ else{a.dataset.panel='in';window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches?end():panT=setTimeout(end,240)}
+ tabTxt();
+}
 function hash(){var h=new URLSearchParams();h.set('mode',S.mode);if(S.d)h.set('d',S.d);h.set('lang',lang);try{history.replaceState(null,'','#'+h)}catch(e){}}
-function pick(id){S.d=DB.by[id]?id:'';if(S.d&&S.mode!=='city'){S.mode='city'}render();$('.side').scrollTop=0;if(S.d)map.fitBounds(dl[id].getBounds(),{padding:[40,40],maxZoom:15,animate:false});else fit()}
+function pick(id){S.d=DB.by[id]?id:'';if(S.d&&S.mode!=='city'){S.mode='city'}render();$('.side').scrollTop=0;var go=function(){if(S.d)map.fitBounds(dl[id].getBounds(),{padding:[40,40],maxZoom:15,animate:false});else fit()};S.d&&off()&&$('.tab').offsetWidth?panel(true,go):go()}
 
 /* панель */
 function range(k,label,max,step,min){var v=S[k]||max;return'<label class="w"><span class="lbl">'+label+': <b id="o_'+k+'">'+rangeTxt(k)+'</b></span><input type="range" data-k="'+k+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+v+'"></label>'}
@@ -318,42 +329,85 @@ function world(a){
 var FILL=[['land','#f0ede6'],['wood','#dfe7d6'],['park','#d0e2c9'],['beach','#f3e6bf'],['lake','#96c2ff']],
  ROAD=[['r5','#fff',14,function(z){return z<15?1.1:2.6}],['r4','#fff',12.5,function(z){return z<14?1.2:3.4}],['r3','#fff',11,function(z){return z<12?.7:z<14?2:4}],['r2','#fff',10,function(z){return z<12?1:z<14?2.5:5}],['r1','#f3d08f',0,function(z){return z<12?2:z<14?3.5:6}]],WG={};
 function geo(k){return WG[k]||(WG[k]=(DB.basemap[k]||[]).map(world))}
-var Base=L.Canvas.extend({_draw:function(){
+/* Чёткие канвы (подложка, районы, метро) чуть больше экрана. Во время жеста их картинка только масштабируется,
+   и при отдалении или долгом сдвиге по краям было видно пустое море. Поэтому под ними лежит wide: одна канва
+   с тем же рисунком на несколько экранов вокруг, но менее чёткая. Она готовится в паузах, а не во время жеста. */
+var PAD=.3,WIDE=2.5,SEA='#96c2ff',RET=L.Browser.retina?2:1,CV=[],wide,wideT,still;
+var Live=L.Canvas.extend({
+ onAdd:function(m){if(!this._more)CV.push(this);L.Canvas.prototype.onAdd.call(this,m)},
+ _update:function(){if(!this._map._animatingZoom||!this._bounds)this.paint(PAD,RET)},
+ paint:function(pad,q){
+  var c=this._container,b,s;this.options.padding=pad;L.Renderer.prototype._update.call(this);b=this._bounds;s=b.getSize();
+  q=q||Math.min(RET,Math.sqrt(1e6/(s.x*s.y)));L.DomUtil.setPosition(c,b.min);
+  c.width=Math.round(q*s.x);c.height=Math.round(q*s.y);c.style.width=s.x+'px';c.style.height=s.y+'px';
+  this._ctx.scale(q,q);this._ctx.translate(-b.min.x,-b.min.y);this.fire('update');
+ }});
+/* какой запас нужен канве r, чтобы закрыть экран с центром c на масштабе z */
+function need(r,c,z){var s=map.getSize(),d=map.project(c,r._zoom).subtract(map.project(r._center,r._zoom));return Math.max(Math.abs(d.x)/s.x,Math.abs(d.y)/s.y)+(map.getZoomScale(r._zoom,z)-1)/2}
+function short(r,c,z){return need(r,c,z)>r.options.padding+.002}
+function busy(){return map._animatingZoom||map.touchZoom&&map.touchZoom._zooming||map.dragging&&map.dragging.moving()}
+function later(){clearTimeout(wideT);wideT=setTimeout(function(){if(wide&&!busy())wide.paint(WIDE)},220)}
+function live(e){
+ var c=map.getCenter(),z=map.getZoom();if(map._animatingZoom||!(e&&e.pinch)&&z!==base._zoom||!short(base,c,z))return;
+ if(short(wide,c,z))wide.paint(WIDE);
+ clearTimeout(still);still=setTimeout(function(){if(!map._animatingZoom&&short(base,map.getCenter(),map.getZoom()))CV.forEach(function(r){r._onZoomEnd();r.paint(PAD,RET)})},140);
+}
+function liveAnim(e){
+ var c=map.getCenter(),z=map.getZoom(),k=wide._container;if(e.zoom>=z||!short(wide,e.center,e.zoom))return;
+ k.style.transition='none';wide._center=c;wide._zoom=z;wide.paint(Math.max(WIDE,need(wide,e.center,e.zoom)+.02));k.getBoundingClientRect();k.style.transition='';wide._updateTransform(e.center,e.zoom);
+}
+var NORTH=world([4100000,0]).p[1];
+function ringW(r){var a=[],y=0,x=0;r.forEach(function(p){var u=Math.round(p[0]*1e5),v=Math.round(p[1]*1e5);a.push(u-y,v-x);y=u;x=v});return world(a)}
+var Base=Live.extend({_draw:function(){
  var m=this._map,b=this._bounds,c=this._ctx;if(!m||!b)return;
- var z=this._zoom,k=256*Math.pow(2,z),o=m.getPixelOrigin(),ox=o.x,oy=o.y,x0=(b.min.x+ox-8)/k,y0=(b.min.y+oy-8)/k,x1=(b.max.x+ox+8)/k,y1=(b.max.y+oy+8)/k;
+ var more=this._more,z=this._zoom,k=256*Math.pow(2,z),o=m.getPixelOrigin(),ox=o.x,oy=o.y,x0=(b.min.x+ox-8)/k,y0=(b.min.y+oy-8)/k,x1=(b.max.x+ox+8)/k,y1=(b.max.y+oy+8)/k;
  var path=function(g,close){
   var q=g.b,p=g.p,n=p.length,x,y,dx,dy;if(q[0]>x1||q[2]<x0||q[1]>y1||q[3]<y0)return 0;
   var lx=p[0]*k-ox,ly=p[1]*k-oy;c.moveTo(lx,ly);
   for(var i=2;i<n;i+=2){x=p[i]*k-ox;y=p[i+1]*k-oy;dx=x-lx;dy=y-ly;if(dx*dx+dy*dy<2.2&&i<n-2)continue;c.lineTo(x,y);lx=x;ly=y}
   if(close)c.closePath();return 1};
- c.lineCap=c.lineJoin='round';
+ c.lineCap=c.lineJoin='round';c.fillStyle=SEA;c.fillRect(b.min.x,b.min.y,b.max.x-b.min.x,b.max.y-b.min.y);
+ var N=NORTH*k-oy;if(N>b.min.y){c.fillStyle=FILL[0][1];c.fillRect(b.min.x,b.min.y,b.max.x-b.min.x,N-b.min.y)}
  FILL.forEach(function(f){c.beginPath();geo(f[0]).forEach(function(g){path(g,1)});c.fillStyle=f[1];c.fill('evenodd')});
- if(!G.tiles)ROAD.forEach(function(f){if(z<f[2])return;var a=geo(f[0]),n=0;c.strokeStyle=f[1];c.lineWidth=f[3](z);c.beginPath();for(var i=0;i<a.length;i++){n+=path(a[i]);if(n>300){c.stroke();c.beginPath();n=0}}c.stroke()});
+ if(!G.tiles)ROAD.forEach(function(f){if(z<f[2]||more&&f[2]>12)return;var a=geo(f[0]),n=0;c.strokeStyle=f[1];c.lineWidth=f[3](z);c.beginPath();for(var i=0;i<a.length;i++){n+=path(a[i]);if(n>300){c.stroke();c.beginPath();n=0}}c.stroke()});
+ if(more)more(c,path);
 }});
+var Wide=Base.extend({
+ _update:function(){if(this._bounds)later();else this.paint(PAD,.1)},
+ _reset:function(){this._postponeUpdatePaths=false;this._onZoom();later()},
+ _more:function(c,path){
+  if(S.mode!=='city'||!G.rd)return;
+  for(var o=G.rd._drawFirst;o;o=o.next){var l=o.layer,s=l.options;c.beginPath();if(!path(l.w||(l.w=ringW(s.ring)),1))continue;c.globalAlpha=s.fillOpacity;c.fillStyle=s.fillColor;c.fill();c.globalAlpha=s.opacity;c.strokeStyle=s.color;c.lineWidth=s.weight;c.stroke()}
+  c.globalAlpha=1;if(G.ml&&map.hasLayer(G.ml))G.ml.eachLayer(function(l){c.beginPath();path(l.w||(l.w=ringW(l.options.ring)));c.strokeStyle=l.options.color;c.lineWidth=l.options.weight;c.stroke()});
+ }});
 var HOVER=!window.matchMedia||matchMedia('(hover:hover)').matches;
 function init(){
- map=L.map('map',{zoomControl:false,minZoom:8,maxZoom:18,preferCanvas:true,zoomSnap:HOVER?.5:0,bounceAtZoomLimits:false,maxBounds:[[39.6,22],[41.2,24.6]],attributionControl:true});
+ map=L.map('map',{zoomControl:false,minZoom:8,maxZoom:18,preferCanvas:true,zoomSnap:HOVER?.5:0,bounceAtZoomLimits:false,maxBounds:BB,maxBoundsViscosity:1,attributionControl:true});
  map.attributionControl.setPrefix('');L.control.zoom({position:'bottomright'}).addTo(map);
- map.setView([40.6,22.95],11);
- [['base',150],['tiles',170],['dist',400],['poi',450],['lab',610]].forEach(function(p){map.createPane(p[0]).style.zIndex=p[1]});
- ['base','poi','lab'].forEach(function(p){map.getPane(p).style.pointerEvents='none'});
- base=new Base({pane:'base',padding:.3}).addTo(map);
+ map.setView([40.6,22.95],11);minZ();
+ [['wide',140],['base',150],['tiles',170],['dist',400],['poi',450],['lab',610]].forEach(function(p){map.createPane(p[0]).style.zIndex=p[1]});
+ ['wide','base','poi','lab'].forEach(function(p){map.getPane(p).style.pointerEvents='none'});
+ wide=new Wide({pane:'wide'}).addTo(map);base=new Base({pane:'base'}).addTo(map);
  map.attributionControl.addAttribution(C.tilesAttribution||'&copy; OpenStreetMap');map.attributionControl.addAttribution('Overture Maps');
  if(C.tiles&&/^http/.test(location.protocol)){var ok=0,tl=L.tileLayer(C.tiles,{pane:'tiles',className:'tiles',maxZoom:19,detectRetina:false,referrerPolicy:'strict-origin-when-cross-origin'});tl.on('tileload',function(){if(!ok++){G.tiles=true;base._redraw()}});var bad=0;tl.on('tileerror',function(){if(++bad>6&&!ok)map.removeLayer(tl)});tl.addTo(map)}
- var rd=L.canvas({pane:'dist',padding:.3}); /* одна канва на все районы */
+ var rd=G.rd=new Live({pane:'dist'}); /* одна канва на все районы */
  DB.districts.slice().sort(function(a,b){return area(b)-area(a)}).forEach(function(d){
-  var p=dl[d.id]=L.polygon(d.ring,{pane:'dist',renderer:rd,weight:1.5,color:'#fff'});
+  var p=dl[d.id]=L.polygon(d.ring,{pane:'dist',renderer:rd,ring:d.ring,weight:1.5,color:'#fff'});
   p.on('click',function(e){L.DomEvent.stop(e);pick(d.id)});
   if(HOVER)p.on('mouseover',function(){if(S.d!==d.id)p.setStyle({weight:3,color:'#191919'}).bringToFront()}).on('mouseout',paint);
   if(HOVER)p.bindTooltip(function(){return'<b>'+esc(d.name[lang])+'</b><br>'+ttl()+': '+fmt(val(d),d)+(askOn()&&CR!=='off'?'<br><small>'+t().src+': '+esc(DB.stats.asking.source)+'</small>':'')},{sticky:true});
   dlab[d.id]=L.marker(d.label,{pane:'lab',interactive:false,keyboard:false});
  });
  metroInit();pins=L.layerGroup().addTo(map);towns=L.layerGroup().addTo(map);
+ map.on('resize',function(){wide.paint(WIDE)}).on('move',live).on('zoomanim',liveAnim).on('moveend',function(){clearTimeout(still)});
  var raf;map.on('zoomend',function(){cancelAnimationFrame(raf);raf=requestAnimationFrame(function(){drawPins();labels();metro()})});
  (window.requestIdleCallback||function(f){setTimeout(f,900)})(function(){geo('r4');(window.requestIdleCallback||setTimeout)(function(){geo('r5')})});
  render();S.d&&S.mode==='city'?pick(S.d):S.mode==='city'?fit():fitObj();
- var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){map.invalidateSize()},120)});
+ var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){map.invalidateSize();minZ()},120)});
 }
+var BB=L.latLngBounds([39.2,21.4],[41.6,24.9]);
+/* дальше этого масштаба на экран попал бы край данных */
+function minZ(){map.setMinZoom(Math.max(8,map.getBoundsZoom(BB,true)))}
 function fit(){var a=DB.districts.filter(match);if(!a.length)return;if(!S.group&&!S.q){a=a.filter(function(d){return['lagkadas','chalastra','mygdonia','kallithea','sindos-kalochori','chortiatis-asvestochori','peraia','neoi-epivates'].indexOf(d.id)<0});if($('#map').clientWidth<600)a=a.filter(function(d){return['thermi','panorama','efkarpia','pefka'].indexOf(d.id)<0})}
  var b=L.latLngBounds([]);var all=!S.group&&!S.q;a.forEach(function(d){all&&area(d)>.0012?b.extend(d.label):b.extend(dl[d.id].getBounds())});map.fitBounds(b,{padding:[16,16],animate:false})}
 function fitObj(){var a=DB.listings.items.filter(function(o){return o.lat&&mObj(o)});if(a.length)map.fitBounds(L.latLngBounds(a.map(function(o){return[o.lat,o.lon]})),{paddingTopLeft:[40,40],paddingBottomRight:[40,56],maxZoom:15,animate:false})}
@@ -361,7 +415,7 @@ function paint(){
  DB.districts.forEach(function(d){var p=dl[d.id];if(S.mode!=='city'){map.removeLayer(p);return}if(!map.hasLayer(p))p.addTo(map);
   var m=match(d),s=S.d===d.id,c=S.cmp.indexOf(d.id)>=0;
   p.setStyle({fillColor:color(val(d)),fillOpacity:!m?.12:s?.4:.74,color:s||c?'#191919':'#fff',weight:s?3.5:c?2.5:1.5,opacity:m||s?1:.5,dashArray:c&&!s?'5 4':null});if(s||c)p.bringToFront()});
- labels();legend();
+ labels();legend();later();
 }
 function labels(){
  if(!map)return;var z=map.getZoom(),box=(S.pinBox||[]).slice();
@@ -404,8 +458,8 @@ function openMany(a,ll){L.popup({maxWidth:270,maxHeight:260,className:'many'}).s
 var MS=[[40.62628,22.96059,'Πανεπιστήμιο',2024],[40.6308,22.95419,'Σιντριβάνι',2024],[40.63469,22.94652,'Αγίας Σοφίας',2024],[40.63699,22.94213,'Βενιζέλου',2024],[40.64098,22.93445,'Δημοκρατίας',2024],[40.64396,22.92875,'Νέος Σιδηροδρομικός Σταθμός',2024],[40.61199,22.95734,'Φλέμινγκ',2024],[40.61583,22.96046,'Ευκλείδης',2024],[40.61971,22.96303,'Παπάφη',2024],[40.60621,22.95785,'Ανάληψη',2024],[40.60107,22.95853,'25ης Μαρτίου',2024],[40.59504,22.96068,'Βούλγαρη',2024],[40.59327,22.96886,'Νέα Ελβετία',2024],[40.59161,22.95713,'Νομαρχία',2026],[40.5784,22.95447,'Αρετσού',2026],[40.58472,22.95309,'Καλαμαριά',2026],[40.56761,22.96671,'Μίκρα',2026],[40.57194,22.96141,'Νέα Κρήνη',2026]];
 var ML=[['Νέος Σιδηροδρομικός Σταθμός','Δημοκρατίας','Βενιζέλου','Αγίας Σοφίας','Σιντριβάνι','Πανεπιστήμιο','Παπάφη','Ευκλείδης','Φλέμινγκ','Ανάληψη','25ης Μαρτίου','Βούλγαρη','Νέα Ελβετία'],['25ης Μαρτίου','Νομαρχία','Καλαμαριά','Αρετσού','Νέα Κρήνη','Μίκρα']];
 function metroInit(){
- var by={},r=L.canvas({pane:'poi',padding:.3});MS.forEach(function(p){by[p[2]]=p});G.ml=L.layerGroup();G.ms=L.layerGroup();
- [['#fff',3],['#191919',0]].forEach(function(c){ML.forEach(function(l){L.polyline(l.map(function(n){return[by[n][0],by[n][1]]}),{pane:'poi',renderer:r,color:c[0],plus:c[1],interactive:false}).addTo(G.ml)})});
+ var by={},r=new Live({pane:'poi'});MS.forEach(function(p){by[p[2]]=p});G.ml=L.layerGroup();G.ms=L.layerGroup();
+ [['#fff',3],['#191919',0]].forEach(function(c){ML.forEach(function(l){var g=l.map(function(n){return[by[n][0],by[n][1]]});L.polyline(g,{ring:g,pane:'poi',renderer:r,color:c[0],plus:c[1],interactive:false}).addTo(G.ml)})});
  MS.forEach(function(p){L.marker([p[0],p[1]],{icon:L.divIcon({className:'mt',iconSize:[14,14]}),keyboard:false}).bindTooltip(function(){return'<b>'+esc(p[2])+'</b><br>'+t().metroN+', '+t().opened+' '+p[3]}).addTo(G.ms)});
 }
 function metro(){
@@ -413,6 +467,6 @@ function metro(){
  if(G.mw!==w){G.mw=w;G.ml.eachLayer(function(l){l.setStyle({weight:w+l.options.plus})})}
  put(G.ml,on);put(G.ms,on&&z>=12);
 }
-function render(){top();side();drawPins();paint();metro();cmpBar();hash()}
+function render(){top();tabTxt();side();drawPins();paint();metro();cmpBar();hash()}
 window.VIMAP={state:S,get map(){return map},pick:pick,setMode:setMode,get db(){return DB}};
 })();
