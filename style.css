@@ -24,7 +24,7 @@ a:hover{text-decoration-color:currentColor}
 .lang button{padding:10px 9px;font-size:12px;line-height:18px;color:var(--mute);border-bottom:2px solid transparent}
 .lang button[aria-pressed=true]{color:var(--ink);font-weight:500;border-color:var(--brand)}
 .mapwrap{grid-area:map;position:relative;min-width:0;min-height:0}
-#map{position:absolute;inset:0;background:var(--sea);font:inherit;isolation:isolate}
+#map{position:absolute;inset:0;contain:strict;background:var(--sea);font:inherit;isolation:isolate}
 .side{grid-area:side;overflow:auto;overscroll-behavior:contain;padding:20px 24px 32px;background:var(--page)}
 .seg{display:flex;gap:8px;margin:0 0 8px}
 .seg button,.chip{border:1px solid var(--line);border-radius:3px;background:#fff;font-size:14px;line-height:20px}
@@ -129,19 +129,12 @@ td.nd,.nd{color:rgba(25,25,25,.6)!important}
 .box .by{margin:0;box-shadow:none;border-top:1px solid var(--line);border-radius:0 0 4px 4px}
 .by b{font-weight:500;display:block}.by span{color:var(--mute)}
 .legend p{margin:6px 0 0;font-size:12px}
-.legend,.layers{background:#fff;border-radius:4px;box-shadow:0 2px 5px rgba(0,0,0,.2)}
+.legend{background:#fff;border-radius:4px;box-shadow:0 2px 5px rgba(0,0,0,.2)}
 .legend{position:absolute;left:12px;bottom:26px;z-index:500;padding:11px 14px;font-size:12px;max-width:210px}
 .legend b{font-weight:700;display:block;margin-bottom:5px;opacity:.7}
 .legend div{display:flex;align-items:center;gap:8px;line-height:1.65;font-variant-numeric:tabular-nums}
 .legend i{width:18px;height:11px;border-radius:2px;flex:none;opacity:.85}
 .legend i.o{border:1px solid var(--brand);background:#fff}
-.layers{position:absolute;right:12px;top:12px;z-index:600;max-height:calc(100% - 40px);overflow:auto;font-size:14px}
-.layers>button{padding:10px 16px;width:100%;line-height:20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.layers>button::after{content:"+";width:16px;height:16px;border-radius:50%;background:var(--brand);color:#fff;font:700 15px/16px Roboto,sans-serif;text-align:center}
-.layers>button[aria-expanded=true]::after{content:"\2212"}
-.layers label{display:flex;gap:10px;align-items:center;padding:6px 16px;cursor:pointer;white-space:nowrap}
-.layers label:last-child{padding-bottom:14px}
-.layers .d{width:10px;height:10px;border-radius:50%;flex:none}
 .cmpbar{position:absolute;left:50%;transform:translateX(-50%);bottom:26px;z-index:550;background:#fff;border-radius:4px;box-shadow:0 2px 5px rgba(0,0,0,.2);padding:6px 6px 6px 16px;display:flex;gap:12px;align-items:center;font-size:14px;white-space:nowrap}
 .cmpbar .go{background:var(--brand);color:#fff;padding:8px 18px;border-radius:3px}
 .cmpbar .go:disabled{opacity:.55;cursor:default}
@@ -162,6 +155,7 @@ dialog::backdrop{background:rgba(251,250,246,.75)}
 .leaflet-control-zoom a{width:32px!important;height:32px!important;line-height:30px!important;color:#5f6368!important;font:700 22px/30px Roboto,sans-serif!important}
 .leaflet-control-attribution{font-size:11px}
 .tiles{filter:hue-rotate(12deg) brightness(1.02)}
+#map canvas{will-change:transform}
 .dl{white-space:nowrap;font-size:12.5px;font-weight:500;color:var(--ink);text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 4px #fff,0 0 5px #fff;transform:translate(-50%,-50%);width:auto!important;height:auto!important;pointer-events:none!important;text-align:center;line-height:1.15}
 .dl.dim{opacity:.35}
 .pin{transform:translate(-50%,-50%);width:auto!important;height:auto!important;background:var(--brand);color:#fff;border:1px solid #fff;border-radius:3px;padding:3px 8px;font-size:13px;line-height:18px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums;box-shadow:0 2px 5px rgba(0,0,0,.25)}
@@ -196,7 +190,7 @@ dialog::backdrop{background:rgba(251,250,246,.75)}
  .mode button{padding:8px 16px;font-size:15px}.lang button{padding:10px 8px}
  .side{padding:18px 16px 32px}.obj .im{height:224px}
  .legend{font-size:11.5px;padding:8px 11px;left:8px;bottom:22px}.legend div{line-height:1.5}.legend i{width:14px;height:9px}
- .layers{right:8px;top:8px}.leaflet-control-zoom{display:none}
+ .leaflet-control-zoom{display:none}
  .cmpbar{bottom:auto;top:8px;left:8px;transform:none}.cmp{padding:18px 16px}
 }
 @media(prefers-reduced-motion:no-preference){.bar i{transition:width .25s}.obj{transition:box-shadow .2s}}

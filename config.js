@@ -4,11 +4,11 @@ window.VIMAP_CONFIG = {
   remoteUrl: '',               // для вшитой версии: адрес папки со свежими данными, заполняет программа
   defaultLang: 'el',           // язык, если в адресе нет ?lang=ru|el|en
   site: 'https://www.viestate.gr',
-  // Подложка с улицами. Можно заменить на MapTiler/Mapbox с ключом. '' = только встроенная схема.
+  // Дополнительная подложка с улицами, например MapTiler/Mapbox с ключом. '' = своя схема, с ней карта быстрее.
   tiles: '',
   tilesAttribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
   // Подпись источника у цен предложений: 'link' = имя и ссылка, 'name' = имя, 'off' = не показывать.
   askCredit: 'off',
-  // Официальная выгрузка объектов города (формат в README). Пусто = слой не показывается.
+  // Официальная выгрузка объектов города (формат в README). Пусто = показываются только объекты агентства.
   cityFeed: ''
 };

@@ -13,8 +13,7 @@ maxSale:'Продажа до',maxRent:'Аренда до',maxPrice:'Цена д�
 tags:{live:'Жить самому',family:'Семья с детьми',students:'Студенты',invest:'Инвестиции',long:'Долгая аренда',short:'Посуточно'},
 near:'Рядом',nearO:{sea:'Море до 1 км',center:'Центр до 3 км',metro:'Метро до 1 км',school:'5+ школ',uni:'Университет'},
 shown:'Подходит районов',ofn:'из',none:'Ничего не подошло. Смягчите фильтры.',nd:'Нет данных',
-layers:'Слои',L:{obj:'Объекты Vi.Estate',city:'Объекты города',newb:'Только новостройки',metro:'Метро',bus:'Остановки автобусов',school:'Школы',uni:'Университеты',clinic:'Больницы и клиники',mall:'Торговые центры',park:'Парки',beach:'Пляжи',proj:'Будущие проекты'},
-busZoom:'Приблизьте карту, чтобы увидеть остановки',
+metroN:'Метро',
 mSale:'Продажа, €/м²',mRent:'Аренда, €/м² в мес.',mYld:'Доходность в год',mYoy:'Цена за год',
 range:'Минимум и максимум',newR:'Новостройки',oldR:'Дома старше 25 лет',rentNew:'Аренда, новостройки',rentOld:'Аренда, дома старше 25 лет',
 byCond:'Цена по состоянию',condNote:'Медиана цен предложений Vi.Estate, €/м². В скобках число объектов.',
@@ -38,8 +37,7 @@ maxSale:'Πώληση έως',maxRent:'Ενοίκιο έως',maxPrice:'Τιμή
 tags:{live:'Ιδιοκατοίκηση',family:'Οικογένεια',students:'Φοιτητές',invest:'Επένδυση',long:'Μακροχρόνια',short:'Βραχυχρόνια'},
 near:'Κοντά σε',nearO:{sea:'Θάλασσα έως 1 χλμ.',center:'Κέντρο έως 3 χλμ.',metro:'Μετρό έως 1 χλμ.',school:'5+ σχολεία',uni:'Πανεπιστήμιο'},
 shown:'Περιοχές που ταιριάζουν',ofn:'από',none:'Δεν βρέθηκε τίποτα. Χαλαρώστε τα φίλτρα.',nd:'Δεν υπάρχουν στοιχεία',
-layers:'Επίπεδα',L:{obj:'Ακίνητα Vi.Estate',city:'Ακίνητα πόλης',newb:'Μόνο νεόδμητα',metro:'Μετρό',bus:'Στάσεις λεωφορείων',school:'Σχολεία',uni:'Πανεπιστήμια',clinic:'Νοσοκομεία και κλινικές',mall:'Εμπορικά κέντρα',park:'Πάρκα',beach:'Παραλίες',proj:'Μελλοντικά έργα'},
-busZoom:'Μεγεθύνετε τον χάρτη για να δείτε στάσεις',
+metroN:'Μετρό',
 mSale:'Πώληση, €/τ.μ.',mRent:'Ενοίκιο, €/τ.μ. τον μήνα',mYld:'Ετήσια απόδοση',mYoy:'Μεταβολή έτους',
 range:'Ελάχιστη και μέγιστη',newR:'Νεόδμητα',oldR:'Κτίρια άνω των 25 ετών',rentNew:'Ενοίκιο, νεόδμητα',rentOld:'Ενοίκιο, άνω των 25 ετών',
 byCond:'Τιμή ανά κατάσταση',condNote:'Διάμεση ζητούμενη τιμή ακινήτων Vi.Estate, €/τ.μ. Σε παρένθεση το πλήθος.',
@@ -63,8 +61,7 @@ maxSale:'Sale up to',maxRent:'Rent up to',maxPrice:'Price up to',any:'Any',anyF:
 tags:{live:'Own home',family:'Family',students:'Students',invest:'Investment',long:'Long let',short:'Short let'},
 near:'Near',nearO:{sea:'Sea within 1 km',center:'Centre within 3 km',metro:'Metro within 1 km',school:'5+ schools',uni:'University'},
 shown:'Matching districts',ofn:'of',none:'Nothing matched. Try looser filters.',nd:'No data',
-layers:'Layers',L:{obj:'Vi.Estate properties',city:'City listings',newb:'New builds only',metro:'Metro',bus:'Bus stops',school:'Schools',uni:'Universities',clinic:'Hospitals and clinics',mall:'Shopping centres',park:'Parks',beach:'Beaches',proj:'Upcoming projects'},
-busZoom:'Zoom in to see bus stops',
+metroN:'Metro',
 mSale:'Sale, €/m²',mRent:'Rent, €/m² a month',mYld:'Yield a year',mYoy:'Price over a year',
 range:'Minimum and maximum',newR:'New builds',oldR:'Buildings over 25 years old',rentNew:'Rent, new builds',rentOld:'Rent, over 25 years old',
 byCond:'Price by condition',condNote:'Median Vi.Estate asking price, €/m². Number of properties in brackets.',
@@ -83,18 +80,17 @@ state:'Condition',market:'Market',prim:'New',sec:'Resale',rooms:'Bedrooms from',
 price:'Price',noGeo:'without a map point',km:'km',perN:'€ a night',err:'Map data failed to load. Please refresh.',opened:'open since',photo:'Photo',approxB:'Boundaries: Municipality of Thessaloniki, ELSTAT 2021, OpenStreetMap. Districts without an official boundary are marked in their card.',less3:'No data: fewer than 3 properties',less:'under',more:'over'}};
 var t=function(){return I[lang]};
 var RAMP=['#fbebb0','#f9cf4a','#f0913a','#d8433b','#a4478f','#552a80'],NOD='#d3d7da';
-var LC={metro:'#191919',bus:'#4f6f8f',school:'#c07a1d',uni:'#5a4a8a',clinic:'#b03a5b',mall:'#1f6f6b',park:'#4b8446',beach:'#c9a227',proj:'#1f4fa3',obj:'#b6a48e',city:'#7a3236',newb:'#b6a48e'};
 var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})};
 var loc=function(){return{ru:'ru-RU',el:'el-GR',en:'en-GB'}[lang]};
-var nf=function(n,d){return n==null||isNaN(n)?t().nd:Number(n).toLocaleString(lang==='en'?'en-GB':'el-GR',{minimumFractionDigits:d||0,maximumFractionDigits:d||0})};
+var nf=function(n,d){if(n==null||isNaN(n))return t().nd;var k=(lang==='en'?'en-GB':'el-GR')+(d||0);return(NF[k]||(NF[k]=new Intl.NumberFormat(k.slice(0,5),{minimumFractionDigits:d||0,maximumFractionDigits:d||0}))).format(n)},NF={};
 var eur=function(n,d){return'€ '+nf(n,d)};
 var sg=function(n){return n==null?t().nd:(n>0?'+':n<0?'−':'')+nf(Math.abs(n),1)+' %'};
 var med=function(a){if(!a.length)return null;a=a.slice().sort(function(x,y){return x-y});var m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2};
 var httpUrl=function(u){return /^https?:\/\//.test(u||'')?u:'#'};
 var S={mode:H.get('mode')==='agency'?'agency':'city',d:H.get('d')||'',metric:'sale',fin:'avg',group:'',q:'',maxSale:0,maxRent:0,tags:[],near:[],cmp:[],
- layers:{obj:true,metro:true},ready:'',open:false,filt:false,deal:'',type:'',cond:'',market:'',maxP:0,rooms:0,region:'',sel:0,limit:30,m2:80};
-var DB={},map,G={},dl={},dlab={},pins,poiG={},metroG,streets,canvas,popup;
+ ready:'',filt:false,deal:'',type:'',cond:'',market:'',maxP:0,rooms:0,region:'',sel:0,limit:30,m2:80};
+var DB={},map,G={},dl={},dlab={},pins,base;
 
 function load(n){return fetch((C.dataUrl||'data/')+n+'.json?v='+new Date().toISOString().slice(0,13)).then(function(r){if(!r.ok)throw Error(n+' '+r.status);return r.json()})}
 /* вшитая версия: берём свежие данные с хостинга, а если их нет или они старее, показываем вшитые */
@@ -103,10 +99,10 @@ function fresh(E){
  var ctl=new AbortController(),tm=setTimeout(function(){ctl.abort()},5000),one=function(n){return fetch(C.remoteUrl.replace(/\/*$/,'/')+n+'.json?v='+new Date().toISOString().slice(0,13),{signal:ctl.signal}).then(function(r){if(!r.ok)throw Error(n+' '+r.status);return r.json()})};
  return Promise.all(['districts','stats','listings'].map(one)).then(function(a){
   if(!Array.isArray(a[0])||!a[0].length||!a[0].every(function(d){return d.id&&d.ring&&d.label&&d.name&&d.text})||!a[1].districts||!a[1].ranges||!a[1].deals||!a[1].str||!Array.isArray(a[2].items)||!(a[2].updated>=E.listings.updated))return E;
-  return{basemap:E.basemap,poi:E.poi,districts:a[0],stats:a[1],listings:a[2]}}).catch(function(){return E}).finally(function(){clearTimeout(tm)});
+  return{basemap:E.basemap,districts:a[0],stats:a[1],listings:a[2]}}).catch(function(){return E}).finally(function(){clearTimeout(tm)});
 }
-var get=window.VIMAP_DATA?fresh(window.VIMAP_DATA):Promise.all(['basemap','districts','stats','listings','poi'].map(load)).then(function(a){return{basemap:a[0],districts:a[1],stats:a[2],listings:a[3],poi:a[4]}});
-get.then(function(d){DB=d;if(d.stats.asking&&d.stats.asking.source)CR=C.askCredit||'off';prep();if(!has('avg'))S.fin='deal';shell();init();if(C.cityFeed)fetch(C.cityFeed).then(function(r){return r.json()}).then(function(f){DB.city=normCity(f);S.layers.city=true;render()}).catch(function(){})})
+var get=window.VIMAP_DATA?fresh(window.VIMAP_DATA):Promise.all(['basemap','districts','stats','listings'].map(load)).then(function(a){return{basemap:a[0],districts:a[1],stats:a[2],listings:a[3]}});
+get.then(function(d){DB=d;if(d.stats.asking&&d.stats.asking.source)CR=C.askCredit||'off';prep();if(!has('avg'))S.fin='deal';shell();init();if(C.cityFeed)fetch(C.cityFeed).then(function(r){return r.json()}).then(function(f){DB.city=normCity(f);render()}).catch(function(){})})
  .catch(function(e){console.error(e);$('#app').innerHTML='<p class="err">'+esc(t().err)+'</p>'});
 
 function normCity(f){return(f.items||[]).filter(function(o){return isFinite(o.lat)&&isFinite(o.lon)&&/^https?:/.test(o.url||'')}).map(function(o){o.city=true;return o})}
@@ -152,9 +148,9 @@ function mObj(o){
 
 /* каркас */
 function shell(){
- $('#app').innerHTML='<div class="top"></div><div class="mapwrap"><div id="map"></div><div class="legend"></div><div class="layers"></div><div class="cmpwrap"></div></div><div class="side" tabindex="-1"></div><dialog></dialog>';
+ $('#app').innerHTML='<div class="top"></div><div class="mapwrap"><div id="map"></div><div class="legend"></div><div class="cmpwrap"></div></div><div class="side" tabindex="-1"></div><dialog></dialog>';
  $('#app').dataset.mode=S.mode;$('.mapwrap').addEventListener('click',onAct);$('.top').addEventListener('click',onAct);$('.side').addEventListener('click',onAct);$('dialog').addEventListener('click',function(e){if(e.target===this)this.close();else onAct(e)});
- $('.side').addEventListener('input',onInput);$('.layers').addEventListener('change',function(e){S.layers[e.target.value]=e.target.checked;drawPins();labels();drawPoi();if(e.target.value==='newb'||e.target.value==='obj')layersBox()});
+ $('.side').addEventListener('input',onInput);
 }
 function top(){
  document.documentElement.lang=lang;var ap=$('#app');if(ap.dataset.mode!==S.mode){ap.dataset.mode=S.mode;if(map)map.invalidateSize({animate:false,pan:false})}document.title='Vi.Estate: '+(S.mode==='city'?t().city:t().leadAg);
@@ -178,7 +174,6 @@ function onAct(e){
  else if(a==='cmpgo')cmpOpen();
  else if(a==='cmpx'){S.cmp=[];side();cmpBar();paint()}
  else if(a==='close')$('dialog').close();
- else if(a==='layers'){S.open=!S.open;layersBox()}
  else if(a==='more'){S.limit+=30;side(true)}
  else if(a==='allag'){S.region=S.group=S.deal=S.ready='';setMode('agency')}
  else if(a==='pin'){e.preventDefault();var o=DB.listings.items.find(function(x){return x.id===+v});if(o&&o.lat){map.setView([o.lat,o.lon],Math.max(map.getZoom(),15),{animate:false});openObj(o)}}
@@ -313,32 +308,52 @@ function cmpOpen(){
 }
 
 /* карта */
-function dec(a){var o=[],y=0,x=0;for(var i=0;i<a.length;i+=2){y+=a[i];x+=a[i+1];o.push([y/1e5,x/1e5])}return o}
+/* Подложка рисуется одной канвой. Точки один раз переводятся в мировые координаты 0..1,
+   при каждой перерисовке берутся только линии, попавшие на экран, и пропускаются точки ближе ~1,5 пикселя. */
+function world(a){
+ var n=a.length,p=new Float64Array(n),y=0,x=0,b=[9,9,-9,-9];
+ for(var i=0;i<n;i+=2){y+=a[i];x+=a[i+1];var q=Math.sin(y*Math.PI/18e6),X=x/36e6+.5,Y=.5-Math.log((1+q)/(1-q))/(4*Math.PI);p[i]=X;p[i+1]=Y;if(X<b[0])b[0]=X;if(X>b[2])b[2]=X;if(Y<b[1])b[1]=Y;if(Y>b[3])b[3]=Y}
+ return{p:p,b:b}
+}
+var FILL=[['land','#f0ede6'],['wood','#dfe7d6'],['park','#d0e2c9'],['beach','#f3e6bf'],['lake','#96c2ff']],
+ ROAD=[['r5','#fff',14,function(z){return z<15?1.1:2.6}],['r4','#fff',12.5,function(z){return z<14?1.2:3.4}],['r3','#fff',11,function(z){return z<12?.7:z<14?2:4}],['r2','#fff',10,function(z){return z<12?1:z<14?2.5:5}],['r1','#f3d08f',0,function(z){return z<12?2:z<14?3.5:6}]],WG={};
+function geo(k){return WG[k]||(WG[k]=(DB.basemap[k]||[]).map(world))}
+var Base=L.Canvas.extend({_draw:function(){
+ var m=this._map,b=this._bounds,c=this._ctx;if(!m||!b)return;
+ var z=this._zoom,k=256*Math.pow(2,z),o=m.getPixelOrigin(),ox=o.x,oy=o.y,x0=(b.min.x+ox-8)/k,y0=(b.min.y+oy-8)/k,x1=(b.max.x+ox+8)/k,y1=(b.max.y+oy+8)/k;
+ var path=function(g,close){
+  var q=g.b,p=g.p,n=p.length,x,y,dx,dy;if(q[0]>x1||q[2]<x0||q[1]>y1||q[3]<y0)return 0;
+  var lx=p[0]*k-ox,ly=p[1]*k-oy;c.moveTo(lx,ly);
+  for(var i=2;i<n;i+=2){x=p[i]*k-ox;y=p[i+1]*k-oy;dx=x-lx;dy=y-ly;if(dx*dx+dy*dy<2.2&&i<n-2)continue;c.lineTo(x,y);lx=x;ly=y}
+  if(close)c.closePath();return 1};
+ c.lineCap=c.lineJoin='round';
+ FILL.forEach(function(f){c.beginPath();geo(f[0]).forEach(function(g){path(g,1)});c.fillStyle=f[1];c.fill('evenodd')});
+ if(!G.tiles)ROAD.forEach(function(f){if(z<f[2])return;var a=geo(f[0]),n=0;c.strokeStyle=f[1];c.lineWidth=f[3](z);c.beginPath();for(var i=0;i<a.length;i++){n+=path(a[i]);if(n>300){c.stroke();c.beginPath();n=0}}c.stroke()});
+}});
+var HOVER=!window.matchMedia||matchMedia('(hover:hover)').matches;
 function init(){
- map=L.map('map',{zoomControl:false,minZoom:8,maxZoom:18,preferCanvas:true,zoomSnap:.5,maxBounds:[[39.6,22],[41.2,24.6]],attributionControl:true});
+ map=L.map('map',{zoomControl:false,minZoom:8,maxZoom:18,preferCanvas:true,zoomSnap:HOVER?.5:0,bounceAtZoomLimits:false,maxBounds:[[39.6,22],[41.2,24.6]],attributionControl:true});
  map.attributionControl.setPrefix('');L.control.zoom({position:'bottomright'}).addTo(map);
  map.setView([40.6,22.95],11);
- [['base',150],['road',160],['tiles',170],['dist',400],['poi',450],['lab',610]].forEach(function(p){map.createPane(p[0]).style.zIndex=p[1]});
- map.getPane('base').style.pointerEvents=map.getPane('road').style.pointerEvents=map.getPane('lab').style.pointerEvents='none';
- canvas=L.canvas({pane:'base',padding:.3});var rc=L.canvas({pane:'road',padding:.3}),B=DB.basemap;
- var poly=function(k,c){L.polygon(B[k].map(dec).map(function(r){return[r]}),{renderer:canvas,interactive:false,stroke:false,fillColor:c,fillOpacity:1,smoothFactor:.7}).addTo(map)};
- var line=function(k,c){return L.polyline(B[k].map(dec),{renderer:rc,interactive:false,color:c,weight:1,smoothFactor:1.2})};
- poly('land','#f0ede6');poly('wood','#dfe7d6');poly('park','#d0e2c9');poly('beach','#f3e6bf');poly('lake','#96c2ff');
- streets={r5:line('r5','#fff'),r4:line('r4','#fff'),r3:line('r3','#fff'),r2:line('r2','#fff'),r1:line('r1','#f3d08f')};
+ [['base',150],['tiles',170],['dist',400],['poi',450],['lab',610]].forEach(function(p){map.createPane(p[0]).style.zIndex=p[1]});
+ ['base','poi','lab'].forEach(function(p){map.getPane(p).style.pointerEvents='none'});
+ base=new Base({pane:'base',padding:.3}).addTo(map);
  map.attributionControl.addAttribution(C.tilesAttribution||'&copy; OpenStreetMap');map.attributionControl.addAttribution('Overture Maps');
- if(C.tiles&&/^http/.test(location.protocol)){var ok=0,tl=L.tileLayer(C.tiles,{pane:'tiles',className:'tiles',maxZoom:19,detectRetina:false,referrerPolicy:'strict-origin-when-cross-origin'});tl.on('tileload',function(){if(!ok++){G.tiles=true;roads()}});var bad=0;tl.on('tileerror',function(){if(++bad>6&&!ok)map.removeLayer(tl)});tl.addTo(map)}
+ if(C.tiles&&/^http/.test(location.protocol)){var ok=0,tl=L.tileLayer(C.tiles,{pane:'tiles',className:'tiles',maxZoom:19,detectRetina:false,referrerPolicy:'strict-origin-when-cross-origin'});tl.on('tileload',function(){if(!ok++){G.tiles=true;base._redraw()}});var bad=0;tl.on('tileerror',function(){if(++bad>6&&!ok)map.removeLayer(tl)});tl.addTo(map)}
+ var rd=L.canvas({pane:'dist',padding:.3}); /* одна канва на все районы */
  DB.districts.slice().sort(function(a,b){return area(b)-area(a)}).forEach(function(d){
-  var p=dl[d.id]=L.polygon(d.ring,{pane:'dist',renderer:L.svg({pane:'dist'}),weight:1.5,color:'#fff'});
-  p.on('click',function(e){L.DomEvent.stop(e);pick(d.id)}).on('mouseover',function(){if(S.d!==d.id)p.setStyle({weight:3,color:'#191919'}).bringToFront()}).on('mouseout',paint);
-  p.bindTooltip(function(){return'<b>'+esc(d.name[lang])+'</b><br>'+ttl()+': '+fmt(val(d),d)+(askOn()&&CR!=='off'?'<br><small>'+t().src+': '+esc(DB.stats.asking.source)+'</small>':'')},{sticky:true});
+  var p=dl[d.id]=L.polygon(d.ring,{pane:'dist',renderer:rd,weight:1.5,color:'#fff'});
+  p.on('click',function(e){L.DomEvent.stop(e);pick(d.id)});
+  if(HOVER)p.on('mouseover',function(){if(S.d!==d.id)p.setStyle({weight:3,color:'#191919'}).bringToFront()}).on('mouseout',paint);
+  if(HOVER)p.bindTooltip(function(){return'<b>'+esc(d.name[lang])+'</b><br>'+ttl()+': '+fmt(val(d),d)+(askOn()&&CR!=='off'?'<br><small>'+t().src+': '+esc(DB.stats.asking.source)+'</small>':'')},{sticky:true});
   dlab[d.id]=L.marker(d.label,{pane:'lab',interactive:false,keyboard:false});
  });
- pins=L.layerGroup().addTo(map);towns=L.layerGroup().addTo(map);
- map.on('zoomend',function(){roads();drawPins();labels();drawPoi()}).on('moveend',function(){if(S.layers.bus)drawPoi()});
+ metroInit();pins=L.layerGroup().addTo(map);towns=L.layerGroup().addTo(map);
+ var raf;map.on('zoomend',function(){cancelAnimationFrame(raf);raf=requestAnimationFrame(function(){drawPins();labels();metro()})});
+ (window.requestIdleCallback||function(f){setTimeout(f,900)})(function(){geo('r4');(window.requestIdleCallback||setTimeout)(function(){geo('r5')})});
  render();S.d&&S.mode==='city'?pick(S.d):S.mode==='city'?fit():fitObj();
  var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){map.invalidateSize()},120)});
 }
-function roads(){var z=map.getZoom(),W={r1:z<12?2:z<14?3.5:6,r2:z<12?1:z<14?2.5:5,r3:z<12?.7:z<14?2:4,r4:z<14?1.2:3.4,r5:z<15?1.1:2.6},M={r1:0,r2:10,r3:11,r4:12.5,r5:14};for(var k in streets){var on=!G.tiles&&z>=M[k];if(on){streets[k].setStyle({weight:W[k]});if(!map.hasLayer(streets[k]))streets[k].addTo(map)}else map.removeLayer(streets[k])}}
 function fit(){var a=DB.districts.filter(match);if(!a.length)return;if(!S.group&&!S.q){a=a.filter(function(d){return['lagkadas','chalastra','mygdonia','kallithea','sindos-kalochori','chortiatis-asvestochori','peraia','neoi-epivates'].indexOf(d.id)<0});if($('#map').clientWidth<600)a=a.filter(function(d){return['thermi','panorama','efkarpia','pefka'].indexOf(d.id)<0})}
  var b=L.latLngBounds([]);var all=!S.group&&!S.q;a.forEach(function(d){all&&area(d)>.0012?b.extend(d.label):b.extend(dl[d.id].getBounds())});map.fitBounds(b,{padding:[16,16],animate:false})}
 function fitObj(){var a=DB.listings.items.filter(function(o){return o.lat&&mObj(o)});if(a.length)map.fitBounds(L.latLngBounds(a.map(function(o){return[o.lat,o.lon]})),{paddingTopLeft:[40,40],paddingBottomRight:[40,56],maxZoom:15,animate:false})}
@@ -355,7 +370,7 @@ function labels(){
   if(show){var p=map.latLngToLayerPoint(d.label),w=d.name[lang].length*7.4+8,h=20,r=[p.x-w/2,p.y-h/2,p.x+w/2,p.y+h/2];
    var free=[0,20,-20,34,-34].find(function(o){return!box.some(function(b){return r[0]<b[2]&&r[2]>b[0]&&r[1]+o<b[3]&&r[3]+o>b[1]})});
    if(free===undefined)show=false;else{r[1]+=free;r[3]+=free;box.push(r);m.setLatLng(map.layerPointToLatLng([p.x,p.y+free]))}}
-  if(show){m.setIcon(L.divIcon({className:'dl'+(S.mode!=='city'||match(d)?'':' dim'),html:esc(d.name[lang]),iconSize:null}));if(!map.hasLayer(m))m.addTo(map)}else map.removeLayer(m)});
+  if(show){var cl='dl'+(S.mode!=='city'||match(d)?'':' dim'),k=cl+lang;if(m._k!==k){m._k=k;m.setIcon(L.divIcon({className:cl,html:esc(d.name[lang]),iconSize:null}))}if(!map.hasLayer(m))m.addTo(map)}else map.removeLayer(m)});
  towns.clearLayers();if(S.mode==='agency'&&z<12)TOWN.forEach(function(w){var p=map.latLngToLayerPoint(w),n=w[2][LANGS.indexOf(lang)],h=n.length*3.8+4,o=[0,20,-20,32].find(function(o){return!box.some(function(b){return p.x-h<b[2]&&p.x+h>b[0]&&p.y-9+o<b[3]&&p.y+9+o>b[1]})});
   if(o===undefined)return;box.push([p.x-h,p.y-9+o,p.x+h,p.y+9+o]);L.marker(map.layerPointToLatLng([p.x,p.y+o]),{pane:'lab',interactive:false,keyboard:false,icon:L.divIcon({className:'dl',html:n,iconSize:null})}).addTo(towns)});
 }
@@ -368,16 +383,11 @@ function legend(){
  var b=brk(),u=S.metric==='sale'||S.metric==='rent'?'':' %',T=t(),f=function(n){return nf(n,n%1?1:0)};
  l.innerHTML='<b>'+T[MK[S.metric]]+(S.metric==='sale'?', '+(isReg()?T.rd.s:T[S.fin]).toLowerCase():'')+'</b>'+RAMP.map(function(c,i){return'<div><i style="background:'+c+'"></i>'+(i?i<5?f(b[i-1])+'–'+f(b[i])+u:T.more+' '+f(b[4])+u:T.less+' '+f(b[0])+u)+'</div>'}).join('')+(DB.districts.some(function(d){return val(d)==null})?'<div><i style="background:'+NOD+'"></i>'+T.nd+'</div>':'')+(askOn()&&CR!=='off'?'<p>'+T.src+': '+askLink()+', '+esc(DB.stats.asking.year)+'</p>':'');
 }
-function layersBox(){
- var el=$('.layers');if(S.mode!=='city'){el.style.display='none';return}el.style.display='';
- var ks=Object.keys(t().L).filter(function(k){return k!=='city'||DB.city});
- el.innerHTML='<button data-a="layers" aria-expanded="'+S.open+'">'+t().layers+'</button>'+(S.open?ks.map(function(k){return'<label><input type="checkbox" value="'+k+'"'+(S.layers[k]?' checked':'')+'><span class="d" style="background:'+LC[k]+'"></span>'+t().L[k]+'</label>'}).join('')+(S.layers.bus&&map&&map.getZoom()<14?'<label class="sub">'+t().busZoom+'</label>':''):'');
-}
 /* объекты с группировкой по экранной сетке */
 function drawPins(){
  pins.clearLayers();S.pinBox=[];var ag=S.mode==='agency',a=[];
  if(ag)a=DB.listings.items.filter(function(o){return o.lat&&mObj(o)});
- else{var nb=S.layers.newb,f=function(o){return o.lat&&(o.city||o.d)&&(!nb||PRIM.indexOf(o.cond)>=0)&&(S.metric!=='sale'&&S.metric!=='rent'||!o.deal||o.deal===S.metric)};if(S.layers.obj||nb)a=DB.listings.items.filter(f);if(DB.city&&S.layers.city)a=a.concat(DB.city.filter(f))}
+ else{var f=function(o){return o.lat&&(o.city||o.d)&&(S.metric!=='sale'&&S.metric!=='rent'||!o.deal||o.deal===S.metric)};a=DB.listings.items.filter(f);if(DB.city)a=a.concat(DB.city.filter(f))}
  var z=map.getZoom(),R=ag?52:46,cl=[];
  a.forEach(function(o){var p=map.project([o.lat,o.lon],z),c=cl.find(function(c){return c.city===!!o.city&&Math.abs(c.x-p.x)<R&&Math.abs(c.y-p.y)<R*.7});if(c){c.o.push(o)}else cl.push({x:p.x,y:p.y,o:[o],city:!!o.city})});
  cl.forEach(function(c){
@@ -390,19 +400,19 @@ function drawPins(){
 }
 function openObj(o){L.popup({offset:[0,-8],maxWidth:270}).setLatLng([o.lat,o.lon]).setContent(obj(o,true)).openOn(map)}
 function openMany(a,ll){L.popup({maxWidth:270,maxHeight:260,className:'many'}).setLatLng(ll).setContent('<div class="pop"><b>'+t().found+': '+a.length+'</b>'+a.map(function(o){return'<p><a href="'+url(o)+'" target="_blank" rel="noopener"><b>'+price(o)+'</b></a><br>'+meta(o)+'</p>'}).join('')+'</div>').openOn(map)}
+/* станции метро: координаты, название, год открытия */
+var MS=[[40.62628,22.96059,'Πανεπιστήμιο',2024],[40.6308,22.95419,'Σιντριβάνι',2024],[40.63469,22.94652,'Αγίας Σοφίας',2024],[40.63699,22.94213,'Βενιζέλου',2024],[40.64098,22.93445,'Δημοκρατίας',2024],[40.64396,22.92875,'Νέος Σιδηροδρομικός Σταθμός',2024],[40.61199,22.95734,'Φλέμινγκ',2024],[40.61583,22.96046,'Ευκλείδης',2024],[40.61971,22.96303,'Παπάφη',2024],[40.60621,22.95785,'Ανάληψη',2024],[40.60107,22.95853,'25ης Μαρτίου',2024],[40.59504,22.96068,'Βούλγαρη',2024],[40.59327,22.96886,'Νέα Ελβετία',2024],[40.59161,22.95713,'Νομαρχία',2026],[40.5784,22.95447,'Αρετσού',2026],[40.58472,22.95309,'Καλαμαριά',2026],[40.56761,22.96671,'Μίκρα',2026],[40.57194,22.96141,'Νέα Κρήνη',2026]];
 var ML=[['Νέος Σιδηροδρομικός Σταθμός','Δημοκρατίας','Βενιζέλου','Αγίας Σοφίας','Σιντριβάνι','Πανεπιστήμιο','Παπάφη','Ευκλείδης','Φλέμινγκ','Ανάληψη','25ης Μαρτίου','Βούλγαρη','Νέα Ελβετία'],['25ης Μαρτίου','Νομαρχία','Καλαμαριά','Αρετσού','Νέα Κρήνη','Μίκρα']];
-function drawPoi(){
- for(var k in poiG){map.removeLayer(poiG[k])}poiG={};if(S.mode!=='city')return;var z=map.getZoom();
- ['park','school','uni','clinic','mall','beach','proj','bus','metro'].forEach(function(k){
-  if(!S.layers[k])return;var g=poiG[k]=L.layerGroup().addTo(map),P=DB.poi[k];
-  if(k==='metro'){var by={};P.forEach(function(p){by[p[2]]=p});[['#fff',3],['#191919',0]].forEach(function(c){ML.forEach(function(l){L.polyline(l.filter(function(n){return by[n]}).map(function(n){return[by[n][0],by[n][1]]}),{pane:'poi',renderer:L.svg({pane:'poi'}),color:c[0],weight:(z<13?2.5:4)+c[1],interactive:false}).addTo(g)})});
-   if(z>=12)P.forEach(function(p){L.marker([p[0],p[1]],{icon:L.divIcon({className:'mt',iconSize:[14,14]}),keyboard:false}).bindTooltip('<b>'+esc(p[2])+'</b><br>'+t().L.metro+', '+t().opened+' '+p[3]).addTo(g)});return}
-  if(k==='bus'){if(z<14)return;var b=map.getBounds().pad(.1);P=P.filter(function(p){return b.contains([p[0],p[1]])})}
-  P.forEach(function(p){var nm=typeof p[2]==='object'?p[2][lang]:p[2],x=p[3]&&p[3][lang]||'';
-   L.circleMarker([p[0],p[1]],{pane:'poi',renderer:L.svg({pane:'poi'}),radius:k==='bus'?4:k==='proj'?9:z<12?4:6,color:'#fff',weight:k==='bus'?1:1.5,fillColor:LC[k],fillOpacity:1}).bindTooltip('<b>'+esc(nm||t().L[k])+'</b><br>'+(x?esc(x):t().L[k])).addTo(g)});
- });
- layersBox();
+function metroInit(){
+ var by={},r=L.canvas({pane:'poi',padding:.3});MS.forEach(function(p){by[p[2]]=p});G.ml=L.layerGroup();G.ms=L.layerGroup();
+ [['#fff',3],['#191919',0]].forEach(function(c){ML.forEach(function(l){L.polyline(l.map(function(n){return[by[n][0],by[n][1]]}),{pane:'poi',renderer:r,color:c[0],plus:c[1],interactive:false}).addTo(G.ml)})});
+ MS.forEach(function(p){L.marker([p[0],p[1]],{icon:L.divIcon({className:'mt',iconSize:[14,14]}),keyboard:false}).bindTooltip(function(){return'<b>'+esc(p[2])+'</b><br>'+t().metroN+', '+t().opened+' '+p[3]}).addTo(G.ms)});
 }
-function render(){top();side();layersBox();drawPins();paint();drawPoi();cmpBar();hash()}
+function metro(){
+ var z=map.getZoom(),on=S.mode==='city',w=z<13?2.5:4,put=function(g,v){if(v!==map.hasLayer(g))v?g.addTo(map):map.removeLayer(g)};
+ if(G.mw!==w){G.mw=w;G.ml.eachLayer(function(l){l.setStyle({weight:w+l.options.plus})})}
+ put(G.ml,on);put(G.ms,on&&z>=12);
+}
+function render(){top();side();drawPins();paint();metro();cmpBar();hash()}
 window.VIMAP={state:S,get map(){return map},pick:pick,setMode:setMode,get db(){return DB}};
 })();
