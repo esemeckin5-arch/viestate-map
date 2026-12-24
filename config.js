@@ -5,7 +5,7 @@ window.VIMAP_CONFIG = {
   defaultLang: 'el',           // язык, если в адресе нет ?lang=ru|el|en
   site: 'https://www.viestate.gr',
   // Подложка с улицами. Можно заменить на MapTiler/Mapbox с ключом. '' = только встроенная схема.
-  tiles: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+  tiles: '',
   tilesAttribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
   // Подпись источника у цен предложений: 'link' = имя и ссылка, 'name' = имя, 'off' = не показывать.
   askCredit: 'off',
