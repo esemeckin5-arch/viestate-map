@@ -156,7 +156,7 @@ dialog::backdrop{background:rgba(251,250,246,.75)}
 .leaflet-control-zoom a{width:32px!important;height:32px!important;line-height:30px!important;color:#5f6368!important;font:700 22px/30px Roboto,sans-serif!important}
 .leaflet-control-attribution{font-size:11px}
 .tiles{filter:hue-rotate(12deg) brightness(1.02)}
-#map canvas{will-change:transform}
+#map canvas{position:absolute;will-change:transform;pointer-events:none}#map .leaflet-dist-pane svg,#map .leaflet-poi-pane svg{will-change:transform}
 .dl{white-space:nowrap;font-size:12px;font-weight:500;color:var(--ink);text-shadow:0 0 1px #fff,0 0 2px rgba(255,255,255,.9),0 0 2px rgba(255,255,255,.9),0 0 3px rgba(255,255,255,.7);translate:-50% -50%;width:auto!important;height:auto!important;pointer-events:none!important;text-align:center;line-height:1.15}
 .dl.dim{opacity:.35}
 .dl.inv{color:#fff;text-shadow:0 0 2px rgba(15,47,69,.55),0 0 3px rgba(15,47,69,.45)}

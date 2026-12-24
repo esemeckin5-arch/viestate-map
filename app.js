@@ -320,108 +320,217 @@ function cmpOpen(){
 }
 
 /* карта */
-/* Подложка рисуется одной канвой. Точки один раз переводятся в мировые координаты 0..1,
-   при каждой перерисовке берутся только линии, попавшие на экран, и пропускаются точки ближе ~1,5 пикселя. */
-function world(a){
- var n=a.length,p=new Float64Array(n),y=0,x=0,b=[9,9,-9,-9];
- for(var i=0;i<n;i+=2){y+=a[i];x+=a[i+1];var q=Math.sin(y*Math.PI/18e6),X=x/36e6+.5,Y=.5-Math.log((1+q)/(1-q))/(4*Math.PI);p[i]=X;p[i+1]=Y;if(X<b[0])b[0]=X;if(X>b[2])b[2]=X;if(Y<b[1])b[1]=Y;if(Y>b[3])b[3]=Y}
- return{p:p,b:b}
+/* --- Отрисовка ---
+   Подложка и районы нарисованы вместе на плитках. Рисует их отдельный поток, а страница только двигает готовые
+   картинки, поэтому перетаскивание и зум не ждут рисования, а районы не могут отстать от подложки.
+   Под плитками лежат две готовые картинки (весь край и город): их видно на краю, пока плитка не готова.
+   Выделение, сравнение, наведение и метро лежат отдельно, лёгким SVG сверху. */
+function painter(){ /* функция целиком уходит в поток, поэтому ничего снаружи не использует */
+ var SEA='#96c2ff',FILL=[['land','#f0ede6'],['wood','#dfe7d6'],['park','#d0e2c9'],['beach','#f3e6bf'],['lake','#96c2ff']],
+  ROAD=[['r5','#fff',14,function(z){return z<15?.9:2.2}],['r4','#fff',12.5,function(z){return z<14?1:2.6}],['r3','#fff',11,function(z){return z<12?.6:z<14?1.3:3}],['r2','#fff',10,function(z){return z<12?.9:z<14?1.8:4}],['r1','#fff',0,function(z){return z<12?1.5:z<14?2.6:5}]],
+  src={},WG={},D=[],ST=null;
+ /* координаты сжаты: целые сотысячные доли градуса, каждая точка хранит разницу с предыдущей */
+ function world(a){
+  var n=a.length,p=new Float64Array(n),y=0,x=0,b=[9,9,-9,-9];
+  for(var i=0;i<n;i+=2){y+=a[i];x+=a[i+1];var q=Math.sin(y*Math.PI/18e6),X=x/36e6+.5,Y=.5-Math.log((1+q)/(1-q))/(4*Math.PI);p[i]=X;p[i+1]=Y;if(X<b[0])b[0]=X;if(X>b[2])b[2]=X;if(Y<b[1])b[1]=Y;if(Y>b[3])b[3]=Y}
+  return{p:p,b:b}
+ }
+ function ring(r){var a=[],y=0,x=0;r.forEach(function(p){var u=Math.round(p[0]*1e5),v=Math.round(p[1]*1e5);a.push(u-y,v-x);y=u;x=v});return world(a)}
+ function geo(k){return WG[k]||(WG[k]=(src[k]||[]).map(world))}
+ return{
+  init:function(b,rings){src=b;D=rings.map(ring)},
+  style:function(s){ST=s},
+  warm:function(k){geo(k)},
+  /* z: масштаб; x,y: левый верхний угол в пикселях мира; w,h: размер; q: плотность экрана; far: черновая картинка */
+  draw:function(c,z,x,y,w,h,q,far){
+   var k=256*Math.pow(2,z),x0=(x-8)/k,y0=(y-8)/k,x1=(x+w+8)/k,y1=(y+h+8)/k;
+   function path(g,close,tol){
+    var b=g.b,p=g.p,n=p.length,X,Y,dx,dy;if(b[0]>x1||b[2]<x0||b[1]>y1||b[3]<y0)return 0;
+    var lx=p[0]*k-x,ly=p[1]*k-y;c.moveTo(lx,ly);
+    for(var i=2;i<n;i+=2){X=p[i]*k-x;Y=p[i+1]*k-y;dx=X-lx;dy=Y-ly;if(dx*dx+dy*dy<tol&&i<n-2)continue;c.lineTo(X,Y);lx=X;ly=Y}
+    if(close)c.closePath();return 1}
+   c.setTransform(q,0,0,q,0,0);c.globalAlpha=1;c.lineCap=c.lineJoin='round';c.fillStyle=SEA;c.fillRect(0,0,w,h);
+   FILL.forEach(function(f){var n=0;c.beginPath();geo(f[0]).forEach(function(g){n+=path(g,1,2.2)});if(n){c.fillStyle=f[1];c.fill('evenodd')}});
+   if(!ST||ST.roads)ROAD.forEach(function(f){if(z<f[2]||far&&f[2]>12)return;var a=geo(f[0]),n=0;c.strokeStyle=f[1];c.lineWidth=f[3](z);c.beginPath();for(var i=0;i<a.length;i++){n+=path(a[i],0,2.2);if(n>300){c.stroke();c.beginPath();n=0}}if(n)c.stroke()});
+   if(ST&&ST.d)ST.d.forEach(function(s){c.beginPath();if(!path(D[s[0]],1,.6))return;c.globalAlpha=s[2];c.fillStyle=s[1];c.fill('evenodd');c.globalAlpha=s[3];c.strokeStyle='#fff';c.lineWidth=1.2;c.stroke()});
+   c.globalAlpha=1;
+  }}
 }
-var FILL=[['land','#f0ede6'],['wood','#dfe7d6'],['park','#d0e2c9'],['beach','#f3e6bf'],['lake','#96c2ff']],
- ROAD=[['r5','#fff',14,function(z){return z<15?.9:2.2}],['r4','#fff',12.5,function(z){return z<14?1:2.6}],['r3','#fff',11,function(z){return z<12?.6:z<14?1.3:3}],['r2','#fff',10,function(z){return z<12?.9:z<14?1.8:4}],['r1','#fff',0,function(z){return z<12?1.5:z<14?2.6:5}]],WG={};
-function geo(k){return WG[k]||(WG[k]=(DB.basemap[k]||[]).map(world))}
-/* Чёткие канвы (подложка, районы, метро) чуть больше экрана. Во время жеста их картинка только масштабируется,
-   и при отдалении или долгом сдвиге по краям было видно пустое море. Поэтому под ними лежит wide: одна канва
-   с тем же рисунком на несколько экранов вокруг, но менее чёткая. Она готовится в паузах, а не во время жеста. */
-var PAD=.3,WIDE=2.5,SEA='#96c2ff',RET=L.Browser.retina?2:1,CV=[],wide,wideT,still;
-var Live=L.Canvas.extend({
- onAdd:function(m){if(!this._more)CV.push(this);L.Canvas.prototype.onAdd.call(this,m)},
- _update:function(){if(!this._map._animatingZoom||!this._bounds)this.paint(PAD,RET)},
- paint:function(pad,q){
-  var c=this._container,b,s;this.options.padding=pad;L.Renderer.prototype._update.call(this);b=this._bounds;s=b.getSize();
-  q=q||Math.min(RET,Math.sqrt(1e6/(s.x*s.y)));L.DomUtil.setPosition(c,b.min);
-  c.width=Math.round(q*s.x);c.height=Math.round(q*s.y);c.style.width=s.x+'px';c.style.height=s.y+'px';
-  this._ctx.scale(q,q);this._ctx.translate(-b.min.x,-b.min.y);this.fire('update');
- }});
-/* какой запас нужен канве r, чтобы закрыть экран с центром c на масштабе z */
-function need(r,c,z){var s=map.getSize(),d=map.project(c,r._zoom).subtract(map.project(r._center,r._zoom));return Math.max(Math.abs(d.x)/s.x,Math.abs(d.y)/s.y)+(map.getZoomScale(r._zoom,z)-1)/2}
-function short(r,c,z){return need(r,c,z)>r.options.padding+.002}
-function busy(){return map._animatingZoom||map.touchZoom&&map.touchZoom._zooming||map.dragging&&map.dragging.moving()}
-function later(){clearTimeout(wideT);wideT=setTimeout(function(){if(wide&&!busy())wide.paint(WIDE)},220)}
-function live(e){
- var c=map.getCenter(),z=map.getZoom();if(map._animatingZoom||!(e&&e.pinch)&&z!==base._zoom||!short(base,c,z))return;
- if(short(wide,c,z))wide.paint(WIDE);
- clearTimeout(still);still=setTimeout(function(){if(!map._animatingZoom&&short(base,map.getCenter(),map.getZoom()))CV.forEach(function(r){r._onZoomEnd();r.paint(PAD,RET)})},140);
+function thread(make){
+ var P=make(),o;
+ self.onmessage=function(e){var m=e.data;
+  if(m.base){P.init(m.base,m.rings);postMessage({ok:!!new OffscreenCanvas(1,1).getContext('2d')})}
+  else if(m.warm)P.warm(m.warm);
+  else if('style' in m)P.style(m.style);
+  else{if(!o||o.width!==m.pw||o.height!==m.ph)o=new OffscreenCanvas(m.pw,m.ph);P.draw(o.getContext('2d',{alpha:false}),m.z,m.x,m.y,m.pw/m.q,m.ph/m.q,m.q,m.far);var b=o.transferToImageBitmap();postMessage({id:m.id,b:b},[b])}
+ }}
+var SEA='#96c2ff',BB=L.latLngBounds([39.2,21.4],[41.6,24.9]);
+var Tiles=L.Layer.extend({
+ initialize:function(o){L.setOptions(this,o);this.lv=[];this.jobs={};this.busy=0;this.id=0;this.q=L.Browser.retina?2:1;this.S=HOVER?512:256;this.key=''},
+ onAdd:function(m){
+  var s=this;this.el=L.DomUtil.create('div','',this.getPane());
+  this.back=[[9.4,BB],[12.3,L.latLngBounds([40.42,22.72],[40.78,23.16])]].map(function(a){
+   var p=m.project(a[1].getNorthWest(),a[0]).floor(),e=m.project(a[1].getSouthEast(),a[0]).ceil();
+   return{z:a[0],o:p,el:L.DomUtil.create('div','leaflet-zoom-animated',s.el),w:e.x-p.x,h:e.y-p.y}});
+  var kill=function(){(s.ws||[]).forEach(function(w){w.terminate()});s.ws=null},tm;
+  /* поток недоступен (старый браузер, запрет сайта): рисуем здесь же, по одной плитке за кадр */
+  var fail=function(){if(s.P)return;clearTimeout(tm);kill();s.P=painter();s.P.init(DB.basemap,s.rings());if(s.st)s.P.style(s.st);s.jobs={};s.busy=0;s.ready=1;if(s.st)s.redo()};
+  try{
+   var u=URL.createObjectURL(new Blob(['('+thread+')('+painter+')'],{type:'text/javascript'})),up=0;s.ws=[];
+   for(var i=0;i<((navigator.hardwareConcurrency||2)>3?2:1);i++){
+    var w=new Worker(u);s.ws.push(w);w.onerror=function(e){if(e.preventDefault)e.preventDefault();fail()};
+    w.onmessage=function(e){var d=e.data;if(!('ok' in d))return s.done(d.id,d.b);if(!d.ok)return fail();
+     if(++up===s.ws.length){clearTimeout(tm);URL.revokeObjectURL(u)}s.ready=up;s.pump();var me=this;setTimeout(function(){if(s.ws){me.postMessage({warm:'r4'});me.postMessage({warm:'r5'})}},900)};
+    w.postMessage({base:DB.basemap,rings:s.rings()})}
+   tm=setTimeout(fail,8000);
+  }catch(e){fail()}
+ },
+ rings:function(){return DB.districts.map(function(d){return d.ring})},
+ getEvents:function(){return{zoom:this.zoom,viewreset:this.place,move:this.move,moveend:this.end,zoomanim:this.anim}},
+ /* где должна стоять картинка, нарисованная для своего масштаба */
+ place:function(c,z){
+  var m=this._map,o;if(z===undefined){c=m.getCenter();z=m.getZoom()}o=m._getNewPixelOrigin(c,z);
+  this.back.concat(this.lv).forEach(function(l){var k=Math.pow(2,z-l.z),p=l.o.multiplyBy(k).subtract(o);if(k===1)p=p.round();L.DomUtil.setTransform(l.el,p,k)})},
+ zoom:function(){this.place();var s=this;clearTimeout(this.tz);if(!run.on)this.tz=setTimeout(function(){s.want(s._map.getCenter(),s._map.getZoom())},120)},
+ move:function(){if(!this.lv.length||this._map.getZoom()!==this.top().z)return;var c=this._map._getMapPanePos();if(this.at&&this.at.distanceTo(c)<60)return;this.at=c;this.want(this._map.getCenter(),this._map.getZoom())},
+ end:function(){clearTimeout(this.tz);this.place();this.want(this._map.getCenter(),this._map.getZoom())},
+ anim:function(e){this.place(e.center,e.zoom);this.want(e.center,e.zoom)},
+ top:function(){return this.lv[this.lv.length-1]},
+ /* какие плитки нужны, чтобы показать центр c на масштабе z */
+ want:function(c,z,fresh){
+  var m=this._map,S=this.S,l=this.top(),s=this;
+  if(!l||l.z!==z||fresh){
+   l={z:z,o:m._getNewPixelOrigin(c,z).round(),el:L.DomUtil.create('div','leaflet-zoom-animated',this.el),t:{},hold:!!fresh,at:performance.now()};l.el.style.visibility='hidden';this.lv.push(l);
+   /* пустые и самые старые слои не копим */
+   this.lv.slice(0,-1).forEach(function(x,i,a){if(!Object.keys(x.t).some(function(k){return x.t[k].on})||i<a.length-2)s.drop(x)});
+   this.place();
+  }
+  var p=m.project(c,z),h=m.getSize().divideBy(2),r=S*.75,a=[],B=m.project(BB.getNorthWest(),z),E=m.project(BB.getSouthEast(),z);l.need=[];
+  for(var j=Math.floor(Math.max(B.y,p.y-h.y-r)/S);j*S<Math.min(E.y,p.y+h.y+r);j++)for(var i=Math.floor(Math.max(B.x,p.x-h.x-r)/S);i*S<Math.min(E.x,p.x+h.x+r);i++){
+   var k=i+'_'+j,x=i*S,y=j*S,v=x<p.x+h.x&&x+S>p.x-h.x&&y<p.y+h.y&&y+S>p.y-h.y;if(v)l.need.push(k);
+   if(!l.t[k])a.push({k:k,x:x,y:y,l:l,n:(v?0:1e6)+Math.abs(x+S/2-p.x)+Math.abs(y+S/2-p.y)})}
+  Object.keys(l.t).forEach(function(k){var t=l.t[k];if(t.x+S<p.x-h.x-2*S||t.x>p.x+h.x+2*S||t.y+S<p.y-h.y-2*S||t.y>p.y+h.y+2*S){s.free(t);delete l.t[k]}});
+  this.line=a.sort(function(a,b){return a.n-b.n});this.show();this.pump();
+ },
+ free:function(t){if(t.el){t.el.remove();t.el.width=t.el.height=0;t.el=0}t.off=1},
+ drop:function(l){var s=this;Object.keys(l.t).forEach(function(k){s.free(l.t[k])});l.t={};l.el.remove();this.lv=this.lv.filter(function(x){return x!==l})},
+ pump:function(){
+  if(!this.ready)return;var s=this;
+  while(this.busy<(this.ws?3*this.ready:1)){
+   var t=this.line&&this.line.shift();
+   if(!t){if(this.bq&&this.bq.length){t=this.bq.shift();this.send({b:t,z:t.z,x:t.o.x,y:t.o.y,pw:t.w,ph:t.h,q:1,far:1});continue}return}
+   if(t.l.t[t.k]||this.lv.indexOf(t.l)<0)continue;t.l.t[t.k]=t;
+   var n=Math.round(this.S*this.q)+2,g=1/this.q; /* запас в один пиксель вокруг, чтобы между плитками не было щелей */
+   this.send({t:t,z:t.l.z,x:t.x-g,y:t.y-g,pw:n,ph:n,q:this.q});
+  }},
+ send:function(j){
+  var s=this,id=++this.id;this.jobs[id]=j;this.busy++;
+  if(this.ws)this.ws[id%this.ready].postMessage({id:id,z:j.z,x:j.x,y:j.y,pw:j.pw,ph:j.ph,q:j.q,far:j.far});
+  else requestAnimationFrame(function(){if(s.jobs[id]!==j)return;var c=document.createElement('canvas');c.width=j.pw;c.height=j.ph;s.P.draw(c.getContext('2d',{alpha:false}),j.z,j.x,j.y,j.pw/j.q,j.ph/j.q,j.q,j.far);s.done(id,c)})},
+ done:function(id,b){
+  var j=this.jobs[id],c=b;delete this.jobs[id];if(!j)return;this.busy--;
+  if(j.t&&(j.t.off||this.lv.indexOf(j.t.l)<0)){b.close&&b.close();return this.pump()}
+  if(this.ws){c=document.createElement('canvas');c.width=j.pw;c.height=j.ph;c.getContext('bitmaprenderer',{alpha:false}).transferFromImageBitmap(b)}
+  c.style.width=j.pw/j.q+'px';c.style.height=j.ph/j.q+'px';
+  if(j.b){j.b.el.textContent='';j.b.el.appendChild(c)}
+  else{var t=j.t;c.style.left=j.x-t.l.o.x+'px';c.style.top=j.y-t.l.o.y+'px';t.el=c;t.on=1;t.l.el.appendChild(c);this.show()}
+  this.pump()},
+ /* новый слой виден сразу, а при смене цветов только целиком; старые убираем, когда новый закрыл экран */
+ show:function(){
+  var l=this.top();if(!l||this._map._animatingZoom)return;
+  var full=(l.need||[]).every(function(k){return l.t[k]&&l.t[k].on}),s=this;
+  if(full||!l.hold||performance.now()-l.at>600)l.el.style.visibility='';
+  if(full){l.hold=false;this.lv.slice(0,-1).forEach(function(x){s.drop(x)})}},
+ /* цвета районов; если ничего не поменялось, не перерисовываем */
+ paint:function(st){var k=JSON.stringify(st);if(k===this.key)return;var first=!this.key;this.key=k;this.st=st;if(this.ws)this.ws.forEach(function(w){w.postMessage({style:st})});else if(this.P)this.P.style(st);if(first)this.bq=this.back.slice();else this.redo()},
+ redo:function(){this.bq=this.back.slice();if(this.lv.length)this.want(this._map.getCenter(),this._map.getZoom(),1);else this.pump()}
+});
+/* контуры и метро: при зуме линии не толстеют, потому что пересчитываются каждый кадр (их мало) */
+var Lines=L.SVG.extend({_onZoom:function(){this._reset()}});
+/* плавный зум колесом, кнопками и двойным щелчком: масштаб догоняет цель, точка под курсором стоит на месте */
+var run={};
+function halt(){if(!run.on)return;cancelAnimationFrame(run.on);stay(map.getCenter(),map.getZoom())}
+/* конец зума: всё снова встаёт на целые точки экрана */
+function stay(c,z){run.on=0;map._move(c,z,{pinch:true});map._moveEnd(true)}
+function zooming(){return run.on||map.touchZoom&&map.touchZoom._zooming}
+function glide(dz,pt){
+ var z=map.getZoom(),far=function(v){return Math.max(map.getMinZoom(),Math.min(map.getMaxZoom(),v))};
+ if(!run.on){L.Map.prototype._stop.call(map);if(far(z+dz)===z)return;run={to:z,t:performance.now()};if(G.tip&&map.hasLayer(G.tip))map.removeLayer(G.tip);map._moveStart(true,false);run.on=requestAnimationFrame(glideStep)}
+ run.to=far(run.to+dz);run.pt=pt;run.ll=map.containerPointToLatLng(pt);clearTimeout(run.w);
+ run.w=setTimeout(function(){if(run.on)base.want(glideTo(run.to),run.to)},90);
 }
-function liveAnim(e){
- var c=map.getCenter(),z=map.getZoom(),k=wide._container;if(e.zoom>=z||!short(wide,e.center,e.zoom))return;
- k.style.transition='none';wide._center=c;wide._zoom=z;wide.paint(Math.max(WIDE,need(wide,e.center,e.zoom)+.02));k.getBoundingClientRect();k.style.transition='';wide._updateTransform(e.center,e.zoom);
+function glideTo(z){var c=map.unproject(map.project(run.ll,z).subtract(run.pt.subtract(map.getSize().divideBy(2))),z);return map._limitCenter(c,z,BB)}
+function glideStep(t){
+ var z=map.getZoom(),k=1-Math.exp(-Math.max(4,Math.min(60,t-run.t))/75);run.t=t;z+=(run.to-z)*k;if(Math.abs(run.to-z)<.006)z=run.to;
+ if(z===run.to)return stay(glideTo(z),z);
+ map._move(glideTo(z),z);run.on=requestAnimationFrame(glideStep);
 }
-function ringW(r){var a=[],y=0,x=0;r.forEach(function(p){var u=Math.round(p[0]*1e5),v=Math.round(p[1]*1e5);a.push(u-y,v-x);y=u;x=v});return world(a)}
-var Base=Live.extend({_draw:function(){
- var m=this._map,b=this._bounds,c=this._ctx;if(!m||!b)return;
- var more=this._more,z=this._zoom,k=256*Math.pow(2,z),o=m.getPixelOrigin(),ox=o.x,oy=o.y,x0=(b.min.x+ox-8)/k,y0=(b.min.y+oy-8)/k,x1=(b.max.x+ox+8)/k,y1=(b.max.y+oy+8)/k;
- var path=function(g,close){
-  var q=g.b,p=g.p,n=p.length,x,y,dx,dy;if(q[0]>x1||q[2]<x0||q[1]>y1||q[3]<y0)return 0;
-  var lx=p[0]*k-ox,ly=p[1]*k-oy;c.moveTo(lx,ly);
-  for(var i=2;i<n;i+=2){x=p[i]*k-ox;y=p[i+1]*k-oy;dx=x-lx;dy=y-ly;if(dx*dx+dy*dy<2.2&&i<n-2)continue;c.lineTo(x,y);lx=x;ly=y}
-  if(close)c.closePath();return 1};
- c.lineCap=c.lineJoin='round';c.fillStyle=SEA;c.fillRect(b.min.x,b.min.y,b.max.x-b.min.x,b.max.y-b.min.y);
- FILL.forEach(function(f){c.beginPath();geo(f[0]).forEach(function(g){path(g,1)});c.fillStyle=f[1];c.fill('evenodd')});
- if(!G.tiles)ROAD.forEach(function(f){if(z<f[2]||more&&f[2]>12)return;var a=geo(f[0]),n=0;c.strokeStyle=f[1];c.lineWidth=f[3](z);c.beginPath();for(var i=0;i<a.length;i++){n+=path(a[i]);if(n>300){c.stroke();c.beginPath();n=0}}c.stroke()});
- if(more)more(c,path);
-}});
-var Wide=Base.extend({
- _update:function(){if(this._bounds)later();else this.paint(PAD,.1)},
- _reset:function(){this._postponeUpdatePaths=false;this._onZoom();later()},
- _more:function(c,path){
-  if(S.mode!=='city'||!G.rd)return;
-  for(var o=G.rd._drawFirst;o;o=o.next){var l=o.layer,s=l.options;c.beginPath();if(!path(l.w||(l.w=ringW(s.ring)),1))continue;c.globalAlpha=s.fillOpacity;c.fillStyle=s.fillColor;c.fill();c.globalAlpha=s.opacity;c.strokeStyle=s.color;c.lineWidth=s.weight;c.stroke()}
-  c.globalAlpha=1;if(G.ml&&map.hasLayer(G.ml))G.ml.eachLayer(function(l){c.beginPath();path(l.w||(l.w=ringW(l.options.ring)));c.strokeStyle=l.options.color;c.lineWidth=l.options.weight;c.stroke()});
- }});
+function glideInit(){
+ map._stop=function(){halt();return L.Map.prototype._stop.call(this)};
+ /* во время зума положения не округляются до целых точек, иначе названия и линии дрожат */
+ map._getNewPixelOrigin=function(c,z){var p=this.project(c,z)._subtract(this.getSize()._divideBy(2))._add(this._getMapPanePos());return zooming()?p:p._round()};
+ map.latLngToLayerPoint=function(l){var p=this.project(L.latLng(l));return(zooming()?p:p._round())._subtract(this.getPixelOrigin())};
+ L.Marker.include({update:function(){if(this._icon&&this._map){var p=this._map.latLngToLayerPoint(this._latlng);this._setPos(zooming()?p:p.round())}return this}});
+ map.options.zoomAnimation=false; /* после щипка карта сразу стоит на месте, без лишней четверти секунды */
+ map.setZoom=function(z,o){if(o&&o.animate===false)return L.Map.prototype.setZoom.call(map,z,o);return map.zoomIn(z-map.getZoom())};
+ map.zoomIn=function(d){glide(d==null?1:d,map.getSize().divideBy(2));return map};map.zoomOut=function(d){return map.zoomIn(-(d||1))};
+ map.on('dblclick',function(e){glide(e.originalEvent.shiftKey?-1:1,e.containerPoint)});
+ L.DomEvent.on(map.getContainer(),'wheel',function(e){
+  var d=e.ctrlKey&&!e.deltaMode?-e.deltaY*.0144:-e.deltaY*(e.deltaMode===1?20:e.deltaMode===2?300:1)/200;L.DomEvent.preventDefault(e);if(d)glide(Math.max(-1,Math.min(1,d)),map.mouseEventToContainerPoint(e))});
+}
 var INK='#0f2f45',HOVER=!window.matchMedia||matchMedia('(hover:hover)').matches;
 function init(){
- map=L.map('map',{zoomControl:false,minZoom:8,maxZoom:18,preferCanvas:true,zoomSnap:HOVER?.5:0,bounceAtZoomLimits:false,maxBounds:BB,maxBoundsViscosity:1,attributionControl:true});
+ map=L.map('map',{zoomControl:false,minZoom:8,maxZoom:18,preferCanvas:true,zoomSnap:HOVER?.5:0,scrollWheelZoom:false,doubleClickZoom:false,bounceAtZoomLimits:false,maxBounds:BB,maxBoundsViscosity:1,attributionControl:true});
  map.attributionControl.setPrefix('');L.control.zoom({position:'bottomright'}).addTo(map);
- map.setView([40.6,22.95],11);minZ();
- [['wide',140],['base',150],['tiles',170],['dist',400],['poi',450],['lab',610]].forEach(function(p){map.createPane(p[0]).style.zIndex=p[1]});
- ['wide','base','poi','lab'].forEach(function(p){map.getPane(p).style.pointerEvents='none'});
- wide=new Wide({pane:'wide'}).addTo(map);base=new Base({pane:'base'}).addTo(map);
+ glideInit();map.setView([40.6,22.95],11);minZ();
+ [['base',150],['tiles',170],['dist',400],['poi',450],['lab',610]].forEach(function(p){map.createPane(p[0]).style.zIndex=p[1]});
+ ['base','dist','poi','lab'].forEach(function(p){map.getPane(p).style.pointerEvents='none'});
+ base=new Tiles({pane:'base'}).addTo(map);
  map.attributionControl.addAttribution(C.tilesAttribution||'&copy; OpenStreetMap');map.attributionControl.addAttribution('Overture Maps');
- if(C.tiles&&/^http/.test(location.protocol)){var ok=0,tl=L.tileLayer(C.tiles,{pane:'tiles',className:'tiles',maxZoom:19,detectRetina:false,referrerPolicy:'strict-origin-when-cross-origin'});tl.on('tileload',function(){if(!ok++){G.tiles=true;base._redraw()}});var bad=0;tl.on('tileerror',function(){if(++bad>6&&!ok)map.removeLayer(tl)});tl.addTo(map)}
- var rd=G.rd=new Live({pane:'dist'}); /* одна канва на все районы */
- DB.districts.slice().sort(function(a,b){return area(b)-area(a)}).forEach(function(d){
-  var p=dl[d.id]=L.polygon(d.ring,{pane:'dist',renderer:rd,ring:d.ring,weight:1.2,color:'#fff'});
-  p.on('click',function(e){L.DomEvent.stop(e);pick(d.id)});
-  if(HOVER)p.on('mouseover',function(){if(S.d!==d.id)p.setStyle({weight:1.6,color:INK,opacity:1}).bringToFront()}).on('mouseout',paint);
-  if(HOVER)p.bindTooltip(function(){return'<b>'+esc(d.name[lang])+'</b><br>'+ttl()+': '+fmt(val(d),d)+(askOn()&&CR!=='off'?'<br><small>'+t().src+': '+esc(DB.stats.asking.source)+'</small>':'')},{sticky:true});
+ if(C.tiles&&/^http/.test(location.protocol)){var ok=0,tl=L.tileLayer(C.tiles,{pane:'tiles',className:'tiles',maxZoom:19,detectRetina:false,referrerPolicy:'strict-origin-when-cross-origin'});tl.on('tileload',function(){if(!ok++){G.tiles=true;paint()}});var bad=0;tl.on('tileerror',function(){if(++bad>6&&!ok)map.removeLayer(tl)});tl.addTo(map)}
+ /* контур поверх плиток: выбранный район, сравнение, район под курсором */
+ var rd=new Lines({pane:'dist',padding:.35});G.ord=DB.districts.slice().sort(function(a,b){return area(b)-area(a)});
+ G.ord.forEach(function(d){
+  dl[d.id]=L.polygon(d.ring,{pane:'dist',renderer:rd,interactive:false,color:INK,opacity:1,fill:true});
   dlab[d.id]=L.marker(d.label,{pane:'lab',interactive:false,keyboard:false});
  });
  metroInit();pins=L.layerGroup().addTo(map);towns=L.layerGroup().addTo(map);
- map.on('resize',function(){wide.paint(WIDE)}).on('move',live).on('zoomanim',liveAnim).on('moveend',function(){clearTimeout(still)});
+ map.on('click',function(e){var d=over(e);if(d)pick(d.id)});
+ if(HOVER)map.on('mousemove',function(e){if(!run.on)hover(map.dragging.moving()?null:over(e),e.latlng)}).on('mouseout',function(){hover(null)});
+ var hid;document.addEventListener('visibilitychange',function(){if(document.hidden)hid=Date.now();else if(hid&&Date.now()-hid>60000)base.redo()}); /* после сна видеокарта могла забыть картинки */
  var raf;map.on('zoomend',function(){cancelAnimationFrame(raf);raf=requestAnimationFrame(function(){drawPins();labels();metro()})});
- (window.requestIdleCallback||function(f){setTimeout(f,900)})(function(){geo('r4');(window.requestIdleCallback||setTimeout)(function(){geo('r5')})});
  render();map.invalidateSize({animate:false,pan:false});minZ();S.d&&S.mode==='city'?pick(S.d):S.mode==='city'?fit():fitObj();
  var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){map.invalidateSize();minZ()},120)});
 }
-var BB=L.latLngBounds([39.2,21.4],[41.6,24.9]);
 /* дальше этого масштаба на экран попал бы край данных */
 function minZ(){map.setMinZoom(Math.max(8,map.getBoundsZoom(BB,true)))}
 function fit(){var a=DB.districts.filter(match);if(!a.length)return;if(!S.group&&!S.q){a=a.filter(function(d){return['lagkadas','chalastra','mygdonia','kallithea','sindos-kalochori','chortiatis-asvestochori','peraia','neoi-epivates'].indexOf(d.id)<0});if($('#map').clientWidth<600)a=a.filter(function(d){return['thermi','panorama','efkarpia','pefka'].indexOf(d.id)<0})}
  var b=L.latLngBounds([]);var all=!S.group&&!S.q;a.forEach(function(d){all&&area(d)>.0012?b.extend(d.label):b.extend(dl[d.id].getBounds())});map.fitBounds(b,{padding:[16,16],animate:false})}
 function fitObj(){var a=DB.listings.items.filter(function(o){return o.lat&&mObj(o)});if(a.length)map.fitBounds(L.latLngBounds(a.map(function(o){return[o.lat,o.lon]})),{paddingTopLeft:[40,40],paddingBottomRight:[40,56],maxZoom:15,animate:false})}
+/* район под указателем */
+function over(e){
+ if(S.mode!=='city'||e.originalEvent&&e.originalEvent.target.closest&&e.originalEvent.target.closest('.leaflet-marker-icon,.leaflet-control,.leaflet-popup'))return null;
+ var y=e.latlng.lat,x=e.latlng.lng;for(var i=G.ord.length-1;i>=0;i--){var d=G.ord[i],b=dl[d.id].getBounds();if(y>=b.getSouth()&&y<=b.getNorth()&&x>=b.getWest()&&x<=b.getEast()&&within(d.ring,y,x))return d}return null}
+function within(r,y,x){var v=false;for(var i=0,j=r.length-1;i<r.length;j=i++)if((r[i][0]>y)!==(r[j][0]>y)&&x<(r[j][1]-r[i][1])*(y-r[i][0])/(r[j][0]-r[i][0])+r[i][1])v=!v;return v}
+function hover(d,ll){
+ var id=d?d.id:'';
+ if(!G.tip)G.tip=L.tooltip({sticky:true});
+ if(id!==G.hov){G.hov=id;map.getContainer().style.cursor=id?'pointer':'';marks();if(id)G.tip.setContent('<b>'+esc(d.name[lang])+'</b><br>'+ttl()+': '+fmt(val(d),d)+(askOn()&&CR!=='off'?'<br><small>'+t().src+': '+esc(DB.stats.asking.source)+'</small>':''))}
+ if(id&&!run.on){G.tip.setLatLng(ll);if(!map.hasLayer(G.tip))G.tip.addTo(map)}else if(map.hasLayer(G.tip))map.removeLayer(G.tip)}
+/* сами районы нарисованы на плитках, здесь только контуры */
+function marks(){
+ G.ord.forEach(function(d){
+  var p=dl[d.id],s=S.d===d.id,c=S.cmp.indexOf(d.id)>=0,h=G.hov===d.id;if(S.mode!=='city'||!(s||c||h)){if(map.hasLayer(p))map.removeLayer(p);return}
+  /* заливка .583 поверх плитки с .76 даёт ровно .9 */
+  p.setStyle({fillColor:color(val(d)),fillOpacity:s&&match(d)?.583:0,weight:s?2:1.6,dashArray:c&&!s&&!h?'5 4':null});if(!map.hasLayer(p))p.addTo(map);if(s||h)p.bringToFront()})}
 function paint(){
- DB.districts.forEach(function(d){var p=dl[d.id];if(S.mode!=='city'){map.removeLayer(p);return}if(!map.hasLayer(p))p.addTo(map);
-  var m=match(d),s=S.d===d.id,c=S.cmp.indexOf(d.id)>=0;
-  p.setStyle({fillColor:color(val(d)),fillOpacity:!m?.12:s?.9:.76,color:s||c?INK:'#fff',weight:s?2:c?1.6:1.2,opacity:m||s||c?1:.5,dashArray:c&&!s?'5 4':null});if(s||c)p.bringToFront()});
- labels();legend();later();
+ var ix={};DB.districts.forEach(function(d,i){ix[d.id]=i});
+ base.paint({roads:!G.tiles,d:S.mode==='city'?G.ord.map(function(d){var m=match(d);return[ix[d.id],color(val(d)),m?.76:.12,m?1:.5]}):null});marks();
+ labels();legend();
 }
 function two(n){if(n.length<15)return[n];var i=n.indexOf(' — ');if(i>0)return[n.slice(0,i+2),n.slice(i+3)];i=n.lastIndexOf(' ');return i>0?[n.slice(0,i),n.slice(i+1)]:[n]}
 /* помещается ли подпись целиком внутрь района */
-function fits(d,x,y,w,h){return[[-1,-1],[1,-1],[1,1],[-1,1]].every(function(c){
- var q=map.layerPointToLatLng([x+c[0]*w/2,y+c[1]*h/2]),r=d.ring,v=false;
- for(var i=0,j=r.length-1;i<r.length;j=i++)if((r[i][0]>q.lat)!==(r[j][0]>q.lat)&&q.lng<(r[j][1]-r[i][1])*(q.lat-r[i][0])/(r[j][0]-r[i][0])+r[i][1])v=!v;
- return v})}
+function fits(d,x,y,w,h){return[[-1,-1],[1,-1],[1,1],[-1,1]].every(function(c){var q=map.layerPointToLatLng([x+c[0]*w/2,y+c[1]*h/2]);return within(d.ring,q.lat,q.lng)})}
 function labels(){
  if(!map)return;var z=map.getZoom(),box=(S.pinBox||[]).slice(),st=S.mode==='city'&&z>=12?MS.map(function(p){var q=map.latLngToLayerPoint([p[0],p[1]]);return[q.x-5,q.y-5,q.x+5,q.y+5]}):[];
  DB.districts.slice().sort(function(a,b){return(b.id===S.d)-(a.id===S.d)||area(b)-area(a)}).forEach(function(d){
@@ -463,8 +572,8 @@ function openMany(a,ll){L.popup({maxWidth:270,maxHeight:260,className:'many'}).s
 var MS=[[40.62628,22.96059,'Πανεπιστήμιο',2024],[40.6308,22.95419,'Σιντριβάνι',2024],[40.63469,22.94652,'Αγίας Σοφίας',2024],[40.63699,22.94213,'Βενιζέλου',2024],[40.64098,22.93445,'Δημοκρατίας',2024],[40.64396,22.92875,'Νέος Σιδηροδρομικός Σταθμός',2024],[40.61199,22.95734,'Φλέμινγκ',2024],[40.61583,22.96046,'Ευκλείδης',2024],[40.61971,22.96303,'Παπάφη',2024],[40.60621,22.95785,'Ανάληψη',2024],[40.60107,22.95853,'25ης Μαρτίου',2024],[40.59504,22.96068,'Βούλγαρη',2024],[40.59327,22.96886,'Νέα Ελβετία',2024],[40.59161,22.95713,'Νομαρχία',2026],[40.5784,22.95447,'Αρετσού',2026],[40.58472,22.95309,'Καλαμαριά',2026],[40.56761,22.96671,'Μίκρα',2026],[40.57194,22.96141,'Νέα Κρήνη',2026]];
 var ML=[['Νέος Σιδηροδρομικός Σταθμός','Δημοκρατίας','Βενιζέλου','Αγίας Σοφίας','Σιντριβάνι','Πανεπιστήμιο','Παπάφη','Ευκλείδης','Φλέμινγκ','Ανάληψη','25ης Μαρτίου','Βούλγαρη','Νέα Ελβετία'],['25ης Μαρτίου','Νομαρχία','Καλαμαριά','Αρετσού','Νέα Κρήνη','Μίκρα']];
 function metroInit(){
- var by={},r=new Live({pane:'poi'});MS.forEach(function(p){by[p[2]]=p});G.ml=L.layerGroup();G.ms=L.layerGroup();
- [['#fff',2],['#191919',0]].forEach(function(c){ML.forEach(function(l){var g=l.map(function(n){return[by[n][0],by[n][1]]});L.polyline(g,{ring:g,pane:'poi',renderer:r,color:c[0],plus:c[1],interactive:false}).addTo(G.ml)})});
+ var by={},r=new Lines({pane:'poi',padding:.35});MS.forEach(function(p){by[p[2]]=p});G.ml=L.layerGroup();G.ms=L.layerGroup();
+ [['#fff',(window.devicePixelRatio||1)%1?2.7:2],['#191919',0]].forEach(function(c){ML.forEach(function(l){var g=l.map(function(n){return[by[n][0],by[n][1]]});L.polyline(g,{pane:'poi',renderer:r,color:c[0],plus:c[1],interactive:false}).addTo(G.ml)})});
  MS.forEach(function(p){L.marker([p[0],p[1]],{icon:L.divIcon({className:'mt',iconSize:[10,10]}),keyboard:false}).bindTooltip(function(){return'<b>'+esc(p[2])+'</b><br>'+t().metroN+', '+t().opened+' '+p[3]}).addTo(G.ms)});
 }
 function metro(){
@@ -473,5 +582,5 @@ function metro(){
  map.getContainer().classList.toggle('far',z<13.5);put(G.ml,on);put(G.ms,on&&z>=12);
 }
 function render(){top();tabTxt();side();drawPins();paint();metro();cmpBar();hash()}
-window.VIMAP={state:S,get map(){return map},pick:pick,setMode:setMode,get db(){return DB}};
+window.VIMAP={state:S,get tiles(){return base},get map(){return map},pick:pick,setMode:setMode,get db(){return DB}};
 })();
