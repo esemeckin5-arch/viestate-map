@@ -22,7 +22,7 @@ deals:'Цены реальных сделок',dealsBelt:{city:'муниципа
 str:'Посуточная аренда',strCity:'По городу в целом, не по району',adr:'Средняя цена за ночь',occ:'Загрузка',yr:'Доход в год на объект',
 pros:'Плюсы',cons:'Минусы',dist:'Расстояния по прямой',dc:'До центра',ds:'До моря',da:'До аэропорта',dm:'Ближайшее метро',
 infra:'Инфраструктура в районе',i:{metro:'Станции метро',bus:'Остановки автобусов',school:'Школы',kinder:'Детские сады',uni:'Вузы и кампусы',clinic:'Больницы и клиники',shop:'Супермаркеты',park:'Парки, га'},
-allAg:'Все объекты Vi.Estate',showOn:'Показать на карте',
+objs:'Объекты в районе',noObj:'Сейчас у агентства нет объектов в этом районе.',allAg:'Все объекты Vi.Estate',showOn:'Показать на карте',
 calc:'Калькулятор',m2:'Площадь, м²',buy:'Покупка',rentM:'Аренда в месяц',
 ak:{t:'Цены предложений, аренда и рост',y:'Ориентиры на',g:'рост',to:'к',ck:'сверено',m:'методика и первоисточники описаны на карте автора',cT:'Оценка по состоянию',no:'Нужен ремонт',reno:'С ремонтом',neu:'Новостройка или полная реконструкция',cN:'Расчётная оценка: средняя цена района с поправкой на состояние, не данные о продажах',rm:'Аренда, €/м² в мес.',ry:'Аренда в год',est:'оценка по соседним районам',near:'рост по соседней зоне',yT:'Доходность, расчёт',yN:'Аренда за год к средней цене предложений, до налогов и расходов. Наш расчёт',vs:'Объекты Vi.Estate, продажа',vr:'Объекты Vi.Estate, аренда',av:'Средняя цена предложений',mid:'На карте аренда показана по середине диапазона',avs:'средняя цена'},offer:'Цены предложений, не сделок',zone:'Зона',wide:'Отдельной цифры для района нет, показана более широкая зона',upd:'обновлено',src:'Источник',
 addC:'Добавить к сравнению',rmC:'Убрать из сравнения',cmp:'Сравнить',cmpT:'Сравнение районов',cmpN:'Выбрано районов',cmpMax:'Можно сравнить до 4 районов',close:'Закрыть',back:'К списку районов',
@@ -46,7 +46,7 @@ deals:'Τιμές πραγματικών συναλλαγών',dealsBelt:{city:'
 str:'Βραχυχρόνια μίσθωση',strCity:'Για όλη την πόλη, όχι για την περιοχή',adr:'Μέση τιμή διανυκτέρευσης',occ:'Πληρότητα',yr:'Ετήσιο έσοδο ανά ακίνητο',
 pros:'Πλεονεκτήματα',cons:'Μειονεκτήματα',dist:'Αποστάσεις σε ευθεία',dc:'Από το κέντρο',ds:'Από τη θάλασσα',da:'Από το αεροδρόμιο',dm:'Κοντινότερο μετρό',
 infra:'Υποδομές στην περιοχή',i:{metro:'Σταθμοί μετρό',bus:'Στάσεις λεωφορείων',school:'Σχολεία',kinder:'Νηπιαγωγεία',uni:'Πανεπιστημιακές μονάδες',clinic:'Νοσοκομεία και κλινικές',shop:'Σούπερ μάρκετ',park:'Πάρκα, εκτάρια'},
-allAg:'Όλα τα ακίνητα Vi.Estate',showOn:'Προβολή στον χάρτη',
+objs:'Ακίνητα στην περιοχή',noObj:'Το γραφείο δεν έχει τώρα ακίνητα σε αυτή την περιοχή.',allAg:'Όλα τα ακίνητα Vi.Estate',showOn:'Προβολή στον χάρτη',
 calc:'Υπολογισμός',m2:'Εμβαδόν, τ.μ.',buy:'Αγορά',rentM:'Ενοίκιο ανά μήνα',
 ak:{t:'Ζητούμενες τιμές, ενοίκια και μεταβολή',y:'Ενδεικτικές τιμές',g:'μεταβολή',to:'έναντι',ck:'έλεγχος',m:'η μέθοδος και οι αρχικές πηγές αναφέρονται στον χάρτη της δημιουργού',cT:'Εκτίμηση ανά κατάσταση',no:'Χρήζει ανακαίνισης',reno:'Ανακαινισμένο',neu:'Νεόδμητο ή πλήρης ανακατασκευή',cN:'Υπολογιστική εκτίμηση: μέση τιμή της περιοχής προσαρμοσμένη στην κατάσταση, όχι στοιχεία πωλήσεων',rm:'Ενοίκιο, €/τ.μ. τον μήνα',ry:'Ενοίκιο ανά έτος',est:'εκτίμηση από γειτονικές περιοχές',near:'μεταβολή γειτονικής ζώνης',yT:'Απόδοση, υπολογισμός',yN:'Ετήσιο ενοίκιο προς τη μέση ζητούμενη τιμή, προ φόρων και εξόδων. Δικός μας υπολογισμός',vs:'Ακίνητα Vi.Estate, πώληση',vr:'Ακίνητα Vi.Estate, ενοικίαση',av:'Μέση ζητούμενη τιμή',mid:'Στον χάρτη το ενοίκιο εμφανίζεται στο μέσο του εύρους',avs:'μέση τιμή'},offer:'Ζητούμενες τιμές, όχι συναλλαγών',zone:'Ζώνη',wide:'Δεν υπάρχει ξεχωριστή τιμή για την περιοχή, εμφανίζεται ευρύτερη ζώνη',upd:'ενημέρωση',src:'Πηγή',
 addC:'Προσθήκη στη σύγκριση',rmC:'Αφαίρεση από τη σύγκριση',cmp:'Σύγκριση',cmpT:'Σύγκριση περιοχών',cmpN:'Επιλεγμένες περιοχές',cmpMax:'Έως 4 περιοχές',close:'Κλείσιμο',back:'Στη λίστα περιοχών',
@@ -70,7 +70,7 @@ deals:'Actual sale prices',dealsBelt:{city:'Municipality of Thessaloniki',west:'
 str:'Short lets',strCity:'Citywide, not for this district',adr:'Average nightly rate',occ:'Occupancy',yr:'Yearly revenue per listing',
 pros:'Pros',cons:'Cons',dist:'Straight-line distances',dc:'To the centre',ds:'To the sea',da:'To the airport',dm:'Nearest metro',
 infra:'Amenities in the district',i:{metro:'Metro stations',bus:'Bus stops',school:'Schools',kinder:'Kindergartens',uni:'University sites',clinic:'Hospitals and clinics',shop:'Supermarkets',park:'Parks, hectares'},
-allAg:'All Vi.Estate properties',showOn:'Show on map',
+objs:'Properties in the district',noObj:'The agency has no properties here right now.',allAg:'All Vi.Estate properties',showOn:'Show on map',
 calc:'Calculator',m2:'Area, m²',buy:'Purchase',rentM:'Monthly rent',
 ak:{t:'Asking prices, rents and change',y:'Benchmarks for',g:'change',to:'vs',ck:'checked',m:'method and primary sources are described on the author’s map',cT:'Estimate by condition',no:'Needs renovation',reno:'Renovated',neu:'New build or full reconstruction',cN:'Calculated estimate: the district average adjusted for condition, not sales data',rm:'Rent, €/m² per month',ry:'Rent per year',est:'estimated from nearby districts',near:'change for the nearest zone',yT:'Yield, calculated',yN:'Annual rent against the average asking price, before tax and costs. Our calculation',vs:'Vi.Estate listings, sale',vr:'Vi.Estate listings, rent',av:'Average asking price',mid:'The map uses the middle of the rent range',avs:'average price'},offer:'Asking prices, not sale prices',zone:'Zone',wide:'No separate figure for this district; a wider zone is shown',upd:'updated',src:'Source',
 addC:'Add to comparison',rmC:'Remove from comparison',cmp:'Compare',cmpT:'District comparison',cmpN:'Districts selected',cmpMax:'Up to 4 districts',close:'Close',back:'Back to districts',
@@ -175,8 +175,10 @@ function onAct(e){
  else if(a==='cmpx'){S.cmp=[];side();cmpBar();paint()}
  else if(a==='close')$('dialog').close();
  else if(a==='more'){S.limit+=30;side(true)}
- else if(a==='pin'){e.preventDefault();var o=DB.listings.items.find(function(x){return x.id===+v});if(o&&o.lat){map.setView([o.lat,o.lon],Math.max(map.getZoom(),15),{animate:false});openObj(o)}}
+ else if(a==='allag'){allAg();setMode('agency')}
+ else if(a==='pin'){e.preventDefault();if(S.mode==='city'){allAg();setMode('agency')}var o=DB.listings.items.find(function(x){return x.id===+v});if(o&&o.lat){map.setView([o.lat,o.lon],Math.max(map.getZoom(),15),{animate:false});openObj(o)}}
 }
+function allAg(){S.region=S.group=S.deal=S.ready=S.type=S.cond=S.market='';S.maxP=S.rooms=0}
 function onInput(e){
  var k=e.target.dataset.k;if(!k)return;
  if(k==='m2'){S.m2=Math.max(0,+e.target.value||0);$('#calc').innerHTML=calc(DB.by[S.d]);return}
@@ -266,7 +268,8 @@ function card(d){
  +'<h3>'+T.calc+'</h3><div class="box pad"><label><span class="lbl">'+T.m2+'</span><input type="number" min="10" max="1000" data-k="m2" value="'+S.m2+'"></label><table id="calc" style="margin-top:10px">'+calc(d)+'</table></div>'+(k&&(CR!=='off'||d.f_deal.v)?'<p class="src">'+(askBy('',d.f_deal.v?'; ':'.'))+(d.f_deal.v?T.rd.s+': '+T.rd.src+'.':'')+'</p>':'')
  +'<div class="pc" style="margin-top:20px"><div><strong>'+T.pros+'</strong>'+x.p.map(function(p){return'<p>'+esc(p)+'</p>'}).join('')+'</div><div><strong>'+T.cons+'</strong>'+x.c.map(function(p){return'<p>'+esc(p)+'</p>'}).join('')+'</div></div>'
  +'<h3>'+T.dist+'</h3><table>'+tr(T.dc,km(d.dist.center))+tr(T.ds,km(d.dist.sea))+tr(T.da,km(d.dist.air))+tr(T.dm+': '+esc(d.dist.metro[0]),km(d.dist.metro[1]))+'</table>'
- +(T.bs[d.border]?'<p class="src">'+T.bnd+': '+T.bs[d.border]+'.</p>':'')+'<h3>'+T.infra+'</h3><table>'+Object.keys(T.i).map(function(k){var v=d.infra[k];return v||k==='metro'?tr(T.i[k],nf(v,k==='park'?1:0)):tr(T.i[k],T.nd,1)}).join('')+'</table><p class="src">'+T.src+': OpenStreetMap, Overture Maps, '+dt('2026-12')+'.</p>';
+ +(T.bs[d.border]?'<p class="src">'+T.bnd+': '+T.bs[d.border]+'.</p>':'')+'<h3>'+T.infra+'</h3><table>'+Object.keys(T.i).map(function(k){var v=d.infra[k];return v||k==='metro'?tr(T.i[k],nf(v,k==='park'?1:0)):tr(T.i[k],T.nd,1)}).join('')+'</table><p class="src">'+T.src+': OpenStreetMap, Overture Maps, '+dt('2026-12')+'.</p>'
+ +'<h3>'+T.objs+': '+d.obj.length+'</h3>'+(d.obj.length?'<div class="cards">'+d.obj.map(obj).join('')+'</div>':'<p>'+T.noObj+'</p>')+'<button class="btn" data-a="allag">'+T.allAg+'</button>';
 }
 var LINK={ru:'/ru/nedvizhimost/',el:'/el/akinito/',en:'/en/propertyDetails/'};
 function url(o){return o.city?httpUrl(o.url):(C.site||'https://www.viestate.gr')+LINK[lang]+(+o.id)}
