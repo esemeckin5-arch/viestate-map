@@ -189,7 +189,7 @@ function onInput(e){
  $('#list').innerHTML=S.mode==='city'?listCity():listAg();drawPins();paint();hash();
 }
 function rangeTxt(k){var v=S[k];return v?eur(v,k==='maxRent'?1:0):t().any}
-function setMode(m){S.mode=m;S.d='';S.limit=30;if(map)map.closePopup();render();m==='city'?fit():fitObj()}
+function setMode(m){S.mode=m;S.d='';S.limit=30;if(map)map.closePopup();render()} /* карта остаётся там, где её оставили */
 /* телефон: закладка сворачивает панель, карта занимает весь экран. Панель едет поверх карты, размер карты меняется один раз */
 var panT;
 function off(){return $('#app').dataset.panel==='off'}
@@ -356,7 +356,6 @@ function liveAnim(e){
  var c=map.getCenter(),z=map.getZoom(),k=wide._container;if(e.zoom>=z||!short(wide,e.center,e.zoom))return;
  k.style.transition='none';wide._center=c;wide._zoom=z;wide.paint(Math.max(WIDE,need(wide,e.center,e.zoom)+.02));k.getBoundingClientRect();k.style.transition='';wide._updateTransform(e.center,e.zoom);
 }
-var NORTH=world([4100000,0]).p[1];
 function ringW(r){var a=[],y=0,x=0;r.forEach(function(p){var u=Math.round(p[0]*1e5),v=Math.round(p[1]*1e5);a.push(u-y,v-x);y=u;x=v});return world(a)}
 var Base=Live.extend({_draw:function(){
  var m=this._map,b=this._bounds,c=this._ctx;if(!m||!b)return;
@@ -367,7 +366,6 @@ var Base=Live.extend({_draw:function(){
   for(var i=2;i<n;i+=2){x=p[i]*k-ox;y=p[i+1]*k-oy;dx=x-lx;dy=y-ly;if(dx*dx+dy*dy<2.2&&i<n-2)continue;c.lineTo(x,y);lx=x;ly=y}
   if(close)c.closePath();return 1};
  c.lineCap=c.lineJoin='round';c.fillStyle=SEA;c.fillRect(b.min.x,b.min.y,b.max.x-b.min.x,b.max.y-b.min.y);
- var N=NORTH*k-oy;if(N>b.min.y){c.fillStyle=FILL[0][1];c.fillRect(b.min.x,b.min.y,b.max.x-b.min.x,N-b.min.y)}
  FILL.forEach(function(f){c.beginPath();geo(f[0]).forEach(function(g){path(g,1)});c.fillStyle=f[1];c.fill('evenodd')});
  if(!G.tiles)ROAD.forEach(function(f){if(z<f[2]||more&&f[2]>12)return;var a=geo(f[0]),n=0;c.strokeStyle=f[1];c.lineWidth=f[3](z);c.beginPath();for(var i=0;i<a.length;i++){n+=path(a[i]);if(n>300){c.stroke();c.beginPath();n=0}}c.stroke()});
  if(more)more(c,path);
@@ -402,7 +400,7 @@ function init(){
  map.on('resize',function(){wide.paint(WIDE)}).on('move',live).on('zoomanim',liveAnim).on('moveend',function(){clearTimeout(still)});
  var raf;map.on('zoomend',function(){cancelAnimationFrame(raf);raf=requestAnimationFrame(function(){drawPins();labels();metro()})});
  (window.requestIdleCallback||function(f){setTimeout(f,900)})(function(){geo('r4');(window.requestIdleCallback||setTimeout)(function(){geo('r5')})});
- render();S.d&&S.mode==='city'?pick(S.d):S.mode==='city'?fit():fitObj();
+ render();map.invalidateSize({animate:false,pan:false});minZ();S.d&&S.mode==='city'?pick(S.d):S.mode==='city'?fit():fitObj();
  var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){map.invalidateSize();minZ()},120)});
 }
 var BB=L.latLngBounds([39.2,21.4],[41.6,24.9]);
