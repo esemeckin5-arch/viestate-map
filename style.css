@@ -37,11 +37,20 @@ h3{font-size:22px;line-height:1.3;margin:30px 0 12px;font-weight:300;text-wrap:b
 input[type=search],select,input[type=number]{width:100%;height:42px;border:1px solid var(--line);border-radius:3px;padding:8px 12px;background:#fff}
 select{appearance:none;-webkit-appearance:none;padding-right:26px;text-overflow:ellipsis;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 12'%3E%3Cpath d='M4 0l4 5H0zM4 12l4-5H0z' fill='%23343a40'/%3E%3C/svg%3E") no-repeat right 10px center/8px 12px}
 input:focus,select:focus{border-color:var(--brand);outline:0}
-input[type=range]{width:100%;accent-color:var(--brand);height:28px;margin:0}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:28px;margin:0;cursor:pointer;background:linear-gradient(90deg,var(--brand) calc(9px + (100% - 18px)*var(--p,0)),#e3ddd3 0) center/100% 4px no-repeat}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--brand);border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--brand);border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}
 .secs{display:flex;flex-wrap:wrap;gap:16px 26px;margin:0 0 18px}
 .sec{min-width:0}.sec.reg{flex-basis:100%}
 .cap{display:block;font-size:12px;line-height:16px;color:rgba(25,25,25,.6);margin:0 0 6px}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
+.bf{display:flex;align-items:center;gap:8px;height:44px;padding:0 4px 0 14px;background:#fff;border:1px solid var(--line);border-radius:3px}
+.bf:focus-within{border-color:var(--brand)}.bf::before{content:"€";font-size:20px;color:var(--brand-d)}
+.bf input{flex:1;min-width:0;height:100%;padding:0;border:0;outline:0;background:none;font-size:20px;font-weight:500;font-variant-numeric:tabular-nums}
+.bf input::placeholder{font-size:16px;font-weight:400;color:var(--mute);opacity:1}
+.bf button{width:36px;height:36px;text-align:center;font-size:24px;font-weight:300;line-height:1;color:var(--mute)}.bf button[hidden]{display:none}
+.bud input[type=range]{margin:4px 0 -8px}
+.budl{margin:-4px 0 16px}.budl b{font-weight:500;white-space:nowrap}
 .chip:disabled{color:rgba(25,25,25,.35);cursor:default;border-color:var(--line)}
 .box,details.f{background:var(--paper);border-radius:4px;box-shadow:var(--sh);margin:0 0 20px}
 .box.pad{padding:20px}
@@ -60,6 +69,7 @@ details.f .chip{padding:7px 10px}
 .row{display:grid;grid-template-columns:1fr auto;gap:3px 12px;width:100%;padding:8px 0;border-bottom:1px solid var(--rule);align-items:baseline;font-size:14px}
 .row:hover{background:var(--foot)}
 .row .v{font-variant-numeric:tabular-nums;color:rgba(25,25,25,.8)}
+.row small{font-size:12px;color:var(--mute);margin-right:12px}.row .v b{display:inline-block;min-width:54px;text-align:right;font-weight:500;color:var(--ink)}
 .bar{grid-column:1/-1;height:4px;background:rgba(0,0,0,.05);border-radius:2px;overflow:hidden}
 .bar i{display:block;height:100%}
 .sub{color:var(--mute);font-size:11px;text-transform:none}
@@ -157,6 +167,7 @@ dialog::backdrop{background:rgba(251,250,246,.75)}
 .zm .dl,.zm .leaflet-marker-icon{will-change:transform}
 .dl{position:absolute;left:0;top:0;white-space:nowrap;font-size:12px;font-weight:500;text-shadow:0 0 1px #fff,0 0 2px rgba(255,255,255,.9),0 0 2px rgba(255,255,255,.9),0 0 3px rgba(255,255,255,.7);translate:-50% -50%;text-align:center;line-height:1.15}
 .dl.dim{opacity:.35}
+.dl i{display:inline-block;vertical-align:top;padding:0 6px;border-radius:3px;background:#fff;color:var(--ink);font:600 12px/16px Roboto,sans-serif;text-shadow:none;box-shadow:0 1px 3px rgba(0,0,0,.28)}.dl br+i{margin-top:3px}
 .dl.inv{color:#fff;text-shadow:0 0 2px rgba(15,47,69,.55),0 0 3px rgba(15,47,69,.45)}
 .pin{translate:-50% -50%;background:var(--brand);color:#fff;border:1px solid #fff;border-radius:3px;padding:3px 8px;font-size:13px;line-height:18px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums;box-shadow:0 2px 5px rgba(0,0,0,.25)}
 .pin.r{background:#fff;color:var(--ink);border-color:var(--brand)}
