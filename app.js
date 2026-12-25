@@ -208,7 +208,7 @@ function panel(open,then){
 function hash(){var h=new URLSearchParams();h.set('mode',S.mode);if(S.d)h.set('d',S.d);h.set('lang',lang);try{history.replaceState(null,'','#'+h)}catch(e){}}
 /* stay: район выбран нажатием на карте, она остаётся на месте; закрытие такой карточки её тоже не двигает */
 function pick(id,stay){
- S.d=DB.by[id]?id:'';if(S.d){S.mode='city';G.stay=stay}var s=$('.side'),go=function(){if(!G.stay)S.d?map.fitBounds(dl[id].getBounds(),{padding:[40,40],maxZoom:15,animate:false}):fit()};if(s.scrollTop)s.scrollTop=0;
+ S.d=DB.by[id]?id:'';if(S.d){S.mode='city';G.stay=stay}var s=$('.side'),go=function(){if(!G.stay)S.d?map.fitBounds(dl[id],{padding:[40,40],maxZoom:15,animate:false}):fit()};if(s.scrollTop)s.scrollTop=0;
  if(S.d&&off()&&$('.tab').offsetWidth){render();panel(true,go)}else if($('#app').dataset.mode!==S.mode){render();go()}else{go();render(0)}}
 
 /* панель */
@@ -476,8 +476,8 @@ var Tiles=L.Layer.extend({
  paint:function(st){var k=JSON.stringify(st);if(k===this.key)return;var first=!this.key;this.key=k;this.st=st;if(this.ws)this.ws.forEach(function(w){w.postMessage({style:st})});else if(this.P)this.P.style(st);if(first)this.bq=this.back.slice();else this.redo()},
  redo:function(){this.bq=this.back.slice();if(this.lv.length)this.want(this._map.getCenter(),this._map.getZoom(),1);else this.pump()}
 });
-/* Границы районов на своём холсте поверх плиток. Линия, общая для двух районов, хранится один раз, готовой фигурой в точках масштаба 15.
-   Во время щипка холст растягивается вместе с картой и рисуется заново, как только толщина линий заметно изменилась */
+/* Все линии карты на одном холсте поверх плиток: границы районов, метро, выделение. Граница двух районов хранится один раз, готовой фигурой в точках масштаба 15.
+   Во время зума холст растягивается вместе с картой и рисуется заново, как только толщина линий заметно изменилась */
 var Edges=L.Layer.extend({
  onAdd:function(m){
   var own={},g,A=this.A=[],O=this.O=m.project(m.getCenter(),15)._round(),
@@ -485,28 +485,33 @@ var Edges=L.Layer.extend({
    each=function(f){R.forEach(function(a,n){for(var i=1;i<a.length;i++){var u=a[i-1].x+' '+a[i-1].y,v=a[i].x+' '+a[i].y;if(u!==v)f(a[i-1],a[i],n,u<v?u+v:v+u)}})};
   each(function(a,b,n,k){(own[k]=own[k]||[]).push(n)});
   each(function(a,b,n,k){var o=own[k];if(o[0]!==n)return g=0;if(!g||g.o[0]!==n||g.o[1]!==o[1]){A.push(g={o:o,p:new Path2D(),b:L.bounds([a])});g.p.moveTo(a.x,a.y)}g.p.lineTo(b.x,b.y);g.b.extend(b)});
-  this.el=L.DomUtil.create('canvas','leaflet-zoom-animated',this.getPane());this.el.style.willChange='transform'},
+  this.F=R.map(function(a){var p=new Path2D();a.forEach(function(q){p.lineTo(q.x,q.y)});p.closePath();return p});
+  var M=this.M=new Path2D(),at={};MS.forEach(function(p){at[p[2]]=m.project([p[0],p[1]],15)._subtract(O)});ML.forEach(function(l){l.forEach(function(n,i){M[i?'lineTo':'moveTo'](at[n].x,at[n].y)})});
+  this.el=L.DomUtil.create('canvas','leaflet-zoom-animated',this.getPane())},
  getEvents:function(){return{zoom:this.zoom,viewreset:this.fit,zoomend:this.fit,resize:this.fit,move:function(){if(!zooming()&&this.at&&this.at.distanceTo(this._map._getMapPanePos())>this.pad-40)this.fit()}}},
- paint:function(st){var al=this.al=[];(st.d||[]).forEach(function(s){al[s[0]]=s[3]});this.fit()},
+ paint:function(st){var al=this.al=[];(st.d||[]).forEach(function(s){al[s[0]]=s[3]})},
+ /* s выбранный район, h район под курсором, c сравнение, f цвет заливки выбранного */
+ mark:function(m){this.m=m;this.fit()},
  /* запас по краям: в покое для сдвига, во время щипка только на растягивание между двумя рисунками */
  fit:function(){
-  var m=this._map,z=this.z=m.getZoom(),s=m.getSize(),P=this.pad=zooming()?Math.ceil(Math.max(s.x,s.y)*.06):128,t=m.containerPointToLayerPoint([-P,-P]),k=Math.pow(2,z-15),q=Math.min(2,window.devicePixelRatio||1),
-   w=Math.round((s.x+2*P)*q),h=Math.round((s.y+2*P)*q),e=this.el,c=e.getContext('2d'),al=this.al||[],o;
+  var m=this._map,z=this.z=m.getZoom(),s=m.getSize(),P=this.pad=zooming()&&!HOVER?Math.ceil(Math.max(s.x,s.y)*.06):128,t=m.containerPointToLayerPoint([-P,-P]),k=Math.pow(2,z-15),q=Math.min(2,window.devicePixelRatio||1),
+   w=Math.round((s.x+2*P)*q),h=Math.round((s.y+2*P)*q),e=this.el,c=e.getContext('2d'),al=this.al||[],m0=this.m||{},F=this.F,o;
   this.at=m._getMapPanePos().clone();this.o=m.getPixelOrigin().add(t);o=this.O.multiplyBy(k)._subtract(this.o);
-  L.DomUtil.setTransform(e,t,1);var key=[z,o.x,o.y,w,h,al].join();if(key===this.key)return;this.key=key; /* тот же вид второй раз не рисуем */
+  L.DomUtil.setTransform(e,t,1);var key=[z,o.x,o.y,w,h,al,m0.s,m0.h,m0.c,m0.f].join();if(key===this.key)return;this.key=key; /* тот же вид второй раз не рисуем */
   if(e.width!==w||e.height!==h){e.width=w;e.height=h;e.style.width=w/q+'px';e.style.height=h/q+'px'}
   c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,w,h);if(!al.length)return;
-  c.setTransform(q*k,0,0,q*k,q*o.x,q*o.y);c.strokeStyle='#fff';c.lineWidth=1.7/k;c.lineJoin=c.lineCap='round';var v=L.bounds([-o.x/k,-o.y/k],[(s.x+2*P-o.x)/k,(s.y+2*P-o.y)/k]);
-  this.A.forEach(function(g){if(g.b.intersects(v)){c.globalAlpha=Math.max(al[g.o[0]]||0,al[g.o[1]]||0);c.stroke(g.p)}})},
+  c.setTransform(q*k,0,0,q*k,q*o.x,q*o.y);c.lineJoin=c.lineCap='round';var v=L.bounds([-o.x/k,-o.y/k],[(s.x+2*P-o.x)/k,(s.y+2*P-o.y)/k]);
+  var line=function(p,w,ink,dash){c.strokeStyle=ink;c.lineWidth=w/k;c.setLineDash(dash?[5/k,4/k]:[]);c.stroke(p)},own=function(i){return i>=0&&(i===m0.s||i===m0.h)};
+  /* под контуром выделения белой границы нет, иначе она выглядывает из-под него */
+  this.A.forEach(function(g){if(g.b.intersects(v)&&!own(g.o[0])&&!own(g.o[1])){c.globalAlpha=Math.max(al[g.o[0]]||0,al[g.o[1]]||0);line(g.p,1.7,'#fff')}});
+  /* выбранный район чуть плотнее, но улицы под заливкой остаются видны */
+  if(m0.f&&F[m0.s]){c.globalAlpha=.24;c.fillStyle=m0.f;c.fill(F[m0.s])}
+  c.globalAlpha=1;var mw=2.2*grow(z,12,14,.68);line(this.M,mw+((window.devicePixelRatio||1)%1?2.7:2),'#fff');line(this.M,mw,'#191919');
+  (m0.c||[]).forEach(function(i){if(F[i]&&!own(i))line(F[i],1.6,INK,1)});if(F[m0.h])line(F[m0.h],2.4,INK);if(F[m0.s])line(F[m0.s],2.7,INK)},
  zoom:function(){var m=this._map,d=m.getZoom()-this.z,k=Math.pow(2,d);if(!(Math.abs(d)<.2))this.fit();else L.DomUtil.setTransform(this.el,this.o.multiplyBy(k)._subtract(m.getPixelOrigin()),k)}
 });
-/* контуры и метро: при зуме линии не толстеют, потому что пересчитываются каждый кадр (их мало) */
-var Lines=L.SVG.extend({_onZoom:function(){this._reset()},_updateTransform:function(c,z){if(z===this._zoom)L.DomUtil.setTransform(this._container,this._bounds.min,1);else L.SVG.prototype._updateTransform.call(this,c,z)}});
-/* контур района идёт по тем же точкам, что и граница на плитке: Leaflet сам по себе выбрасывает часть точек и округляет остальные */
-var Shape=L.Polygon.extend({options:{smoothFactor:0},_projectLatlngs:function(a,out,b){
- if(!(a[0] instanceof L.LatLng))return a.forEach(function(x){this._projectLatlngs(x,out,b)},this);
- var m=this._map,o=m.getPixelOrigin();out.push(a.map(function(l){var p=m.project(l)._subtract(o);b.extend(p);return p}))}});
-/* плавный зум колесом, кнопками и двойным щелчком: масштаб догоняет цель, точка под курсором стоит на месте */
+/* плавный зум колесом, кнопками и двойным щелчком: масштаб догоняет цель как на пружине без отскока, разгон и торможение без рывков.
+   Точка под курсором стоит на месте; nudge() по пути сдвигает карту меньше чем на точку, чтобы она остановилась сразу на целых точках экрана */
 var run={};
 function halt(){if(!run.on)return;cancelAnimationFrame(run.on);stay(map.getCenter(),map.getZoom())}
 /* конец зума: всё снова встаёт на целые точки экрана */
@@ -514,13 +519,18 @@ function stay(c,z){run.on=0;map._move(c,z,{pinch:true});map._moveEnd(true)}
 function zooming(){return run.on||map.touchZoom&&map.touchZoom._zooming}
 function glide(dz,pt){
  var z=map.getZoom(),far=function(v){return Math.max(map.getMinZoom(),Math.min(map.getMaxZoom(),v))};
- if(!run.on){L.Map.prototype._stop.call(map);if(far(z+dz)===z)return;run={to:z,t:performance.now()};if(G.tip&&map.hasLayer(G.tip))map.removeLayer(G.tip);map._moveStart(true,false);run.on=requestAnimationFrame(glideStep)}
- run.to=far(run.to+dz);run.pt=pt;run.ll=map.containerPointToLatLng(pt);clearTimeout(run.w);
- run.w=setTimeout(function(){if(run.on)base.want(glideTo(run.to),run.to)},90);
+ if(!run.on){L.Map.prototype._stop.call(map);if(far(z+dz)===z)return;run={to:z,v:0};if(G.tip&&map.hasLayer(G.tip))map.removeLayer(G.tip);map._moveStart(true,false);run.on=requestAnimationFrame(glideStep)}
+ run.f=run.e=run.ll&&pt.equals(run.pt)?nudge(z):L.point(0,0);if(!run.ll||!pt.equals(run.pt)){run.pt=pt;run.ll=map.containerPointToLatLng(pt)}
+ run.to=far(run.to+dz);run.z=z;run.k=Math.abs(dz)<.3?32:16;clearTimeout(run.w);
+ /* колесо остановилось: место остановки известно, начинаем рисовать для него плитки */
+ run.w=setTimeout(function(){
+  if(!run.on)return;var z=map.getZoom(),q=map.project(run.ll,run.to)._subtract(pt)._add(map._getMapPanePos());
+  run.e=nudge(z);run.z=z;run.f=q.round()._subtract(q);base.want(glideTo(run.to),run.to)},90);
 }
-function glideTo(z){var c=map.unproject(map.project(run.ll,z).subtract(run.pt.subtract(map.getSize().divideBy(2))),z);return map._limitCenter(c,z,BB)}
+function nudge(z){return run.to===run.z?run.f:run.e.add(run.f.subtract(run.e)._multiplyBy((z-run.z)/(run.to-run.z)))}
+function glideTo(z){var c=map.unproject(map.project(run.ll,z)._subtract(run.pt)._add(map.getSize().divideBy(2))._add(nudge(z)),z);return map._limitCenter(c,z,BB)}
 function glideStep(t){
- var z=map.getZoom(),k=1-Math.exp(-Math.max(4,Math.min(60,t-run.t))/75);run.t=t;z+=(run.to-z)*k;if(Math.abs(run.to-z)<.006)z=run.to;
+ var k=run.k,h=Math.max(0,Math.min(100,run.t?t-run.t:8))/1000,x=map.getZoom()-run.to,a=(run.v+k*x)*h,e=Math.exp(-k*h),z=run.to+(x+a)*e;run.t=t;run.v=(run.v-k*a)*e;if(Math.abs(z-run.to)<.001)z=run.to;
  if(z===run.to)return stay(glideTo(z),z);
  map._move(glideTo(z),z);run.on=requestAnimationFrame(glideStep);
 }
@@ -530,6 +540,7 @@ function glideInit(){
  map._getNewPixelOrigin=function(c,z){var p=this.project(c,z)._subtract(this.getSize()._divideBy(2))._add(this._getMapPanePos());return zooming()?p:p._round()};
  map.latLngToLayerPoint=function(l){var p=this.project(L.latLng(l));return(zooming()?p:p._round())._subtract(this.getPixelOrigin())};
  L.Marker.include({update:function(){if(this._icon&&this._map){var p=this._map.latLngToLayerPoint(this._latlng);this._setPos(zooming()?p:p.round())}return this}});
+ map.on('zoomstart zoomend',function(e){map.getContainer().classList.toggle('zm',e.type==='zoomstart')});
  map.options.zoomAnimation=false; /* после щипка карта сразу стоит на месте, без лишней четверти секунды */
  map.setZoom=function(z,o){if(o&&o.animate===false)return L.Map.prototype.setZoom.call(map,z,o);return map.zoomIn(z-map.getZoom())};
  map.zoomIn=function(d){glide(d==null?1:d,map.getSize().divideBy(2));return map};map.zoomOut=function(d){return map.zoomIn(-(d||1))};
@@ -542,16 +553,13 @@ function init(){
  top();map=L.map('map',{zoomControl:false,minZoom:8,maxZoom:18,zoomSnap:HOVER?.5:0,scrollWheelZoom:false,doubleClickZoom:false,bounceAtZoomLimits:false,maxBounds:BB,maxBoundsViscosity:1});
  map.attributionControl.setPrefix('');L.control.zoom({position:'bottomright'}).addTo(map);
  glideInit();map.setView([40.6,22.95],11);minZ();
- [['base',150],['tiles',170],['edge',180],['dist',400],['poi',450],['lab',610]].forEach(function(p){map.createPane(p[0]).style.zIndex=p[1]});
- ['base','edge','dist','poi','lab'].forEach(function(p){map.getPane(p).style.pointerEvents='none'});
+ [['base',150],['tiles',170],['edge',180],['lab',610]].forEach(function(p){map.createPane(p[0]).style.zIndex=p[1]});
+ ['base','edge','lab'].forEach(function(p){map.getPane(p).style.pointerEvents='none'});
  base=new Tiles({pane:'base'}).addTo(map);edge=new Edges({pane:'edge'}).addTo(map);
  map.attributionControl.addAttribution(C.tilesAttribution||'&copy; OpenStreetMap');map.attributionControl.addAttribution('Overture Maps');
  if(C.tiles&&/^http/.test(location.protocol)){var ok=0,tl=L.tileLayer(C.tiles,{pane:'tiles',className:'tiles',maxZoom:19,referrerPolicy:'strict-origin-when-cross-origin'});tl.on('tileload',function(){if(!ok++){G.tiles=true;paint()}});var bad=0;tl.on('tileerror',function(){if(++bad>6&&!ok)map.removeLayer(tl)});tl.addTo(map)}
- /* контур поверх плиток: выбранный район, сравнение, район под курсором */
- var rd=new Lines({pane:'dist',padding:.35});G.ord=DB.districts.slice().sort(function(a,b){return area(b)-area(a)});
- G.ord.forEach(function(d){
-  dl[d.id]=new Shape(d.ring,{pane:'dist',renderer:rd,interactive:false,color:INK});
- });
+ G.ord=DB.districts.slice().sort(function(a,b){return area(b)-area(a)});
+ G.ord.forEach(function(d){dl[d.id]=L.latLngBounds(d.ring)});
  /* компас: карта не поворачивается, это знак севера */
  map.getContainer().insertAdjacentHTML('beforeend','<svg class="north" viewBox="0 0 38 62" aria-hidden="true"><g><text x="19" y="11"></text><circle cx="19" cy="42" r="13"/><path d="M19 16V60M19 16 26.5 52.6 19 47Z"/></g></svg>');
  var nn=$('.north');nn.insertBefore(nn.firstChild.cloneNode(true),nn.firstChild);
@@ -567,24 +575,21 @@ function init(){
 /* дальше этого масштаба на экран попал бы край данных */
 function minZ(){map.setMinZoom(Math.max(8,map.getBoundsZoom(BB,true)))}
 function fit(){var a=DB.districts.filter(match);if(!a.length)return;var all=!S.group&&!S.q;if(all){a=a.filter(function(d){return['lagkadas','chalastra','mygdonia','kallithea','sindos-kalochori','chortiatis-asvestochori','peraia','neoi-epivates'].indexOf(d.id)<0});if($('#map').clientWidth<600)a=a.filter(function(d){return['thermi','panorama','efkarpia','pefka'].indexOf(d.id)<0})}
- var b=L.latLngBounds([]);a.forEach(function(d){all&&area(d)>.0012?b.extend(d.label):b.extend(dl[d.id].getBounds())});map.fitBounds(b,{padding:[16,16],animate:false})}
+ var b=L.latLngBounds([]);a.forEach(function(d){all&&area(d)>.0012?b.extend(d.label):b.extend(dl[d.id])});map.fitBounds(b,{padding:[16,16],animate:false})}
 function fitObj(){var a=DB.listings.items.filter(function(o){return o.lat&&mObj(o)});if(a.length)map.fitBounds(L.latLngBounds(a.map(function(o){return[o.lat,o.lon]})),{paddingTopLeft:[40,40],paddingBottomRight:[40,56],maxZoom:15,animate:false})}
 /* район под указателем */
 function over(e){
  if(S.mode!=='city'||e.originalEvent&&e.originalEvent.target.closest&&e.originalEvent.target.closest('.leaflet-marker-icon,.leaflet-control,.leaflet-popup'))return null;
- var y=e.latlng.lat,x=e.latlng.lng;for(var i=G.ord.length-1;i>=0;i--){var d=G.ord[i],b=dl[d.id].getBounds();if(y>=b.getSouth()&&y<=b.getNorth()&&x>=b.getWest()&&x<=b.getEast()&&within(d.ring,y,x))return d}return null}
+ var y=e.latlng.lat,x=e.latlng.lng;for(var i=G.ord.length-1;i>=0;i--){var d=G.ord[i],b=dl[d.id];if(y>=b.getSouth()&&y<=b.getNorth()&&x>=b.getWest()&&x<=b.getEast()&&within(d.ring,y,x))return d}return null}
 function within(r,y,x){var v=false;for(var i=0,j=r.length-1;i<r.length;j=i++)if((r[i][0]>y)!==(r[j][0]>y)&&x<(r[j][1]-r[i][1])*(y-r[i][0])/(r[j][0]-r[i][0])+r[i][1])v=!v;return v}
 function hover(d,ll){
  var id=d?d.id:'';
  if(!G.tip)G.tip=L.tooltip({opacity:1});
  if(id!==G.hov){G.hov=id;map.getContainer().style.cursor=id?'pointer':'';marks();if(id)G.tip.setContent('<b>'+esc(d.name[lang])+'</b><br>'+ttl()+': '+fmt(val(d),d)+(askOn()&&CR!=='off'?'<br><small>'+t().src+': '+esc(DB.stats.asking.source)+'</small>':''))}
  if(id&&!run.on){G.tip.setLatLng(ll);if(!map.hasLayer(G.tip))G.tip.addTo(map)}else if(map.hasLayer(G.tip))map.removeLayer(G.tip)}
-/* сами районы нарисованы на плитках, здесь только контуры */
 function marks(){
- G.ord.forEach(function(d){
-  var p=dl[d.id],s=S.d===d.id,c=S.cmp.indexOf(d.id)>=0,h=G.hov===d.id;if(S.mode!=='city'||!(s||c||h)){if(map.hasLayer(p))map.removeLayer(p);return}
-  /* выбранный район чуть плотнее, но улицы под заливкой остаются видны */
-  p.setStyle({fillColor:color(val(d)),fillOpacity:s&&match(d)?.24:0,weight:s?2:1.6,dashArray:c&&!s&&!h?'5 4':null});if(!map.hasLayer(p))p.addTo(map);if(s||h)p.bringToFront()})}
+ var d=DB.by[S.d],n=function(id){return S.mode==='city'?DB.districts.findIndex(function(d){return d.id===id}):-1};
+ edge.mark({s:n(S.d),h:n(G.hov),c:S.cmp.map(n),f:d&&match(d)?color(val(d)):''})}
 function paint(){
  var ix={};DB.districts.forEach(function(d,i){ix[d.id]=i});
  var st={roads:!G.tiles,d:S.mode==='city'?G.ord.map(function(d){var m=match(d);var c=color(val(d));return[ix[d.id],c,m?.76:.12,m?1:.5,+(RAMP.indexOf(c)>3)]}):null};base.paint(st);edge.paint(st);marks();
@@ -694,16 +699,16 @@ var ML=[['Νέος Σιδηροδρομικός Σταθμός','Δημοκρα�
 /* официальный символ метро Салоник (Ελληνικό Μετρό, 2024), цвет фирменный */
 var MU='<svg class="mu" viewBox="2.5 2.49 100 100.01" aria-hidden="true"><path d="M42.73,57.25c3.49,4.81,7.55,7.64,13.56,3.59,2.64-1.77,5.48-3.22,8.46-4.87.8-.45,1.8-.2,2.3.55,2.19,3.26,3.9,6.74,6.69,8.37,2.1,1.22,5.49.26,8.58-.19.87-.13,1.49-.87,1.49-1.74-.01-1.71.04-3.58-.7-3.98-10.79-5.9-11-13.95-6.19-23.94.65-1.36-.28-3.48-1.13-5.55-.45-1.1-1.87-1.43-2.77-.64-1.43,1.27-2.87,2.54-3.84,4.1-3.56,5.77-5.78,12.65-10.24,17.53-4.68,5.11-11.9,2.61-11.81-4.42,0-8.81,2.42-11.03,4.35-15.85,2-5.01,1.19-7.27-2.69-8.68-.77-.28-1.61,0-2.06.67-14.73,22.15-29.24,43.55-43.73,65.37-.45.67-.38,1.54.16,2.13.57.62,1.46.75,2.19.36,2.01-1.1,4.2-3.22,5.39-4.88,6.55-9.2,12.92-17.36,18.95-26.91,4.88-7.72,7.9-8.11,13.03-1.04ZM38.26,73.02c-.69,1.82-1.65,4.23-2.35,6.06h-.12c-.73-1.82-1.69-4.25-2.42-6.06h-1.77c-.37,2.83-.74,6.08-1.12,8.9h.01s1.64.01,1.64.01c.22-1.94.5-4.05.72-5.95h.12c.7,1.84,1.6,4.13,2.3,5.94h1.17c.65-1.79,1.5-4.13,2.16-5.96h.12c.23,1.91.49,4.03.72,5.97h1.67c-.2-1.68-.52-4.17-.74-5.9-.12-1.08-.25-1.96-.38-3.01h-1.75ZM48.44,74.47v-1.46h-5.78v8.93h5.82v-1.46h-4.11v-2.36h3.87v-1.38h-3.87v-2.26h4.07ZM52.51 81.92 54.25 81.92 54.25 74.53 57.05 74.53 57.05 72.99 49.69 72.99 49.69 74.53 52.5 74.53 52.5 81.92ZM64.61,76.91c1.78-4.28-3.52-4.07-6.26-3.91v8.95h1.71v-3.35h1.3c.72,1.07,1.56,2.26,2.29,3.33h2c-.85-1.18-1.86-2.59-2.72-3.79.73-.14,1.37-.61,1.68-1.24ZM62.89,76.63c-.52.85-1.95.56-2.83.61v-2.81c1.51-.21,3.85.14,2.83,2.2ZM70.67,82.08l.03.03c4.92.38,6.21-7.13,1.93-8.9-6.88-3.04-9.43,8.98-1.96,8.87ZM73.22,78.66c-.32,1.18-1.31,2-2.58,1.96h0c-2.72.11-3.5-3.57-2.07-5.39,2.3-2.62,5.8.55,4.65,3.43ZM52.5,2.49C24.93,2.49,2.5,24.92,2.5,52.49c0,7.36,1.59,14.34,4.46,20.65l3.29-4.81c-1.85-4.93-2.87-10.26-2.87-15.84C7.38,27.61,27.62,7.37,52.5,7.37s45.13,20.24,45.13,45.13-20.24,45.12-45.13,45.12c-13.53,0-25.7-5.98-33.98-15.46l-2.83,4.14c9.14,9.95,22.25,16.2,36.8,16.2,27.57,0,50-22.43,50-50S80.07,2.49,52.5,2.49Z"/></svg>';
 function metroInit(){
- var by={},r=new Lines({pane:'poi',padding:.35});map.on('zoom',metro);MS.forEach(function(p){by[p[2]]=p});G.ml=L.layerGroup();G.ms=L.layerGroup();
- [['#fff',(window.devicePixelRatio||1)%1?2.7:2],['#191919',0]].forEach(function(c){ML.forEach(function(l){var g=l.map(function(n){return[by[n][0],by[n][1]]});L.polyline(g,{pane:'poi',renderer:r,color:c[0],plus:c[1],interactive:false}).addTo(G.ml)})});
+ map.on('zoom',metro);G.ms=L.layerGroup();
  MS.forEach(function(p){L.marker([p[0],p[1]],{icon:L.divIcon({className:'mt',iconSize:[0,0]}),keyboard:false}).bindTooltip('<span class="mr">'+MU+'<b>'+esc(p[2])+'</b></span>',{opacity:1}).addTo(G.ms)});
 }
+/* плавно растёт от v до 1 между масштабами a и b */
+function grow(z,a,b,v){return Math.max(0,Math.min(1,(z-a)/(b-a)))*(1-v)+v}
 function metro(){
- var z=map.getZoom(),on=S.mode==='city',far=function(a,b,v){return Math.max(0,Math.min(1,(z-a)/(b-a)))*(1-v)+v},w=Math.round(22*far(12,14,.68))/10,k=Math.round(25*far(9,14,.2))/25,put=function(g){if(on!==map.hasLayer(g))on?g.addTo(map):map.removeLayer(g)};
- if(on&&G.mw!==w){G.mw=w;G.ml.eachLayer(function(l){l.setStyle({weight:w+l.options.plus})})}
+ var on=S.mode==='city',k=Math.round(25*grow(map.getZoom(),9,14,.2))/25;
  if(on&&G.mk!==k){G.mk=k;map.getPane('markerPane').style.setProperty('--m',k)}
- put(G.ml);put(G.ms);
+ if(on!==map.hasLayer(G.ms))on?G.ms.addTo(map):map.removeLayer(G.ms);
 }
 function render(y){cancelAnimationFrame(G.raf);document.querySelectorAll('.north text').forEach(function(e){e.textContent={ru:'С',el:'Β'}[lang]||'N'});top();tabTxt();side(y);drawPins();paint();metro();cmpBar();hash()}
-window.VIMAP={state:S,get tiles(){return base},get map(){return map},pick:pick,setMode:setMode,get db(){return DB}};
+window.VIMAP={state:S,get tiles(){return base},get lines(){return edge},get map(){return map},pick:pick,setMode:setMode,get db(){return DB}};
 })();

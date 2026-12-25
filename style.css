@@ -153,6 +153,8 @@ dialog::backdrop{background:rgba(251,250,246,.75)}
 .leaflet-control-attribution{font-size:11px}
 .tiles{filter:hue-rotate(12deg) brightness(1.02)}
 #map canvas{position:absolute;will-change:transform}
+/* во время зума подписи и значки двигаются готовыми картинками, без перерисовки */
+.zm .dl,.zm .leaflet-marker-icon{will-change:transform}
 .dl{position:absolute;left:0;top:0;white-space:nowrap;font-size:12px;font-weight:500;text-shadow:0 0 1px #fff,0 0 2px rgba(255,255,255,.9),0 0 2px rgba(255,255,255,.9),0 0 3px rgba(255,255,255,.7);translate:-50% -50%;text-align:center;line-height:1.15}
 .dl.dim{opacity:.35}
 .dl.inv{color:#fff;text-shadow:0 0 2px rgba(15,47,69,.55),0 0 3px rgba(15,47,69,.45)}
