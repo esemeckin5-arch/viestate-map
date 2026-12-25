@@ -13,7 +13,7 @@ maxSale:'Продажа до',maxRent:'Аренда до',maxPrice:'Цена д�
 tags:{live:'Жить самому',family:'Семья с детьми',students:'Студенты',invest:'Инвестиции',long:'Долгая аренда',short:'Посуточно'},
 near:'Рядом',nearO:{sea:'Море до 1 км',center:'Центр до 3 км',metro:'Метро до 1 км',school:'5+ школ',uni:'Университет'},
 shown:'Подходит районов',ofn:'из',none:'Ничего не подошло. Смягчите фильтры.',nd:'Нет данных',
-metroN:'Метро',
+
 mSale:'Продажа, €/м²',mRent:'Аренда, €/м² в мес.',mYld:'Доходность в год',mYoy:'Цена за год',
 range:'Минимум и максимум',newR:'Новостройки',oldR:'Дома старше 25 лет',rentNew:'Аренда, новостройки',rentOld:'Аренда, дома старше 25 лет',
 byCond:'Цена по состоянию',condNote:'Медиана цен предложений Vi.Estate, €/м². В скобках число объектов.',
@@ -29,7 +29,7 @@ addC:'Добавить к сравнению',rmC:'Убрать из сравн�
 prices:'Цены',tr:'Транспорт и расстояния',deal:'Сделка',buyD:'Продажа',rentD:'Аренда',type:'Тип жилья',
 types:{flat:'Квартира',maisonette:'Мезонет',villa:'Вилла',house:'Дом',studio:'Студия',loft:'Лофт'},
 state:'Состояние',market:'Рынок',prim:'Первичный',sec:'Вторичный',rooms:'Спальни от',found:'Объектов',ask:'–',bnd:'Граница',bs:{mun:'Градостроительная единица мэрии Салоник, ФЕК 199/Δ/2024, на карте слегка сглажена',part:'По градостроительным единицам мэрии и общинам, линия с соседним районом приблизительная',elstat:'Граница общины, ELSTAT 2021, на карте слегка сглажена',osm:'OpenStreetMap, официальной границы нет',approx:'Приблизительно по улицам, официальной границы нет',hand:'Изменена вручную'},mo:'/мес.',bd:'спальни',fl:'этаж',approx:'Место показано примерно',open:'Открыть объявление',thess:'Салоники',halk:'Халкидики',region:'Где',
-price:'Цена',noGeo:'без точки на карте',km:'км',perN:'€ за ночь',err:'Не удалось загрузить данные карты. Обновите страницу.',opened:'открыта в',photo:'Фото',approxB:'Границы: мэрия Салоник, ELSTAT 2021, OpenStreetMap. У районов без официальной границы это указано в карточке.',less3:'Нет данных: меньше 3 объектов',less:'меньше',more:'больше'},
+price:'Цена',noGeo:'без точки на карте',km:'км',perN:'€ за ночь',err:'Не удалось загрузить данные карты. Обновите страницу.',photo:'Фото',approxB:'Границы: мэрия Салоник, ELSTAT 2021, OpenStreetMap. У районов без официальной границы это указано в карточке.',less3:'Нет данных: меньше 3 объектов',less:'меньше',more:'больше'},
 el:{capT:'Τύπος',capR:'Στάδιο κατασκευής',capG:'Περιοχή',rdy:{done:'Έτοιμα',uc:'Υπό κατασκευή'},noUc:'Τα ακίνητα υπό κατασκευή δεν ενοικιάζονται',moreP:'Περισσότερα κριτήρια',ind:'Άλλος δείκτης',srcP:'Πηγή τιμής πώλησης',noR:'Ακίνητα χωρίς δηλωμένη κατάσταση στον ιστότοπο: ',pm:'€/τ.μ.',ar:'Εμβαδόν',rs:'Δωμάτια',bt:'Μπάνια',dt:'Λεπτομέρειες',sq:'τ.μ.',mp:'Στον χάρτη',avd:'Μέση ζητούμενη τιμή στην περιοχή',city:'Θεσσαλονίκη',agency:'Vi.Estate',leadCity:'Περιοχές της πόλης: τιμές και υποδομές',leadAg:'Τα ακίνητα της Vi.Estate στον χάρτη',
 sale:'Αγορά',rent:'Ενοίκιο',yld:'Απόδοση',yoy:'Μεταβολή τιμής',all:'Όλες',avg:'Ζητούμενες',rd:{s:'Πωλήσεις',m:'Συναλλαγές, €/τ.μ.',mid:'Οι μισές συναλλαγές κυμαίνονται',old:'Κτίρια άνω των 25 ετών',fresh:'Κτίρια έως 10 ετών',note:'Διάμεση τιμή διαμερισμάτων. Σε παρένθεση το πλήθος συναλλαγών. Η τιμή προέρχεται από τα συμβόλαια και μπορεί να είναι χαμηλότερη από την πραγματική',n:'συναλλαγές',wide:'Δεν υπάρχουν αρκετά στοιχεία μόνο για την περιοχή, εμφανίζεται η ζώνη',src:'Υπουργείο Οικονομικών, Μητρώο Αξιών Μεταβιβάσεων Ακινήτων'},shell:'Ημιτελή',fin:'Έτοιμα',
 groups:{centre:'Κέντρο',east:'Ανατολικά','east-coast':'Ανατολική ακτή',north:'Βόρεια',west:'Δυτικά'},find:'Βρείτε περιοχή',filters:'Φίλτρα',reset:'Καθαρισμός φίλτρων',
@@ -37,7 +37,7 @@ maxSale:'Πώληση έως',maxRent:'Ενοίκιο έως',maxPrice:'Τιμή
 tags:{live:'Ιδιοκατοίκηση',family:'Οικογένεια',students:'Φοιτητές',invest:'Επένδυση',long:'Μακροχρόνια',short:'Βραχυχρόνια'},
 near:'Κοντά σε',nearO:{sea:'Θάλασσα έως 1 χλμ.',center:'Κέντρο έως 3 χλμ.',metro:'Μετρό έως 1 χλμ.',school:'5+ σχολεία',uni:'Πανεπιστήμιο'},
 shown:'Περιοχές που ταιριάζουν',ofn:'από',none:'Δεν βρέθηκε τίποτα. Χαλαρώστε τα φίλτρα.',nd:'Δεν υπάρχουν στοιχεία',
-metroN:'Μετρό',
+
 mSale:'Πώληση, €/τ.μ.',mRent:'Ενοίκιο, €/τ.μ. τον μήνα',mYld:'Ετήσια απόδοση',mYoy:'Μεταβολή έτους',
 range:'Ελάχιστη και μέγιστη',newR:'Νεόδμητα',oldR:'Κτίρια άνω των 25 ετών',rentNew:'Ενοίκιο, νεόδμητα',rentOld:'Ενοίκιο, άνω των 25 ετών',
 byCond:'Τιμή ανά κατάσταση',condNote:'Διάμεση ζητούμενη τιμή ακινήτων Vi.Estate, €/τ.μ. Σε παρένθεση το πλήθος.',
@@ -53,7 +53,7 @@ addC:'Προσθήκη στη σύγκριση',rmC:'Αφαίρεση από τ�
 prices:'Τιμές',tr:'Μεταφορές και αποστάσεις',deal:'Συναλλαγή',buyD:'Πώληση',rentD:'Ενοικίαση',type:'Τύπος ακινήτου',
 types:{flat:'Διαμέρισμα',maisonette:'Μεζονέτα',villa:'Βίλα',house:'Μονοκατοικία',studio:'Studio',loft:'Loft'},
 state:'Κατάσταση',market:'Αγορά',prim:'Νεόδμητα',sec:'Μεταχειρισμένα',rooms:'Υπνοδωμάτια από',found:'Ακίνητα',ask:'–',bnd:'Όριο',bs:{mun:'Πολεοδομική ενότητα Δήμου Θεσσαλονίκης, ΦΕΚ 199/Δ/2024, ελαφρώς εξομαλυμένο στον χάρτη',part:'Με βάση πολεοδομικές ενότητες και κοινότητες, η γραμμή με τη γειτονική περιοχή είναι κατά προσέγγιση',elstat:'Όριο δημοτικής κοινότητας, ΕΛΣΤΑΤ 2021, ελαφρώς εξομαλυμένο στον χάρτη',osm:'OpenStreetMap, δεν υπάρχει επίσημο όριο',approx:'Κατά προσέγγιση με βάση τους δρόμους, δεν υπάρχει επίσημο όριο',hand:'Τροποποιήθηκε χειροκίνητα'},mo:'/μήνα',bd:'υ/δ',fl:'όροφος',approx:'Η θέση είναι κατά προσέγγιση',open:'Προβολή αγγελίας',thess:'Θεσσαλονίκη',halk:'Χαλκιδική',region:'Τοποθεσία',
-price:'Τιμή',noGeo:'χωρίς σημείο στον χάρτη',km:'χλμ.',perN:'€ ανά νύχτα',err:'Η φόρτωση των δεδομένων απέτυχε. Ανανεώστε τη σελίδα.',opened:'σε λειτουργία από',photo:'Φωτογραφία',approxB:'Όρια: Δήμος Θεσσαλονίκης, ΕΛΣΤΑΤ 2021, OpenStreetMap. Όπου δεν υπάρχει επίσημο όριο, αναφέρεται στην καρτέλα.',less3:'Χωρίς στοιχεία: λιγότερα από 3 ακίνητα',less:'κάτω από',more:'πάνω από'},
+price:'Τιμή',noGeo:'χωρίς σημείο στον χάρτη',km:'χλμ.',perN:'€ ανά νύχτα',err:'Η φόρτωση των δεδομένων απέτυχε. Ανανεώστε τη σελίδα.',photo:'Φωτογραφία',approxB:'Όρια: Δήμος Θεσσαλονίκης, ΕΛΣΤΑΤ 2021, OpenStreetMap. Όπου δεν υπάρχει επίσημο όριο, αναφέρεται στην καρτέλα.',less3:'Χωρίς στοιχεία: λιγότερα από 3 ακίνητα',less:'κάτω από',more:'πάνω από'},
 en:{capT:'Type',capR:'Construction status',capG:'Region',rdy:{done:'Ready',uc:'Under construction'},noUc:'Homes under construction are not rented out',moreP:'More options',ind:'Other measure',srcP:'Sale price source',noR:'Properties with no status given on the website: ',pm:'€/m²',ar:'Area',rs:'Rooms',bt:'Bathrooms',dt:'Details',sq:'m²',mp:'On map',avd:'Average asking price in the district',city:'Thessaloniki',agency:'Vi.Estate',leadCity:'City districts: prices and amenities',leadAg:'Vi.Estate properties on the map',
 sale:'Buy',rent:'Rent',yld:'Yield',yoy:'Price change',all:'All',avg:'Asking',rd:{s:'Sales',m:'Sale deeds, €/m²',mid:'Half of all sales fall within',old:'Buildings over 25 years old',fresh:'Buildings up to 10 years old',note:'Median for apartments. Number of sales in brackets. Prices come from sale contracts and may be below the amount actually paid',n:'sales',wide:'Too little data for this district alone; showing the zone',src:'Greek Ministry of Finance, property transfer registry'},shell:'Unfinished',fin:'Finished',
 groups:{centre:'Centre',east:'East','east-coast':'East coast',north:'North',west:'West'},find:'Find a district',filters:'Filters',reset:'Clear filters',
@@ -61,7 +61,7 @@ maxSale:'Sale up to',maxRent:'Rent up to',maxPrice:'Price up to',any:'Any',anyF:
 tags:{live:'Own home',family:'Family',students:'Students',invest:'Investment',long:'Long let',short:'Short let'},
 near:'Near',nearO:{sea:'Sea within 1 km',center:'Centre within 3 km',metro:'Metro within 1 km',school:'5+ schools',uni:'University'},
 shown:'Matching districts',ofn:'of',none:'Nothing matched. Try looser filters.',nd:'No data',
-metroN:'Metro',
+
 mSale:'Sale, €/m²',mRent:'Rent, €/m² a month',mYld:'Yield a year',mYoy:'Price over a year',
 range:'Minimum and maximum',newR:'New builds',oldR:'Buildings over 25 years old',rentNew:'Rent, new builds',rentOld:'Rent, over 25 years old',
 byCond:'Price by condition',condNote:'Median Vi.Estate asking price, €/m². Number of properties in brackets.',
@@ -77,7 +77,7 @@ addC:'Add to comparison',rmC:'Remove from comparison',cmp:'Compare',cmpT:'Distri
 prices:'Prices',tr:'Transport and distances',deal:'Deal',buyD:'Sale',rentD:'Rent',type:'Property type',
 types:{flat:'Apartment',maisonette:'Maisonette',villa:'Villa',house:'House',studio:'Studio',loft:'Loft'},
 state:'Condition',market:'Market',prim:'New',sec:'Resale',rooms:'Bedrooms from',found:'Properties',ask:'–',bnd:'Boundary',bs:{mun:'Municipality of Thessaloniki planning unit, Gazette 199/D/2024, slightly smoothed on the map',part:'Based on planning units and communities; the line with the neighbouring district is approximate',elstat:'Community boundary, ELSTAT 2021, slightly smoothed on the map',osm:'OpenStreetMap, no official boundary exists',approx:'Approximate, along streets; no official boundary exists',hand:'Edited manually'},mo:'/month',bd:'bed',fl:'floor',approx:'Location is approximate',open:'Open listing',thess:'Thessaloniki',halk:'Halkidiki',region:'Where',
-price:'Price',noGeo:'without a map point',km:'km',perN:'€ a night',err:'Map data failed to load. Please refresh.',opened:'open since',photo:'Photo',approxB:'Boundaries: Municipality of Thessaloniki, ELSTAT 2021, OpenStreetMap. Districts without an official boundary are marked in their card.',less3:'No data: fewer than 3 properties',less:'under',more:'over'}};
+price:'Price',noGeo:'without a map point',km:'km',perN:'€ a night',err:'Map data failed to load. Please refresh.',photo:'Photo',approxB:'Boundaries: Municipality of Thessaloniki, ELSTAT 2021, OpenStreetMap. Districts without an official boundary are marked in their card.',less3:'No data: fewer than 3 properties',less:'under',more:'over'}};
 var t=function(){return I[lang]};
 var RAMP=['#f8e8c3','#c7e2cf','#85cbc3','#4ca9ae','#227995','#154c6e'],NOD='#d3d7da';
 var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
@@ -328,7 +328,8 @@ function cmpOpen(){
 function painter(){ /* функция целиком уходит в поток, поэтому ничего снаружи не использует */
  var SEA='#96c2ff',FILL=[['land','#f0ede6'],['wood','#dfe7d6'],['park','#d0e2c9'],['beach','#f3e6bf'],['lake','#96c2ff']],
   ROAD=[['r5','#fff',14,function(z){return z<15?.9:2.2}],['r4','#fff',12.5,function(z){return z<14?1:2.6}],['r3','#fff',11,function(z){return z<12?.6:z<14?1.3:3}],['r2','#fff',10,function(z){return z<12?.9:z<14?1.8:4}],['r1','#fff',0,function(z){return z<12?1.5:z<14?2.6:5}]],
-  src={},WG={},D=[],ST=null;
+  OVER={r1:158,r2:148,r3:122,r4:84,r5:54}, /* насколько белы улицы поверх цвета районов, из 255 */
+  src={},WG={},D=[],ST=null,LAY;
  /* координаты сжаты: целые сотысячные доли градуса, каждая точка хранит разницу с предыдущей */
  function world(a){
   var n=a.length,p=new Float64Array(n),y=0,x=0,b=[9,9,-9,-9];
@@ -344,15 +345,27 @@ function painter(){ /* функция целиком уходит в поток,
   /* z: масштаб; x,y: левый верхний угол в пикселях мира; w,h: размер; q: плотность экрана; far: черновая картинка */
   draw:function(c,z,x,y,w,h,q,far){
    var k=256*Math.pow(2,z),x0=(x-8)/k,y0=(y-8)/k,x1=(x+w+8)/k,y1=(y+h+8)/k;
-   function path(g,close,tol){
+   function path(g,close,tol,c){
     var b=g.b,p=g.p,n=p.length,X,Y,dx,dy;if(b[0]>x1||b[2]<x0||b[1]>y1||b[3]<y0)return 0;
     var lx=p[0]*k-x,ly=p[1]*k-y;c.moveTo(lx,ly);
     for(var i=2;i<n;i+=2){X=p[i]*k-x;Y=p[i+1]*k-y;dx=X-lx;dy=Y-ly;if(dx*dx+dy*dy<tol&&i<n-2)continue;c.lineTo(X,Y);lx=X;ly=Y}
     if(close)c.closePath();return 1}
    c.setTransform(q,0,0,q,0,0);c.globalAlpha=1;c.lineCap=c.lineJoin='round';c.fillStyle=SEA;c.fillRect(0,0,w,h);
-   FILL.forEach(function(f){var n=0;c.beginPath();geo(f[0]).forEach(function(g){n+=path(g,1,2.2)});if(n){c.fillStyle=f[1];c.fill('evenodd')}});
-   if(!ST||ST.roads)ROAD.forEach(function(f){if(z<f[2]||far&&f[2]>12)return;var a=geo(f[0]),n=0;c.strokeStyle=f[1];c.lineWidth=f[3](z);c.beginPath();for(var i=0;i<a.length;i++){n+=path(a[i],0,2.2);if(n>300){c.stroke();c.beginPath();n=0}}if(n)c.stroke()});
-   if(ST&&ST.d)ST.d.forEach(function(s){c.beginPath();if(!path(D[s[0]],1,.6))return;c.globalAlpha=s[2];c.fillStyle=s[1];c.fill('evenodd');c.globalAlpha=s[3];c.strokeStyle='#fff';c.lineWidth=1.2;c.stroke()});
+   FILL.forEach(function(f){var n=0;c.beginPath();geo(f[0]).forEach(function(g){n+=path(g,1,2.2,c)});if(n){c.fillStyle=f[1];c.fill('evenodd')}});
+   /* каждый класс дорог собирается в контур один раз, а рисуется дважды: под районами и поверх них */
+   var R=[];if(!ST||ST.roads)ROAD.forEach(function(f){if(z<f[2]||far&&f[2]>12)return;var a=geo(f[0]),n=0,p=new Path2D();for(var i=0;i<a.length;i++){n+=path(a[i],0,2.2,p);if(n>300){R.push([f,p]);p=new Path2D();n=0}}if(n)R.push([f,p])});
+   function roads(g,col){R.forEach(function(r){g.strokeStyle=col(r[0]);g.lineWidth=r[0][3](z);g.stroke(r[1])})}
+   roads(c,function(f){return f[1]});
+   if(ST&&ST.d){
+    var E=[];ST.d.forEach(function(s){var p=new Path2D();if(!path(D[s[0]],1,.6,p))return;c.globalAlpha=s[2];c.fillStyle=s[1];c.fill(p,'evenodd');E.push([s[3],p])});c.globalAlpha=1;
+    /* улицы собираются на чёрном листе без наложений, поэтому на перекрёстках нет ярких точек; screen кладёт их на цвет как полупрозрачный белый */
+    if(E.length&&R.length){
+     var W=c.canvas.width,H=c.canvas.height;if(!LAY){LAY=self.OffscreenCanvas?new OffscreenCanvas(W,H):document.createElement('canvas');LAY.g=LAY.getContext('2d',{alpha:false})}
+     if(LAY.width!==W||LAY.height!==H){LAY.width=W;LAY.height=H}
+     var g=LAY.g;g.setTransform(q,0,0,q,0,0);g.globalCompositeOperation='source-over';g.fillStyle='#000';g.fillRect(0,0,w,h);g.lineCap=g.lineJoin='round';g.globalCompositeOperation='lighten';
+     roads(g,function(f){var v=OVER[f[0]];return'rgb('+v+','+v+','+v+')'});
+     c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='screen';c.drawImage(LAY,0,0);c.globalCompositeOperation='source-over';c.setTransform(q,0,0,q,0,0)}
+    E.forEach(function(e){c.globalAlpha=e[0];c.strokeStyle='#fff';c.lineWidth=1.6;c.stroke(e[1])})}
    c.globalAlpha=1;
   }}
 }
@@ -514,15 +527,15 @@ function over(e){
 function within(r,y,x){var v=false;for(var i=0,j=r.length-1;i<r.length;j=i++)if((r[i][0]>y)!==(r[j][0]>y)&&x<(r[j][1]-r[i][1])*(y-r[i][0])/(r[j][0]-r[i][0])+r[i][1])v=!v;return v}
 function hover(d,ll){
  var id=d?d.id:'';
- if(!G.tip)G.tip=L.tooltip({sticky:true});
+ if(!G.tip)G.tip=L.tooltip({sticky:true,opacity:1});
  if(id!==G.hov){G.hov=id;map.getContainer().style.cursor=id?'pointer':'';marks();if(id)G.tip.setContent('<b>'+esc(d.name[lang])+'</b><br>'+ttl()+': '+fmt(val(d),d)+(askOn()&&CR!=='off'?'<br><small>'+t().src+': '+esc(DB.stats.asking.source)+'</small>':''))}
  if(id&&!run.on){G.tip.setLatLng(ll);if(!map.hasLayer(G.tip))G.tip.addTo(map)}else if(map.hasLayer(G.tip))map.removeLayer(G.tip)}
 /* сами районы нарисованы на плитках, здесь только контуры */
 function marks(){
  G.ord.forEach(function(d){
   var p=dl[d.id],s=S.d===d.id,c=S.cmp.indexOf(d.id)>=0,h=G.hov===d.id;if(S.mode!=='city'||!(s||c||h)){if(map.hasLayer(p))map.removeLayer(p);return}
-  /* заливка .583 поверх плитки с .76 даёт ровно .9 */
-  p.setStyle({fillColor:color(val(d)),fillOpacity:s&&match(d)?.583:0,weight:s?2:1.6,dashArray:c&&!s&&!h?'5 4':null});if(!map.hasLayer(p))p.addTo(map);if(s||h)p.bringToFront()})}
+  /* выбранный район чуть плотнее, но улицы под заливкой остаются видны */
+  p.setStyle({fillColor:color(val(d)),fillOpacity:s&&match(d)?.24:0,weight:s?2:1.6,dashArray:c&&!s&&!h?'5 4':null});if(!map.hasLayer(p))p.addTo(map);if(s||h)p.bringToFront()})}
 function paint(){
  var ix={};DB.districts.forEach(function(d,i){ix[d.id]=i});
  base.paint({roads:!G.tiles,d:S.mode==='city'?G.ord.map(function(d){var m=match(d);return[ix[d.id],color(val(d)),m?.76:.12,m?1:.5]}):null});marks();
@@ -551,6 +564,9 @@ function legend(){
  var b=brk(),u=S.metric==='sale'||S.metric==='rent'?'':' %',T=t(),f=function(n){return nf(n,n%1?1:0)};
  l.innerHTML='<b>'+T[MK[S.metric]]+(S.metric==='sale'?', '+(isReg()?T.rd.s:T[S.fin]).toLowerCase():'')+'</b>'+RAMP.map(function(c,i){return'<div><i style="background:'+c+'"></i>'+(i?i<5?f(b[i-1])+'–'+f(b[i])+u:T.more+' '+f(b[4])+u:T.less+' '+f(b[0])+u)+'</div>'}).join('')+(DB.districts.some(function(d){return val(d)==null})?'<div><i style="background:'+NOD+'"></i>'+T.nd+'</div>':'')+(askOn()&&CR!=='off'?'<p>'+T.src+': '+askLink()+', '+esc(DB.stats.asking.year)+'</p>':'');
 }
+/* значок дома перед числом, чтобы число объектов не читалось как цена */
+var HOME='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 .9.6 5.7h1.6V11h2.7V7.7h2.2V11h2.7V5.7h1.6z"/></svg>';
+function short(o){return o.price?'€ '+(o.deal==='rent'?nf(o.price):o.price>=1e6?nf(o.price/1e6,2)+'M':nf(o.price/1e3)+'k'):'€ –'}
 /* объекты с группировкой по экранной сетке */
 function drawPins(){
  pins.clearLayers();S.pinBox=[];var ag=S.mode==='agency',a=[];
@@ -558,23 +574,28 @@ function drawPins(){
  else if(DB.city)a=DB.city.filter(function(o){return S.metric!=='sale'&&S.metric!=='rent'||!o.deal||o.deal===S.metric}); /* объекты Vi.Estate только в своём режиме */
  var z=map.getZoom(),R=ag?52:46,cl=[];
  a.forEach(function(o){var p=map.project([o.lat,o.lon],z),c=cl.find(function(c){return c.city===!!o.city&&Math.abs(c.x-p.x)<R&&Math.abs(c.y-p.y)<R*.7});if(c){c.o.push(o)}else cl.push({x:p.x,y:p.y,o:[o],city:!!o.city})});
+ /* метка стоит в середине группы; если две метки налезают друг на друга, группы объединяются */
+ var fit=function(c){var n=c.o.length;c.la=c.o.reduce(function(s,x){return s+x.lat},0)/n;c.lo=c.o.reduce(function(s,x){return s+x.lon},0)/n;c.p=map.project([c.la,c.lo],z);c.w=(n>1?34+7.6*String(n).length:18+7.4*short(c.o[0]).length)*(ag?1:.86)};cl.forEach(fit);
+ for(var i=0;i<cl.length;i++)for(var j=i+1;j<cl.length;j++){var A=cl[i],B=cl[j];if(A.city===B.city&&Math.abs(A.p.x-B.p.x)<(A.w+B.w)/2+1&&Math.abs(A.p.y-B.p.y)<27){A.o=A.o.concat(B.o);fit(A);cl.splice(j,1);i=-1;break}}
  cl.forEach(function(c){
-  var n=c.o.length,o=c.o[0],la=c.o.reduce(function(s,x){return s+x.lat},0)/n,lo=c.o.reduce(function(s,x){return s+x.lon},0)/n;
-  var lp=map.latLngToLayerPoint([la,lo]),hw=n>1?19:30;S.pinBox.push([lp.x-hw,lp.y-13,lp.x+hw,lp.y+13]);
-  var h=n>1?n:o.price?'€ '+(o.deal==='rent'?nf(o.price):o.price>=1e6?nf(o.price/1e6,2)+'M':nf(o.price/1e3)+'k'):'€ –';
+  var n=c.o.length,o=c.o[0],la=c.la,lo=c.lo;
+  var lp=map.latLngToLayerPoint([la,lo]);S.pinBox.push([lp.x-c.w/2,lp.y-13,lp.x+c.w/2,lp.y+13]);
+  var h=n>1?HOME+n:short(o);
   var m=L.marker([la,lo],{title:n>1?t().found+': '+n:price(o)+', '+meta(o),icon:L.divIcon({className:'pin'+(n>1?' c':'')+(ag?'':' sm')+(o.city?' city':'')+(n===1&&o.deal==='rent'&&ag?' r':''),html:String(h),iconSize:null}),zIndexOffset:1000}).addTo(pins);
   m.on('click',function(){if(n===1)return openObj(o);var b=L.latLngBounds(c.o.map(function(x){return[x.lat,x.lon]}));if(z<17&&b.getNorthEast().distanceTo(b.getSouthWest())>25)map.fitBounds(b,{padding:[70,70],maxZoom:17,animate:false});else openMany(c.o,[la,lo])});
  });
 }
 function openObj(o){L.popup({offset:[0,-8],maxWidth:270}).setLatLng([o.lat,o.lon]).setContent(obj(o,true)).openOn(map)}
 function openMany(a,ll){L.popup({maxWidth:270,maxHeight:260,className:'many'}).setLatLng(ll).setContent('<div class="pop"><b>'+t().found+': '+a.length+'</b>'+a.map(function(o){return'<p><a href="'+url(o)+'" target="_blank" rel="noopener"><b>'+price(o)+'</b></a><br>'+meta(o)+'</p>'}).join('')+'</div>').openOn(map)}
-/* станции метро: координаты, название, год открытия */
-var MS=[[40.62628,22.96059,'Πανεπιστήμιο',2024],[40.6308,22.95419,'Σιντριβάνι',2024],[40.63469,22.94652,'Αγίας Σοφίας',2024],[40.63699,22.94213,'Βενιζέλου',2024],[40.64098,22.93445,'Δημοκρατίας',2024],[40.64396,22.92875,'Νέος Σιδηροδρομικός Σταθμός',2024],[40.61199,22.95734,'Φλέμινγκ',2024],[40.61583,22.96046,'Ευκλείδης',2024],[40.61971,22.96303,'Παπάφη',2024],[40.60621,22.95785,'Ανάληψη',2024],[40.60107,22.95853,'25ης Μαρτίου',2024],[40.59504,22.96068,'Βούλγαρη',2024],[40.59327,22.96886,'Νέα Ελβετία',2024],[40.59161,22.95713,'Νομαρχία',2026],[40.5784,22.95447,'Αρετσού',2026],[40.58472,22.95309,'Καλαμαριά',2026],[40.56761,22.96671,'Μίκρα',2026],[40.57194,22.96141,'Νέα Κρήνη',2026]];
+/* станции метро: координаты, название */
+var MS=[[40.62628,22.96059,'Πανεπιστήμιο'],[40.6308,22.95419,'Σιντριβάνι'],[40.63469,22.94652,'Αγίας Σοφίας'],[40.63699,22.94213,'Βενιζέλου'],[40.64098,22.93445,'Δημοκρατίας'],[40.64396,22.92875,'Νέος Σιδηροδρομικός Σταθμός'],[40.61199,22.95734,'Φλέμινγκ'],[40.61583,22.96046,'Ευκλείδης'],[40.61971,22.96303,'Παπάφη'],[40.60621,22.95785,'Ανάληψη'],[40.60107,22.95853,'25ης Μαρτίου'],[40.59504,22.96068,'Βούλγαρη'],[40.59327,22.96886,'Νέα Ελβετία'],[40.59161,22.95713,'Νομαρχία'],[40.5784,22.95447,'Αρετσού'],[40.58472,22.95309,'Καλαμαριά'],[40.56761,22.96671,'Μίκρα'],[40.57194,22.96141,'Νέα Κρήνη']];
 var ML=[['Νέος Σιδηροδρομικός Σταθμός','Δημοκρατίας','Βενιζέλου','Αγίας Σοφίας','Σιντριβάνι','Πανεπιστήμιο','Παπάφη','Ευκλείδης','Φλέμινγκ','Ανάληψη','25ης Μαρτίου','Βούλγαρη','Νέα Ελβετία'],['25ης Μαρτίου','Νομαρχία','Καλαμαριά','Αρετσού','Νέα Κρήνη','Μίκρα']];
+/* официальный символ метро Салоник (Ελληνικό Μετρό, 2024), цвет фирменный */
+var MU='<svg class="mu" viewBox="2.5 2.49 100 100.01" aria-hidden="true"><path d="M42.73,57.25c3.49,4.81,7.55,7.64,13.56,3.59,2.64-1.77,5.48-3.22,8.46-4.87.8-.45,1.8-.2,2.3.55,2.19,3.26,3.9,6.74,6.69,8.37,2.1,1.22,5.49.26,8.58-.19.87-.13,1.49-.87,1.49-1.74-.01-1.71.04-3.58-.7-3.98-10.79-5.9-11-13.95-6.19-23.94.65-1.36-.28-3.48-1.13-5.55-.45-1.1-1.87-1.43-2.77-.64-1.43,1.27-2.87,2.54-3.84,4.1-3.56,5.77-5.78,12.65-10.24,17.53-4.68,5.11-11.9,2.61-11.81-4.42,0-8.81,2.42-11.03,4.35-15.85,2-5.01,1.19-7.27-2.69-8.68-.77-.28-1.61,0-2.06.67-14.73,22.15-29.24,43.55-43.73,65.37-.45.67-.38,1.54.16,2.13.57.62,1.46.75,2.19.36,2.01-1.1,4.2-3.22,5.39-4.88,6.55-9.2,12.92-17.36,18.95-26.91,4.88-7.72,7.9-8.11,13.03-1.04ZM38.26,73.02c-.69,1.82-1.65,4.23-2.35,6.06h-.12c-.73-1.82-1.69-4.25-2.42-6.06h-1.77c-.37,2.83-.74,6.08-1.12,8.9h.01s1.64.01,1.64.01c.22-1.94.5-4.05.72-5.95h.12c.7,1.84,1.6,4.13,2.3,5.94h1.17c.65-1.79,1.5-4.13,2.16-5.96h.12c.23,1.91.49,4.03.72,5.97h1.67c-.2-1.68-.52-4.17-.74-5.9-.12-1.08-.25-1.96-.38-3.01h-1.75ZM48.44,74.47v-1.46h-5.78v8.93h5.82v-1.46h-4.11v-2.36h3.87v-1.38h-3.87v-2.26h4.07ZM52.51 81.92 54.25 81.92 54.25 74.53 57.05 74.53 57.05 72.99 49.69 72.99 49.69 74.53 52.5 74.53 52.5 81.92ZM64.61,76.91c1.78-4.28-3.52-4.07-6.26-3.91v8.95h1.71v-3.35h1.3c.72,1.07,1.56,2.26,2.29,3.33h2c-.85-1.18-1.86-2.59-2.72-3.79.73-.14,1.37-.61,1.68-1.24ZM62.89,76.63c-.52.85-1.95.56-2.83.61v-2.81c1.51-.21,3.85.14,2.83,2.2ZM70.67,82.08l.03.03c4.92.38,6.21-7.13,1.93-8.9-6.88-3.04-9.43,8.98-1.96,8.87ZM73.22,78.66c-.32,1.18-1.31,2-2.58,1.96h0c-2.72.11-3.5-3.57-2.07-5.39,2.3-2.62,5.8.55,4.65,3.43ZM52.5,2.49C24.93,2.49,2.5,24.92,2.5,52.49c0,7.36,1.59,14.34,4.46,20.65l3.29-4.81c-1.85-4.93-2.87-10.26-2.87-15.84C7.38,27.61,27.62,7.37,52.5,7.37s45.13,20.24,45.13,45.13-20.24,45.12-45.13,45.12c-13.53,0-25.7-5.98-33.98-15.46l-2.83,4.14c9.14,9.95,22.25,16.2,36.8,16.2,27.57,0,50-22.43,50-50S80.07,2.49,52.5,2.49Z"/></svg>';
 function metroInit(){
  var by={},r=new Lines({pane:'poi',padding:.35});MS.forEach(function(p){by[p[2]]=p});G.ml=L.layerGroup();G.ms=L.layerGroup();
  [['#fff',(window.devicePixelRatio||1)%1?2.7:2],['#191919',0]].forEach(function(c){ML.forEach(function(l){var g=l.map(function(n){return[by[n][0],by[n][1]]});L.polyline(g,{pane:'poi',renderer:r,color:c[0],plus:c[1],interactive:false}).addTo(G.ml)})});
- MS.forEach(function(p){L.marker([p[0],p[1]],{icon:L.divIcon({className:'mt',iconSize:[10,10]}),keyboard:false}).bindTooltip(function(){return'<b>'+esc(p[2])+'</b><br>'+t().metroN+', '+t().opened+' '+p[3]}).addTo(G.ms)});
+ MS.forEach(function(p){L.marker([p[0],p[1]],{icon:L.divIcon({className:'mt',iconSize:[10,10]}),keyboard:false}).bindTooltip('<span class="mr">'+MU+'<b>'+esc(p[2])+'</b></span>',{opacity:1}).addTo(G.ms)});
 }
 function metro(){
  var z=map.getZoom(),on=S.mode==='city',w=z<13?1.5:2.2,put=function(g,v){if(v!==map.hasLayer(g))v?g.addTo(map):map.removeLayer(g)};

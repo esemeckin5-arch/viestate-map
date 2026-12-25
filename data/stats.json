@@ -842,8 +842,8 @@
   }
  },
  "local": {
-  "updated": "2026-12-24",
-  "from": "2025-12-24",
+  "updated": "2026-12-25",
+  "from": "2025-12-25",
   "sources": {
    "viestate.gr": 111
   },
@@ -1099,14 +1099,25 @@
     }
    },
    "analipsi-botsari": {
-    "sale": null,
+    "sale": [
+     2639,
+     1
+    ],
     "rent": [
      5.8,
      1
     ],
     "shell": null,
-    "fin": null,
-    "cond": {}
+    "fin": [
+     2639,
+     1
+    ],
+    "cond": {
+     "renov": [
+      2639,
+      1
+     ]
+    }
    },
    "nea-paralia": {
     "sale": null,
@@ -1247,24 +1258,6 @@
     "cond": {
      "renov": [
       3333,
-      1
-     ]
-    }
-   },
-   "faliro-ippokratio": {
-    "sale": [
-     2639,
-     1
-    ],
-    "rent": null,
-    "shell": null,
-    "fin": [
-     2639,
-     1
-    ],
-    "cond": {
-     "renov": [
-      2639,
       1
      ]
     }

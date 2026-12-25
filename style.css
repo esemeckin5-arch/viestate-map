@@ -162,9 +162,9 @@ dialog::backdrop{background:rgba(251,250,246,.75)}
 .dl.inv{color:#fff;text-shadow:0 0 2px rgba(15,47,69,.55),0 0 3px rgba(15,47,69,.45)}
 .pin{translate:-50% -50%;width:auto!important;height:auto!important;background:var(--brand);color:#fff;border:1px solid #fff;border-radius:3px;padding:3px 8px;font-size:13px;line-height:18px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums;box-shadow:0 2px 5px rgba(0,0,0,.25)}
 .pin.r{background:#fff;color:var(--ink);border-color:var(--brand)}
-.pin.c{border-radius:50%;min-width:32px!important;height:32px!important;line-height:30px;padding:0 4px;text-align:center}
+.pin svg{width:12px;height:12px;fill:currentColor;margin-right:5px;vertical-align:-1px}
 .pin.sm{background:#fff;color:var(--ink);border-color:#fff;font-size:12px;line-height:16px;font-weight:500;padding:2px 6px}
-.pin.sm.c{background:var(--brand);color:#fff;min-width:24px!important;height:24px!important;line-height:22px;padding:0 3px}
+.pin.sm.c{background:var(--brand);color:#fff}
 .pin.city{background:#fff;color:#7a3236;border-color:#7a3236}
 .pin.on,.pin:hover{background:#7d6a51;border-color:#fff;color:#fff;z-index:9999!important}
 .mt{background:#fff;border:2px solid #191919;border-radius:50%;width:10px!important;height:10px!important;margin:-5px 0 0 -5px!important}
@@ -172,6 +172,7 @@ dialog::backdrop{background:rgba(251,250,246,.75)}
 .far .mt{border-width:1.5px;width:7px!important;height:7px!important;margin:-3.5px 0 0 -3.5px!important}
 .leaflet-tooltip{font:13px/1.4 Roboto,sans-serif;color:var(--ink);white-space:normal;width:max-content;max-width:240px;border:0;border-radius:3px;box-shadow:0 2px 5px rgba(0,0,0,.2);padding:7px 10px}
 .leaflet-tooltip b{font-weight:500}
+.mr{display:flex;align-items:center;gap:8px}.mu{width:28px;height:28px;flex:none;fill:#18253e}
 .leaflet-popup-content-wrapper{border-radius:3px;padding:0;box-shadow:var(--sh2)}
 .leaflet-popup-content{width:270px!important;margin:0;font-size:14px;line-height:1.5}
 .leaflet-popup-content .obj{box-shadow:none}.leaflet-popup-content .obj .im{height:160px}
