@@ -22,7 +22,7 @@ deals:'Цены реальных сделок',dealsBelt:{city:'муниципа
 str:'Посуточная аренда',strCity:'По городу в целом, не по району',adr:'Средняя цена за ночь',occ:'Загрузка',yr:'Доход в год на объект',
 pros:'Плюсы',cons:'Минусы',dist:'Расстояния по прямой',dc:'До центра',ds:'До моря',da:'До аэропорта',dm:'Ближайшее метро',
 infra:'Инфраструктура в районе',i:{metro:'Станции метро',bus:'Остановки автобусов',school:'Школы',kinder:'Детские сады',uni:'Вузы и кампусы',clinic:'Больницы и клиники',shop:'Супермаркеты',park:'Парки, га'},
-objs:'Объекты в районе',noObj:'Сейчас у агентства нет объектов в этом районе.',hideP:'Свернуть панель',showP:'Открыть панель',allAg:'Все объекты Vi.Estate',showOn:'Показать на карте',
+objs:'Объекты в районе',noObj:'Сейчас у агентства нет объектов в этом районе.',hideL:'Свернуть легенду',showL:'Показать легенду',hideP:'Свернуть панель',showP:'Открыть панель',allAg:'Все объекты Vi.Estate',showOn:'Показать на карте',
 calc:'Калькулятор',m2:'Площадь, м²',buy:'Покупка',rentM:'Аренда в месяц',
 ak:{t:'Цены предложений, аренда и рост',y:'Ориентиры на',g:'рост',to:'к',ck:'сверено',m:'методика и первоисточники описаны на карте автора',cT:'Оценка по состоянию',no:'Нужен ремонт',reno:'С ремонтом',neu:'Новостройка или полная реконструкция',cN:'Расчётная оценка: средняя цена района с поправкой на состояние, не данные о продажах',rm:'Аренда, €/м² в мес.',ry:'Аренда в год',est:'оценка по соседним районам',near:'рост по соседней зоне',yT:'Доходность, расчёт',yN:'Аренда за год к средней цене предложений, до налогов и расходов. Наш расчёт',vs:'Объекты Vi.Estate, продажа',vr:'Объекты Vi.Estate, аренда',av:'Средняя цена предложений',mid:'На карте аренда показана по середине диапазона',avs:'средняя цена'},offer:'Цены предложений, не сделок',zone:'Зона',wide:'Отдельной цифры для района нет, показана более широкая зона',upd:'обновлено',src:'Источник',
 addC:'Добавить к сравнению',rmC:'Убрать из сравнения',cmp:'Сравнить',cmpT:'Сравнение районов',cmpN:'Выбрано районов',cmpMax:'Можно сравнить до 4 районов',close:'Закрыть',back:'К списку районов',
@@ -46,7 +46,7 @@ deals:'Τιμές πραγματικών συναλλαγών',dealsBelt:{city:'
 str:'Βραχυχρόνια μίσθωση',strCity:'Για όλη την πόλη, όχι για την περιοχή',adr:'Μέση τιμή διανυκτέρευσης',occ:'Πληρότητα',yr:'Ετήσιο έσοδο ανά ακίνητο',
 pros:'Πλεονεκτήματα',cons:'Μειονεκτήματα',dist:'Αποστάσεις σε ευθεία',dc:'Από το κέντρο',ds:'Από τη θάλασσα',da:'Από το αεροδρόμιο',dm:'Κοντινότερο μετρό',
 infra:'Υποδομές στην περιοχή',i:{metro:'Σταθμοί μετρό',bus:'Στάσεις λεωφορείων',school:'Σχολεία',kinder:'Νηπιαγωγεία',uni:'Πανεπιστημιακές μονάδες',clinic:'Νοσοκομεία και κλινικές',shop:'Σούπερ μάρκετ',park:'Πάρκα, εκτάρια'},
-objs:'Ακίνητα στην περιοχή',noObj:'Το γραφείο δεν έχει τώρα ακίνητα σε αυτή την περιοχή.',hideP:'Απόκρυψη πίνακα',showP:'Εμφάνιση πίνακα',allAg:'Όλα τα ακίνητα Vi.Estate',showOn:'Προβολή στον χάρτη',
+objs:'Ακίνητα στην περιοχή',noObj:'Το γραφείο δεν έχει τώρα ακίνητα σε αυτή την περιοχή.',hideL:'Απόκρυψη υπομνήματος',showL:'Εμφάνιση υπομνήματος',hideP:'Απόκρυψη πίνακα',showP:'Εμφάνιση πίνακα',allAg:'Όλα τα ακίνητα Vi.Estate',showOn:'Προβολή στον χάρτη',
 calc:'Υπολογισμός',m2:'Εμβαδόν, τ.μ.',buy:'Αγορά',rentM:'Ενοίκιο ανά μήνα',
 ak:{t:'Ζητούμενες τιμές, ενοίκια και μεταβολή',y:'Ενδεικτικές τιμές',g:'μεταβολή',to:'έναντι',ck:'έλεγχος',m:'η μέθοδος και οι αρχικές πηγές αναφέρονται στον χάρτη της δημιουργού',cT:'Εκτίμηση ανά κατάσταση',no:'Χρήζει ανακαίνισης',reno:'Ανακαινισμένο',neu:'Νεόδμητο ή πλήρης ανακατασκευή',cN:'Υπολογιστική εκτίμηση: μέση τιμή της περιοχής προσαρμοσμένη στην κατάσταση, όχι στοιχεία πωλήσεων',rm:'Ενοίκιο, €/τ.μ. τον μήνα',ry:'Ενοίκιο ανά έτος',est:'εκτίμηση από γειτονικές περιοχές',near:'μεταβολή γειτονικής ζώνης',yT:'Απόδοση, υπολογισμός',yN:'Ετήσιο ενοίκιο προς τη μέση ζητούμενη τιμή, προ φόρων και εξόδων. Δικός μας υπολογισμός',vs:'Ακίνητα Vi.Estate, πώληση',vr:'Ακίνητα Vi.Estate, ενοικίαση',av:'Μέση ζητούμενη τιμή',mid:'Στον χάρτη το ενοίκιο εμφανίζεται στο μέσο του εύρους',avs:'μέση τιμή'},offer:'Ζητούμενες τιμές, όχι συναλλαγών',zone:'Ζώνη',wide:'Δεν υπάρχει ξεχωριστή τιμή για την περιοχή, εμφανίζεται ευρύτερη ζώνη',upd:'ενημέρωση',src:'Πηγή',
 addC:'Προσθήκη στη σύγκριση',rmC:'Αφαίρεση από τη σύγκριση',cmp:'Σύγκριση',cmpT:'Σύγκριση περιοχών',cmpN:'Επιλεγμένες περιοχές',cmpMax:'Έως 4 περιοχές',close:'Κλείσιμο',back:'Στη λίστα περιοχών',
@@ -70,7 +70,7 @@ deals:'Actual sale prices',dealsBelt:{city:'Municipality of Thessaloniki',west:'
 str:'Short lets',strCity:'Citywide, not for this district',adr:'Average nightly rate',occ:'Occupancy',yr:'Yearly revenue per listing',
 pros:'Pros',cons:'Cons',dist:'Straight-line distances',dc:'To the centre',ds:'To the sea',da:'To the airport',dm:'Nearest metro',
 infra:'Amenities in the district',i:{metro:'Metro stations',bus:'Bus stops',school:'Schools',kinder:'Kindergartens',uni:'University sites',clinic:'Hospitals and clinics',shop:'Supermarkets',park:'Parks, hectares'},
-objs:'Properties in the district',noObj:'The agency has no properties here right now.',hideP:'Hide panel',showP:'Show panel',allAg:'All Vi.Estate properties',showOn:'Show on map',
+objs:'Properties in the district',noObj:'The agency has no properties here right now.',hideL:'Hide legend',showL:'Show legend',hideP:'Hide panel',showP:'Show panel',allAg:'All Vi.Estate properties',showOn:'Show on map',
 calc:'Calculator',m2:'Area, m²',buy:'Purchase',rentM:'Monthly rent',
 ak:{t:'Asking prices, rents and change',y:'Benchmarks for',g:'change',to:'vs',ck:'checked',m:'method and primary sources are described on the author’s map',cT:'Estimate by condition',no:'Needs renovation',reno:'Renovated',neu:'New build or full reconstruction',cN:'Calculated estimate: the district average adjusted for condition, not sales data',rm:'Rent, €/m² per month',ry:'Rent per year',est:'estimated from nearby districts',near:'change for the nearest zone',yT:'Yield, calculated',yN:'Annual rent against the average asking price, before tax and costs. Our calculation',vs:'Vi.Estate listings, sale',vr:'Vi.Estate listings, rent',av:'Average asking price',mid:'The map uses the middle of the rent range',avs:'average price'},offer:'Asking prices, not sale prices',zone:'Zone',wide:'No separate figure for this district; a wider zone is shown',upd:'updated',src:'Source',
 addC:'Add to comparison',rmC:'Remove from comparison',cmp:'Compare',cmpT:'District comparison',cmpN:'Districts selected',cmpMax:'Up to 4 districts',close:'Close',back:'Back to districts',
@@ -82,8 +82,8 @@ var t=function(){return I[lang]};
 var RAMP=['#f8e8c3','#c7e2cf','#85cbc3','#4ca9ae','#227995','#154c6e'],NOD='#d3d7da';
 var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})};
-var loc=function(){return{ru:'ru-RU',el:'el-GR',en:'en-GB'}[lang]};
-var nf=function(n,d){if(n==null||isNaN(n))return t().nd;var k=(lang==='en'?'en-GB':'el-GR')+(d||0);return(NF[k]||(NF[k]=new Intl.NumberFormat(k.slice(0,5),{minimumFractionDigits:d||0,maximumFractionDigits:d||0}))).format(n)},NF={};
+var nf=function(n,d){if(n==null||isNaN(n))return t().nd;d=d||0;var e=lang==='en',a=Math.abs(n),p=((a+'').length>13?a:+(Math.round(+(a+'e'+d))+'e-'+d)).toFixed(d).split('.');
+ return(n<0?'-':'')+p[0].replace(/\B(?=(\d{3})+$)/g,e?',':'.')+(p[1]?(e?'.':',')+p[1]:'')};
 var eur=function(n,d){return'€ '+nf(n,d)};
 var sg=function(n){return n==null?t().nd:(n>0?'+':n<0?'−':'')+nf(Math.abs(n),1)+' %'};
 var med=function(a){if(!a.length)return null;a=a.slice().sort(function(x,y){return x-y});var m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2};
@@ -93,7 +93,7 @@ var S={mode:H.get('mode')==='agency'?'agency':'city',d:H.get('d')||'',metric:'sa
 var DB={},map,G={},dl={},dlab={},pins,base;
 
 var VER=(document.querySelector('meta[name=version]')||{}).content||'';
-function load(n){return fetch((C.dataUrl||'data/')+n+'.json?v='+VER+'-'+new Date().toISOString().slice(0,13)).then(function(r){if(!r.ok)throw Error(n+' '+r.status);return r.json()})}
+function load(n,text){return fetch((C.dataUrl||'data/')+n+'.json?v='+VER+'-'+new Date().toISOString().slice(0,13)).then(function(r){if(!r.ok)throw Error(n+' '+r.status);return text===true?r.text():r.json()})}
 /* вшитая версия: берём свежие данные с хостинга, а если их нет или они старее, показываем вшитые */
 function fresh(E){
  if(!C.remoteUrl)return Promise.resolve(E);
@@ -102,8 +102,8 @@ function fresh(E){
   if(!Array.isArray(a[0])||!a[0].length||!a[0].every(function(d){return d.id&&d.ring&&d.label&&d.name&&d.text})||!a[1].districts||!a[1].ranges||!a[1].deals||!a[1].str||!Array.isArray(a[2].items)||!(a[2].updated>=E.listings.updated))return E;
   return{basemap:E.basemap,districts:a[0],stats:a[1],listings:a[2]}}).catch(function(){return E}).finally(function(){clearTimeout(tm)});
 }
-var get=window.VIMAP_DATA?fresh(window.VIMAP_DATA):Promise.all(['basemap','districts','stats','listings'].map(load)).then(function(a){return{basemap:a[0],districts:a[1],stats:a[2],listings:a[3]}});
-get.then(function(d){DB=d;if(d.stats.asking&&d.stats.asking.source)CR=C.askCredit||'off';prep();if(!has('avg'))S.fin='deal';shell();init();if(C.cityFeed)fetch(C.cityFeed).then(function(r){return r.json()}).then(function(f){DB.city=normCity(f);render()}).catch(function(){})})
+var get=window.VIMAP_DATA?fresh(window.VIMAP_DATA):(function(b){b.catch(function(){});return Promise.all(['districts','stats','listings'].map(function(n){return load(n)})).then(function(a){return{basemap:b,districts:a[0],stats:a[1],listings:a[2]}})})(load('basemap',true));
+get.then(function(d){DB=d;if(d.stats.asking&&d.stats.asking.source)CR=C.askCredit||'off';prep();if(!has('avg'))S.fin='deal';shell();init();if(C.cityFeed)fetch(C.cityFeed).then(function(r){return r.json()}).then(function(f){DB.city=normCity(f);render()}).catch(function(){});return d.basemap})
  .catch(function(e){console.error(e);$('#app').innerHTML='<p class="err">'+esc(t().err)+'</p>'});
 
 function normCity(f){return(f.items||[]).filter(function(o){return isFinite(o.lat)&&isFinite(o.lon)&&/^https?:/.test(o.url||'')}).map(function(o){o.city=true;return o})}
@@ -149,18 +149,20 @@ function mObj(o){
 
 /* каркас */
 function shell(){
- $('#app').innerHTML='<div class="top"></div><div class="mapwrap"><div id="map"></div><div class="legend"></div><div class="cmpwrap"></div></div><div class="panel"><button class="tab" data-a="panel" aria-controls="side"></button><div class="side" id="side" tabindex="-1"></div></div><dialog></dialog>';
+ $('#app').innerHTML='<div class="top"></div><div class="mapwrap"><div id="map"></div><div class="leg"><button class="ltab" data-a="legend" aria-controls="legend"><i></i></button><div class="legend" id="legend"></div></div><div class="cmpwrap"></div></div><div class="panel"><button class="tab" data-a="panel" aria-controls="side"></button><div class="side" id="side" tabindex="-1"></div></div><dialog></dialog>';
  $('#app').dataset.mode=S.mode;$('.mapwrap').addEventListener('click',onAct);$('.top').addEventListener('click',onAct);$('.panel').addEventListener('click',onAct);$('dialog').addEventListener('click',function(e){if(e.target===this)this.close();else onAct(e)});
  $('.side').addEventListener('input',onInput);
 }
 function top(){
  document.documentElement.lang=lang;var ap=$('#app');if(ap.dataset.mode!==S.mode){ap.dataset.mode=S.mode;if(map)map.invalidateSize({animate:false,pan:false})}document.title='Vi.Estate: '+(S.mode==='city'?t().city:t().leadAg);
- $('.top').innerHTML='<div class="mode" role="group">'+['city','agency'].map(function(m){return'<button data-a="mode" data-v="'+m+'" aria-pressed="'+(S.mode===m)+'">'+t()[m]+'</button>'}).join('')+'</div><div class="end"><div class="lead">'+(S.mode==='city'?t().leadCity:t().leadAg)+'</div>'+(up?'':'<div class="lang" role="group">'+LANGS.map(function(l){return'<button data-a="lang" data-v="'+l+'" aria-pressed="'+(l===lang)+'">'+l.toUpperCase()+'</button>'}).join('')+'</div>')+'</div>';
+ put($('.top'),'<div class="mode" role="group">'+['city','agency'].map(function(m){return'<button data-a="mode" data-v="'+m+'" aria-pressed="'+(S.mode===m)+'">'+t()[m]+'</button>'}).join('')+'</div><div class="end"><div class="lead">'+(S.mode==='city'?t().leadCity:t().leadAg)+'</div>'+(up?'':'<div class="lang" role="group">'+LANGS.map(function(l){return'<button data-a="lang" data-v="'+l+'" aria-pressed="'+(l===lang)+'">'+l.toUpperCase()+'</button>'}).join('')+'</div>')+'</div>');
 }
+function put(e,h){if(e._h!==h){e._h=h;e.innerHTML=h}}
 function onAct(e){
  var b=e.target.closest('[data-a]');if(!b)return;var a=b.dataset.a,v=b.dataset.v;
  if(a==='mode')setMode(v);
  else if(a==='panel')panel(off());
+ else if(a==='legend'){var A=$('#app');if(A.dataset.legend)delete A.dataset.legend;else A.dataset.legend='off';legTab()}
  else if(a==='lang'){lang=v;render()}
  else if(a==='kind'){if(S.mode==='city')S.deal=S.metric=v;else{S.deal=S.deal===v?'':v;S.metric=S.deal||'sale'}if(S.metric==='rent'&&S.ready==='uc')S.ready='';S.maxP=0;S.limit=30;render()}
  else if(a==='ready'){S.ready=S.ready===v?'':v;S.limit=30;render()}
@@ -202,17 +204,20 @@ function panel(open,then){
  tabTxt();
 }
 function hash(){var h=new URLSearchParams();h.set('mode',S.mode);if(S.d)h.set('d',S.d);h.set('lang',lang);try{history.replaceState(null,'','#'+h)}catch(e){}}
-function pick(id){S.d=DB.by[id]?id:'';if(S.d&&S.mode!=='city'){S.mode='city'}render();$('.side').scrollTop=0;var go=function(){if(S.d)map.fitBounds(dl[id].getBounds(),{padding:[40,40],maxZoom:15,animate:false});else fit()};S.d&&off()&&$('.tab').offsetWidth?panel(true,go):go()}
+function pick(id){
+ S.d=DB.by[id]?id:'';if(S.d)S.mode='city';var s=$('.side'),go=function(){if(S.d)map.fitBounds(dl[id].getBounds(),{padding:[40,40],maxZoom:15,animate:false});else fit()};if(s.scrollTop)s.scrollTop=0;
+ if(S.d&&off()&&$('.tab').offsetWidth){render();panel(true,go)}else if($('#app').dataset.mode!==S.mode){render();go()}else{go();render(0)}}
 
 /* панель */
 function range(k,label,max,step,min){var v=S[k]||max;return'<label class="w"><span class="lbl">'+label+': <b id="o_'+k+'">'+rangeTxt(k)+'</b></span><input type="range" data-k="'+k+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+v+'"></label>'}
 function chips(a,arr,names,on){return arr.map(function(k){return'<button class="chip" data-a="'+a+'" data-v="'+k+'" aria-pressed="'+on(k)+'">'+names[k]+'</button>'}).join('')}
 function sel(k,label,opts){return'<label><span class="lbl">'+label+'</span><select data-k="'+k+'"><option value="">'+t().anyF+'</option>'+Object.keys(opts).map(function(o){return'<option value="'+o+'"'+(String(S[k])===o?' selected':'')+'>'+opts[o]+'</option>'}).join('')+'</select></label>'}
 function side(keep){
- var s=$('.side'),y=s.scrollTop,fo=$('details.f');if(fo)S.filt=fo.open;
- s.innerHTML=S.mode==='agency'?agency():S.d?card(DB.by[S.d]):cityList();
+ var s=$('.side'),y=keep===0?0:s.scrollTop,fo=$('details.f');if(fo)S.filt=fo.open;
+ cancelAnimationFrame(G.r1);clearTimeout(G.r2);var h=S.mode==='agency'?agency():S.d?card(DB.by[S.d]):cityList(),i=y?-1:h.indexOf('<!--2-->');
+ s.innerHTML=i<0?h:h.slice(0,i);if(i>0)G.r1=requestAnimationFrame(function(){G.r2=setTimeout(function(){s.insertAdjacentHTML('beforeend',h.slice(i))})});
  $$('img',s).forEach(function(i){i.addEventListener('error',function(){var f=i.closest('figure');var p=i.closest('.photo');f.remove();if(!$('figure',p))p.remove()})});
- if(keep!==false)s.scrollTop=y;
+ if(y&&keep!==false)s.scrollTop=y;
 }
 /* секция с подписью сверху */
 function sec(cap,html,c){return'<div class="sec'+(c?' '+c:'')+'"><span class="cap">'+cap+'</span><div class="opts" role="group" aria-label="'+cap+'">'+html+'</div></div>'}
@@ -241,7 +246,11 @@ function listCity(){
  return'<p class="cnt"><b>'+ttl()+'</b>'+t().shown+': '+a.length+' '+t().ofn+' '+DB.districts.length+'</p>'+(a.length?a.map(function(d){var v=val(d);return'<button class="row" data-a="d" data-v="'+d.id+'"><b>'+esc(d.name[lang])+'</b><span class="v'+(v==null?' nd':'')+'">'+fmt(v,d)+'</span><span class="bar"><i style="width:'+(v>0?v/mx*100:0)+'%;background:'+color(v)+'"></i></span></button>'}).join(''):'<p>'+t().none+'</p>')
  +(askOn()?askSrc():'')+'<p class="src">'+(askOn()?t().offer+'. '+(S.metric==='rent'?t().ak.mid+'. ':S.metric==='yld'?t().ak.yN+'. ':''):isReg()?regSrc()+' ':S.metric==='sale'&&S.fin!=='avg'?t().less3+'. '+t().condNote.replace(/\.[^.]*\.$/,'.')+' '+t().upd+' '+dt(DB.listings.updated)+'. ':t().offer+'. '+srcL()+' ')+t().approxB+'</p>';
 }
-function dt(s){var p=String(s).split('-');if(p.length<2)return esc(s);var d=new Date(Date.UTC(+p[0],+p[1]-1,+(p[2]||1)));return d.toLocaleDateString(loc(),p[2]?{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}:{month:'long',year:'numeric',timeZone:'UTC'}).replace(/\s*г\.$/,'')}
+function dt(s){var p=String(s).split('-');if(p.length<2)return esc(s);return(p[2]?+p[2]+' ':'')+MON[lang][p[2]?0:1].split(' ')[p[1]-1]+' '+p[0]}
+/* месяцы: с числом и отдельно */
+var MON={ru:['января февраля марта апреля мая июня июля августа сентября октября ноября декабря','январь февраль март апрель май июнь июль август сентябрь октябрь ноябрь декабрь'],
+ el:['Ιανουαρίου Φεβρουαρίου Μαρτίου Απριλίου Μαΐου Ιουνίου Ιουλίου Αυγούστου Σεπτεμβρίου Οκτωβρίου Νοεμβρίου Δεκεμβρίου','Ιανουάριος Φεβρουάριος Μάρτιος Απρίλιος Μάιος Ιούνιος Ιούλιος Αύγουστος Σεπτέμβριος Οκτώβριος Νοέμβριος Δεκέμβριος'],
+ en:Array(2).fill('January February March April May June July August September October November December')};
 function regSrc(){var r=DB.stats.registry,R=t().rd;return r?R.note+'. '+t().src+': <a href="'+httpUrl(r.url)+'" target="_blank" rel="noopener">'+R.src+'</a>, '+dt(r.from)+' – '+dt(r.to)+'.':''}
 function regRows(d){var g=d.reg,R=t().rd;if(!g)return'';var f=function(l,a){return a?tr(l,eur(a[0])+' ('+nf(a[1])+')'):''};return'<table>'+f(R.m.replace(/,.*/,''),g.all)+tr(R.mid,eur(g.mid[0])+'–'+nf(g.mid[1]))+f(R.fresh,g.new)+f(R.old,g.old)+'</table><p class="src">'+(d.st.regWide?R.wide+': '+esc(g.name)+'. ':'')+regSrc()+'</p>'}
 function askOn(){return!!DB.stats.asking&&S.mode==='city'&&(S.metric!=='sale'||S.fin==='avg')}
@@ -277,7 +286,7 @@ function card(d){
  +'<h3>'+T.range+', '+T.pm+'</h3><table>'+(d.rng?tr(T.newR,rg(d.rng.new))+tr(T.oldR,rg(d.rng.old))+tr(T.rentNew,rg(d.rng.rnew,1))+tr(T.rentOld,rg(d.rng.rold,1)):tr(T.range,T.nd,1))+'</table>'+(d.rng?'<p class="src">'+T.src+': <a href="'+httpUrl(st.ranges.url)+'" target="_blank" rel="noopener">'+esc(st.ranges.source)+'</a>, '+dt(st.ranges.period)+'.</p>':'')
  +(de||!d.reg?'<h3>'+T.deals+(d.reg?', REMAX':'')+', '+T.pm+'</h3><table>'+(de?tr(T.dNew,eur(de[0]))+tr(T.dOld,eur(de[1])):tr(T.deals,T.nd,1))+'</table>':'')+(de?'<p class="src">'+T.dealsBelt[d.st.belt]+'. '+T.src+': <a href="'+httpUrl(st.deals.url)+'" target="_blank" rel="noopener">'+esc(st.deals.source)+'</a>, '+esc(st.deals.period)+'.</p>':'')
  +'<h3>'+T.str+'</h3><table>'+tr(T.adr,eur(st.str.adr))+tr(T.occ,nf(st.str.occ,1)+' %')+tr(T.yr,eur(st.str.year))+'</table><p class="src">'+T.strCity+'. '+T.src+': <a href="'+httpUrl(st.str.url)+'" target="_blank" rel="noopener">'+esc(st.str.source)+'</a>, '+esc(st.str.period)+'.</p>'
- +'<h3>'+T.calc+'</h3><div class="box pad"><label><span class="lbl">'+T.m2+'</span><input type="number" min="10" max="1000" data-k="m2" value="'+S.m2+'"></label><table id="calc" style="margin-top:10px">'+calc(d)+'</table></div>'+(k&&(CR!=='off'||d.f_deal.v)?'<p class="src">'+(askBy('',d.f_deal.v?'; ':'.'))+(d.f_deal.v?T.rd.s+': '+T.rd.src+'.':'')+'</p>':'')
+ +'<!--2--><h3>'+T.calc+'</h3><div class="box pad"><label><span class="lbl">'+T.m2+'</span><input type="number" min="10" max="1000" data-k="m2" value="'+S.m2+'"></label><table id="calc" style="margin-top:10px">'+calc(d)+'</table></div>'+(k&&(CR!=='off'||d.f_deal.v)?'<p class="src">'+(askBy('',d.f_deal.v?'; ':'.'))+(d.f_deal.v?T.rd.s+': '+T.rd.src+'.':'')+'</p>':'')
  +'<div class="pc" style="margin-top:20px"><div><strong>'+T.pros+'</strong>'+x.p.map(function(p){return'<p>'+esc(p)+'</p>'}).join('')+'</div><div><strong>'+T.cons+'</strong>'+x.c.map(function(p){return'<p>'+esc(p)+'</p>'}).join('')+'</div></div>'
  +'<h3>'+T.dist+'</h3><table>'+tr(T.dc,km(d.dist.center))+tr(T.ds,km(d.dist.sea))+tr(T.da,km(d.dist.air))+tr(T.dm+': '+esc(d.dist.metro[0]),km(d.dist.metro[1]))+'</table>'
  +(T.bs[d.border]?'<p class="src">'+T.bnd+': '+T.bs[d.border]+'.</p>':'')+'<h3>'+T.infra+'</h3><table>'+Object.keys(T.i).map(function(k){var v=d.infra[k];return v||k==='metro'?tr(T.i[k],nf(v,k==='park'?1:0)):tr(T.i[k],T.nd,1)}).join('')+'</table><p class="src">'+T.src+': OpenStreetMap, Overture Maps, '+dt('2026-12')+'.</p>'
@@ -328,8 +337,8 @@ function cmpOpen(){
 function painter(){ /* функция целиком уходит в поток, поэтому ничего снаружи не использует */
  var SEA='#96c2ff',FILL=[['land','#f0ede6'],['wood','#dfe7d6'],['park','#d0e2c9'],['beach','#f3e6bf'],['lake','#96c2ff']],
   ROAD=[['r5','#fff',14,function(z){return z<15?.9:2.2}],['r4','#fff',12.5,function(z){return z<14?1:2.6}],['r3','#fff',11,function(z){return z<12?.6:z<14?1.3:3}],['r2','#fff',10,function(z){return z<12?.9:z<14?1.8:4}],['r1','#fff',0,function(z){return z<12?1.5:z<14?2.6:5}]],
-  OVER={r1:158,r2:148,r3:122,r4:84,r5:54}, /* насколько белы улицы поверх цвета районов, из 255 */
-  src={},WG={},D=[],ST=null,LAY;
+  OVER={r1:153,r2:153,r3:122,r4:84,r5:54}, /* насколько белы улицы поверх цвета районов, из 255; у соседних классов с равным числом общий слой */
+  src={},WG={},D=[],ST=null;
  /* координаты сжаты: целые сотысячные доли градуса, каждая точка хранит разницу с предыдущей */
  function world(a){
   var n=a.length,p=new Float64Array(n),y=0,x=0,b=[9,9,-9,-9];
@@ -339,33 +348,30 @@ function painter(){ /* функция целиком уходит в поток,
  function ring(r){var a=[],y=0,x=0;r.forEach(function(p){var u=Math.round(p[0]*1e5),v=Math.round(p[1]*1e5);a.push(u-y,v-x);y=u;x=v});return world(a)}
  function geo(k){return WG[k]||(WG[k]=(src[k]||[]).map(world))}
  return{
-  init:function(b,rings){src=b;D=rings.map(ring)},
+  init:function(b,rings){src=typeof b==='string'?JSON.parse(b):b;D=rings.map(ring)},
   style:function(s){ST=s},
   warm:function(k){geo(k)},
   /* z: масштаб; x,y: левый верхний угол в пикселях мира; w,h: размер; q: плотность экрана; far: черновая картинка */
   draw:function(c,z,x,y,w,h,q,far){
    var k=256*Math.pow(2,z),x0=(x-8)/k,y0=(y-8)/k,x1=(x+w+8)/k,y1=(y+h+8)/k;
+   /* цепочка точек целиком за одним краем плитки заменяется отрезком: внутри плитки это ничего не меняет */
    function path(g,close,tol,c){
-    var b=g.b,p=g.p,n=p.length,X,Y,dx,dy;if(b[0]>x1||b[2]<x0||b[1]>y1||b[3]<y0)return 0;
-    var lx=p[0]*k-x,ly=p[1]*k-y;c.moveTo(lx,ly);
-    for(var i=2;i<n;i+=2){X=p[i]*k-x;Y=p[i+1]*k-y;dx=X-lx;dy=Y-ly;if(dx*dx+dy*dy<tol&&i<n-2)continue;c.lineTo(X,Y);lx=X;ly=Y}
-    if(close)c.closePath();return 1}
+    var b=g.b,p=g.p,n=p.length,X,Y,dx,dy,o,m,U,V,pend=0;if(b[0]>x1||b[2]<x0||b[1]>y1||b[3]<y0)return 0;
+    var lx=p[0]*k-x,ly=p[1]*k-y,R=w+8,B=h+8;c.moveTo(lx,ly);m=(lx<-8?1:lx>R?2:0)|(ly<-8?4:ly>B?8:0);
+    for(var i=2;i<n;i+=2){X=p[i]*k-x;Y=p[i+1]*k-y;dx=X-lx;dy=Y-ly;if(dx*dx+dy*dy<tol&&i<n-2)continue;lx=X;ly=Y;
+     o=(X<-8?1:X>R?2:0)|(Y<-8?4:Y>B?8:0);if(m&o){m&=o;U=X;V=Y;pend=1;continue}
+     if(pend){c.lineTo(U,V);pend=0;m=(U<-8?1:U>R?2:0)|(V<-8?4:V>B?8:0);if(m&o){m&=o;U=X;V=Y;pend=1;continue}}
+     c.lineTo(X,Y);m=o}
+    if(pend)c.lineTo(U,V);if(close)c.closePath();return 1}
    c.setTransform(q,0,0,q,0,0);c.globalAlpha=1;c.lineCap=c.lineJoin='round';c.fillStyle=SEA;c.fillRect(0,0,w,h);
    FILL.forEach(function(f){var n=0;c.beginPath();geo(f[0]).forEach(function(g){n+=path(g,1,2.2,c)});if(n){c.fillStyle=f[1];c.fill('evenodd')}});
-   /* каждый класс дорог собирается в контур один раз, а рисуется дважды: под районами и поверх них */
-   var R=[];if(!ST||ST.roads)ROAD.forEach(function(f){if(z<f[2]||far&&f[2]>12)return;var a=geo(f[0]),n=0,p=new Path2D();for(var i=0;i<a.length;i++){n+=path(a[i],0,2.2,p);if(n>300){R.push([f,p]);p=new Path2D();n=0}}if(n)R.push([f,p])});
-   function roads(g,col){R.forEach(function(r){g.strokeStyle=col(r[0]);g.lineWidth=r[0][3](z);g.stroke(r[1])})}
-   roads(c,function(f){return f[1]});
-   if(ST&&ST.d){
-    var E=[];ST.d.forEach(function(s){var p=new Path2D();if(!path(D[s[0]],1,.6,p))return;c.globalAlpha=s[2];c.fillStyle=s[1];c.fill(p,'evenodd');E.push([s[3],p])});c.globalAlpha=1;
-    /* улицы собираются на чёрном листе без наложений, поэтому на перекрёстках нет ярких точек; screen кладёт их на цвет как полупрозрачный белый */
-    if(E.length&&R.length){
-     var W=c.canvas.width,H=c.canvas.height;if(!LAY){LAY=self.OffscreenCanvas?new OffscreenCanvas(W,H):document.createElement('canvas');LAY.g=LAY.getContext('2d',{alpha:false})}
-     if(LAY.width!==W||LAY.height!==H){LAY.width=W;LAY.height=H}
-     var g=LAY.g;g.setTransform(q,0,0,q,0,0);g.globalCompositeOperation='source-over';g.fillStyle='#000';g.fillRect(0,0,w,h);g.lineCap=g.lineJoin='round';g.globalCompositeOperation='lighten';
-     roads(g,function(f){var v=OVER[f[0]];return'rgb('+v+','+v+','+v+')'});
-     c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='screen';c.drawImage(LAY,0,0);c.globalCompositeOperation='source-over';c.setTransform(q,0,0,q,0,0)}
-    E.forEach(function(e){c.globalAlpha=e[0];c.strokeStyle='#fff';c.lineWidth=1.6;c.stroke(e[1])})}
+   /* цвет района ложится слоями: часть под мелкими улицами, часть между классами, остальное сверху. Все улицы белые и непрозрачные,
+      поэтому на перекрёстках нет ярких точек, а белизна каждого класса задана тем, сколько цвета легло над ним (OVER) */
+   var E=[],L=ST&&!ST.roads?[]:ROAD.filter(function(f){return z>=f[2]&&!(far&&f[2]>12)});c.strokeStyle='#fff';
+   if(ST&&ST.d)ST.d.forEach(function(s){var p=new Path2D();if(path(D[s[0]],1,.04,p))E.push({p:p,c:s[1],a:s[2],o:s[3],t:1-s[2]})});
+   function lay(v){E.forEach(function(e){var t=1-e.a*(1-v/255),a=1-e.t/t;if(a<.002)return;e.t=t;c.globalAlpha=a;c.fillStyle=e.c;c.fill(e.p,'evenodd')});c.globalAlpha=1}
+   L.forEach(function(f){if(E.length)lay(OVER[f[0]]);var a=geo(f[0]),n=0;c.lineWidth=f[3](z);c.beginPath();for(var i=0;i<a.length;i++){n+=path(a[i],0,2.2,c);if(n>300){c.stroke();c.beginPath();n=0}}if(n)c.stroke()});
+   if(E.length){lay(255);c.lineWidth=1.6;E.forEach(function(e){c.globalAlpha=e.o;c.stroke(e.p)})}
    c.globalAlpha=1;
   }}
 }
@@ -387,15 +393,15 @@ var Tiles=L.Layer.extend({
    return{z:a[0],o:p,el:L.DomUtil.create('div','leaflet-zoom-animated',s.el),w:e.x-p.x,h:e.y-p.y}});
   var kill=function(){(s.ws||[]).forEach(function(w){w.terminate()});s.ws=null},tm;
   /* поток недоступен (старый браузер, запрет сайта): рисуем здесь же, по одной плитке за кадр */
-  var fail=function(){if(s.P)return;clearTimeout(tm);kill();s.P=painter();s.P.init(DB.basemap,s.rings());if(s.st)s.P.style(s.st);s.jobs={};s.busy=0;s.ready=1;if(s.st)s.redo()};
+  var B=Promise.resolve(DB.basemap),no=function(){};
+  var fail=function(){if(s.P)return;clearTimeout(tm);kill();s.P=painter();B.then(function(b){s.P.init(b,s.rings());if(s.st)s.P.style(s.st);s.jobs={};s.busy=0;s.ready=1;if(s.st)s.redo()},no)};
   try{
    var u=URL.createObjectURL(new Blob(['('+thread+')('+painter+')'],{type:'text/javascript'})),up=0;s.ws=[];
+   B.then(function(b){if(!s.ws)return;tm=setTimeout(fail,8000);var g=s.rings();s.ws.forEach(function(w){w.postMessage({base:b,rings:g})})},no);
    for(var i=0;i<((navigator.hardwareConcurrency||2)>3?2:1);i++){
     var w=new Worker(u);s.ws.push(w);w.onerror=function(e){if(e.preventDefault)e.preventDefault();fail()};
     w.onmessage=function(e){var d=e.data;if(!('ok' in d))return s.done(d.id,d.b);if(!d.ok)return fail();
-     if(++up===s.ws.length){clearTimeout(tm);URL.revokeObjectURL(u)}s.ready=up;s.pump();var me=this;setTimeout(function(){if(s.ws){me.postMessage({warm:'r4'});me.postMessage({warm:'r5'})}},900)};
-    w.postMessage({base:DB.basemap,rings:s.rings()})}
-   tm=setTimeout(fail,8000);
+     if(++up===s.ws.length){clearTimeout(tm);URL.revokeObjectURL(u)}s.ready=up;s.pump();var me=this;setTimeout(function(){if(s.ws){me.postMessage({warm:'r4'});me.postMessage({warm:'r5'})}},900)}}
   }catch(e){fail()}
  },
  rings:function(){return DB.districts.map(function(d){return d.ring})},
@@ -459,7 +465,11 @@ var Tiles=L.Layer.extend({
  redo:function(){this.bq=this.back.slice();if(this.lv.length)this.want(this._map.getCenter(),this._map.getZoom(),1);else this.pump()}
 });
 /* контуры и метро: при зуме линии не толстеют, потому что пересчитываются каждый кадр (их мало) */
-var Lines=L.SVG.extend({_onZoom:function(){this._reset()}});
+var Lines=L.SVG.extend({_onZoom:function(){this._reset()},_updateTransform:function(c,z){if(z===this._zoom)L.DomUtil.setTransform(this._container,this._bounds.min,1);else L.SVG.prototype._updateTransform.call(this,c,z)}});
+/* контур района идёт по тем же точкам, что и граница на плитке: Leaflet сам по себе выбрасывает часть точек и округляет остальные */
+var Shape=L.Polygon.extend({options:{smoothFactor:0},_projectLatlngs:function(a,out,b){
+ if(!(a[0] instanceof L.LatLng))return a.forEach(function(x){this._projectLatlngs(x,out,b)},this);
+ var m=this._map,o=m.getPixelOrigin();out.push(a.map(function(l){var p=m.project(l)._subtract(o);b.extend(p);return p}))}});
 /* плавный зум колесом, кнопками и двойным щелчком: масштаб догоняет цель, точка под курсором стоит на месте */
 var run={};
 function halt(){if(!run.on)return;cancelAnimationFrame(run.on);stay(map.getCenter(),map.getZoom())}
@@ -493,7 +503,7 @@ function glideInit(){
 }
 var INK='#0f2f45',HOVER=!window.matchMedia||matchMedia('(hover:hover)').matches;
 function init(){
- map=L.map('map',{zoomControl:false,minZoom:8,maxZoom:18,preferCanvas:true,zoomSnap:HOVER?.5:0,scrollWheelZoom:false,doubleClickZoom:false,bounceAtZoomLimits:false,maxBounds:BB,maxBoundsViscosity:1,attributionControl:true});
+ top();map=L.map('map',{zoomControl:false,minZoom:8,maxZoom:18,preferCanvas:true,zoomSnap:HOVER?.5:0,scrollWheelZoom:false,doubleClickZoom:false,bounceAtZoomLimits:false,maxBounds:BB,maxBoundsViscosity:1,attributionControl:true});
  map.attributionControl.setPrefix('');L.control.zoom({position:'bottomright'}).addTo(map);
  glideInit();map.setView([40.6,22.95],11);minZ();
  [['base',150],['tiles',170],['dist',400],['poi',450],['lab',610]].forEach(function(p){map.createPane(p[0]).style.zIndex=p[1]});
@@ -504,15 +514,15 @@ function init(){
  /* контур поверх плиток: выбранный район, сравнение, район под курсором */
  var rd=new Lines({pane:'dist',padding:.35});G.ord=DB.districts.slice().sort(function(a,b){return area(b)-area(a)});
  G.ord.forEach(function(d){
-  dl[d.id]=L.polygon(d.ring,{pane:'dist',renderer:rd,interactive:false,color:INK,opacity:1,fill:true});
+  dl[d.id]=new Shape(d.ring,{pane:'dist',renderer:rd,interactive:false,color:INK,opacity:1,fill:true});
   dlab[d.id]=L.marker(d.label,{pane:'lab',interactive:false,keyboard:false});
  });
  metroInit();pins=L.layerGroup().addTo(map);towns=L.layerGroup().addTo(map);
  map.on('click',function(e){var d=over(e);if(d)pick(d.id)});
  if(HOVER)map.on('mousemove',function(e){if(!run.on)hover(map.dragging.moving()?null:over(e),e.latlng)}).on('mouseout',function(){hover(null)});
  var hid;document.addEventListener('visibilitychange',function(){if(document.hidden)hid=Date.now();else if(hid&&Date.now()-hid>60000)base.redo()}); /* после сна видеокарта могла забыть картинки */
- var raf;map.on('zoomend',function(){cancelAnimationFrame(raf);raf=requestAnimationFrame(function(){drawPins();labels();metro()})});
- render();map.invalidateSize({animate:false,pan:false});minZ();S.d&&S.mode==='city'?pick(S.d):S.mode==='city'?fit():fitObj();
+ map.on('zoomend',function(){cancelAnimationFrame(G.raf);G.raf=requestAnimationFrame(function(){drawPins();labels();metro()})});
+ if(S.d&&S.mode==='city')pick(S.d);else{S.mode==='city'?fit():fitObj();render()}
  var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){map.invalidateSize();minZ()},120)});
 }
 /* дальше этого масштаба на экран попал бы край данных */
@@ -558,11 +568,14 @@ function labels(){
 var TOWN=[[40.638,22.944,['Салоники','Θεσσαλονίκη','Thessaloniki']],[40.75,23.066,['Лангадас','Λαγκαδάς','Lagkadas']],[40.503,22.928,['Перея','Περαία','Peraia']],[40.427,22.929,['Эпаноми','Επανομή','Epanomi']],[40.312,23.063,['Неа Калликратия','Νέα Καλλικράτεια','Nea Kallikrateia']],[40.24,23.285,['Неа Муданья','Νέα Μουδανιά','Nea Moudania']],[40.378,23.442,['Полигирос','Πολύγυρος','Polygyros']],[40.223,23.669,['Никити','Νικήτη','Nikiti']],[40.048,23.415,['Кассандрия','Κασσάνδρεια','Kassandreia']],[39.988,23.612,['Пефкохори','Πευκοχώρι','Pefkochori']]],towns;
 function area(d){if(d._a)return d._a;var b=L.latLngBounds(d.ring);return d._a=(b.getNorth()-b.getSouth())*(b.getEast()-b.getWest())}
 function askAttr(){if(!DB.stats.asking||CR==='off')return;var h=t().avg+': '+askLink();if(G.attr===h)return;if(G.attr)map.attributionControl.removeAttribution(G.attr);map.attributionControl.addAttribution(G.attr=h)}
+/* закладка легенды: у свёрнутой видна полоска её цветов */
+function legTab(){var b=$('.ltab'),o=!$('#app').dataset.legend,c=S.mode==='city'?RAMP:['#b6a48e'],n=c.length;b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',b.title=o?t().hideL:t().showL);
+ b.firstChild.style.background='linear-gradient(90deg,'+c.map(function(x,i){return x+' '+100*i/n+'%,'+x+' '+100*(i+1)/n+'%'}).join()+')'}
 function legend(){
- askAttr();
- var l=$('.legend');if(S.mode!=='city'){l.innerHTML='<div><i style="background:#b6a48e"></i>'+t().buyD+'</div><div><i class="o"></i>'+t().rentD+'</div>';return}
+ askAttr();legTab();
+ var l=$('.legend');if(S.mode!=='city')return put(l,'<div><i style="background:#b6a48e"></i>'+t().buyD+'</div><div><i class="o"></i>'+t().rentD+'</div>');
  var b=brk(),u=S.metric==='sale'||S.metric==='rent'?'':' %',T=t(),f=function(n){return nf(n,n%1?1:0)};
- l.innerHTML='<b>'+T[MK[S.metric]]+(S.metric==='sale'?', '+(isReg()?T.rd.s:T[S.fin]).toLowerCase():'')+'</b>'+RAMP.map(function(c,i){return'<div><i style="background:'+c+'"></i>'+(i?i<5?f(b[i-1])+'–'+f(b[i])+u:T.more+' '+f(b[4])+u:T.less+' '+f(b[0])+u)+'</div>'}).join('')+(DB.districts.some(function(d){return val(d)==null})?'<div><i style="background:'+NOD+'"></i>'+T.nd+'</div>':'')+(askOn()&&CR!=='off'?'<p>'+T.src+': '+askLink()+', '+esc(DB.stats.asking.year)+'</p>':'');
+ put(l,'<b>'+T[MK[S.metric]]+(S.metric==='sale'?', '+(isReg()?T.rd.s:T[S.fin]).toLowerCase():'')+'</b>'+RAMP.map(function(c,i){return'<div><i style="background:'+c+'"></i>'+(i?i<5?f(b[i-1])+'–'+f(b[i])+u:T.more+' '+f(b[4])+u:T.less+' '+f(b[0])+u)+'</div>'}).join('')+(DB.districts.some(function(d){return val(d)==null})?'<div><i style="background:'+NOD+'"></i>'+T.nd+'</div>':'')+(askOn()&&CR!=='off'?'<p>'+T.src+': '+askLink()+', '+esc(DB.stats.asking.year)+'</p>':''));
 }
 /* значок дома перед числом, чтобы число объектов не читалось как цена */
 var HOME='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 .9.6 5.7h1.6V11h2.7V7.7h2.2V11h2.7V5.7h1.6z"/></svg>';
@@ -602,6 +615,6 @@ function metro(){
  if(G.mw!==w){G.mw=w;G.ml.eachLayer(function(l){l.setStyle({weight:w+l.options.plus})})}
  map.getContainer().classList.toggle('far',z<13.5);put(G.ml,on);put(G.ms,on&&z>=12);
 }
-function render(){top();tabTxt();side();drawPins();paint();metro();cmpBar();hash()}
+function render(y){cancelAnimationFrame(G.raf);top();tabTxt();side(y);drawPins();paint();metro();cmpBar();hash()}
 window.VIMAP={state:S,get tiles(){return base},get map(){return map},pick:pick,setMode:setMode,get db(){return DB}};
 })();

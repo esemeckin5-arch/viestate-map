@@ -131,7 +131,15 @@ td.nd,.nd{color:rgba(25,25,25,.6)!important}
 .by b{font-weight:500;display:block}.by span{color:var(--mute)}
 .legend p{margin:6px 0 0;font-size:12px}
 .legend{background:#fff;border-radius:4px;box-shadow:0 2px 5px rgba(0,0,0,.2)}
-.legend{position:absolute;left:12px;bottom:26px;z-index:500;padding:11px 14px;font-size:12px;max-width:210px}
+.legend{padding:11px 14px;font-size:12px;max-width:210px}
+/* закладка легенды: такая же, как у панели на телефоне, но меньше */
+.leg{--b:26px;position:absolute;left:12px;bottom:var(--b);z-index:500;transition:transform .24s ease}.mapwrap{overflow:hidden}
+.ltab{display:block;position:relative;left:10px;width:40px;height:22px;border-radius:5px 5px 0 0;background:#fff;box-shadow:0 -2px 4px rgba(0,0,0,.1)}
+.ltab::after{content:"";position:absolute;inset:-11px -10px 0}
+.ltab::before{content:"";position:absolute;left:50%;top:50%;width:7px;height:11px;margin:-5px 0 0 -3px;background:var(--chev) center/contain no-repeat;rotate:90deg;transition:rotate .24s,translate .24s}
+.ltab i{position:absolute;left:7px;right:7px;bottom:3px;height:3px;border-radius:2px;opacity:0;transition:opacity .24s}
+[data-legend] .leg{transform:translateY(calc(100% - 22px + var(--b)))}[data-legend] .legend{visibility:hidden;transition:visibility 0s .24s}
+[data-legend] .ltab::before{rotate:-90deg;translate:0 -3px}[data-legend] .ltab i{opacity:.85}
 .legend b{font-weight:700;display:block;margin-bottom:5px;opacity:.7}
 .legend div{display:flex;align-items:center;gap:8px;line-height:1.65;font-variant-numeric:tabular-nums}
 .legend i{width:18px;height:11px;border-radius:2px;flex:none;opacity:.85}
@@ -195,7 +203,7 @@ dialog::backdrop{background:rgba(251,250,246,.75)}
  .top{padding:8px 16px;gap:8px;display:flex;justify-content:space-between}.lead{display:none}.seg{gap:6px}.seg button{padding:10px 4px}
  .mode button{padding:8px 16px;font-size:15px}.lang button{padding:10px 8px}
  .side{padding:18px 16px 32px}.obj .im{height:224px}
- .legend{font-size:11.5px;padding:8px 11px;left:8px;bottom:22px}.legend div{line-height:1.5}.legend i{width:14px;height:9px}
+ .legend{font-size:11.5px;padding:8px 11px}.leg{--b:22px;left:8px}.legend div{line-height:1.5}.legend i{width:14px;height:9px}
  .leaflet-control-zoom{display:none}
  .cmpbar{bottom:auto;top:8px;left:8px;transform:none}
  /* закладка справа над панелью */
@@ -211,4 +219,4 @@ dialog::backdrop{background:rgba(251,250,246,.75)}
  #map .leaflet-bottom.leaflet-right{right:76px}.cmp{padding:18px 16px}
 }
 @media(prefers-reduced-motion:no-preference){.bar i{transition:width .25s}.obj{transition:box-shadow .2s}}
-@media(prefers-reduced-motion:reduce){.panel,.tab::before,[data-panel=off] .side{transition:none}}
+@media(prefers-reduced-motion:reduce){.panel,.tab::before,[data-panel=off] .side,.leg,.ltab::before,.ltab i,[data-legend] .legend{transition:none}}
