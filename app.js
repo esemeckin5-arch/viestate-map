@@ -233,10 +233,26 @@ function pick(id,stay){
  if(S.d&&off()&&$('.tab').offsetWidth){render();panel(true,go)}else if($('#app').dataset.mode!==S.mode){render();go()}else{go();render(0)}}
 
 /* панель */
-function range(k,label,max,step,min){var v=S[k]||max;return'<label class="w"><span class="lbl">'+label+': <b id="o_'+k+'">'+rangeTxt(k)+'</b></span><input type="range" data-k="'+k+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+v+'" style="--p:'+part(v,min,max)+'"></label>'}
+function range(k,label,max,step,min){var v=S[k]||max;return'<label class="w"><span class="lbl">'+label+': <b id="o_'+k+'">'+rangeTxt(k)+'</b></span>'+slide('data-k="'+k+'"',v,min,max,step)+'</label>'}
+function slide(a,v,min,max,step){return'<span class="sl"><input type="range" '+a+' min="'+min+'" max="'+max+'" step="'+step+'" value="'+v+'" style="--p:'+part(v,min,max)+'"></span>'}
+/* ползунок под пальцем. Кружок ловится и рядом с ним, по дорожке можно просто нажать. Пока его тянут, страница стоит; движение
+   вверх или вниз мимо кружка листает панель. У края экрана телефон принимает палец за жест «назад», поэтому там касание забираем сразу */
+function finger(w){
+ var r=w.firstChild,K=HOVER?18:28,g=-1,x,y,d;
+ function put(X){var b=r.getBoundingClientRect(),o=r.value;r.value=+r.min+Math.max(0,Math.min(1,(X-b.left-K/2)/(b.width-K)))*(r.max-r.min);if(r.value!==o)r.dispatchEvent(new Event('input',{bubbles:true}))}
+ function on(e,f){w.addEventListener(e,f,{passive:false})}
+ on('touchstart',function(e){
+  if(e.touches.length>1)return;
+  var b=r.getBoundingClientRect(),t=e.touches[0];x=t.clientX;y=t.clientY;d=x-b.left-K/2-part(r.value,r.min,r.max)*(b.width-K);
+  if(Math.abs(d)>36)d=0;g=d||x<36||x>innerWidth-36?1:0;if(g){e.preventDefault();w.classList.add('on')}});
+ on('touchmove',function(e){
+  var t=e.touches[0],a=Math.abs(t.clientX-x),b=Math.abs(t.clientY-y);if(!g&&(a>3||b>3)){g=a>b?1:-1;if(g>0)w.classList.add('on')}
+  if(g>0){e.preventDefault();if(a>2||d===0)put(t.clientX-d)}});
+ on('touchend',function(e){if(g>=0){e.preventDefault();if(!g)put(x)}g=-1;w.classList.remove('on')});
+ on('touchcancel',function(){g=-1;w.classList.remove('on')})}
 function budBox(){
  var T=t(),k=budK(),b=BUD[k],v=k&&S.bud[k];if(!k)return'';
- return'<div class="sec reg bud"><label class="cap" for="bud">'+(k==='rent'?T.capBm:T.capB)+'</label><div class="bf"><input id="bud" data-k="bud" inputmode="numeric" autocomplete="off" placeholder="'+T.budP+'" value="'+(v?nf(v):'')+'"><button data-a="budx" aria-label="'+T.budC+'"'+(v?'':' hidden')+'>×</button></div><input type="range" id="budr" data-k="budr" aria-label="'+(k==='rent'?T.capBm:T.capB)+'" min="'+b[0]+'" max="'+b[1]+'" step="'+b[2]+'" value="'+v+'" style="--p:'+part(v,b[0],b[1])+'"></div>'}
+ return'<div class="sec reg bud"><label class="cap" for="bud">'+(k==='rent'?T.capBm:T.capB)+'</label><div class="bf"><input id="bud" data-k="bud" inputmode="numeric" autocomplete="off" placeholder="'+T.budP+'" value="'+(v?nf(v):'')+'"><button data-a="budx" aria-label="'+T.budC+'"'+(v?'':' hidden')+'>×</button></div>'+slide('id="budr" data-k="budr" aria-label="'+(k==='rent'?T.capBm:T.capB)+'"',v,b[0],b[1],b[2])+'</div>'}
 function chips(a,arr,names,on){return arr.map(function(k){return'<button class="chip" data-a="'+a+'" data-v="'+k+'" aria-pressed="'+on(k)+'">'+names[k]+'</button>'}).join('')}
 function sel(k,label,opts){return'<label><span class="lbl">'+label+'</span><select data-k="'+k+'"><option value="">'+t().anyF+'</option>'+Object.keys(opts).map(function(o){return'<option value="'+o+'"'+(String(S[k])===o?' selected':'')+'>'+opts[o]+'</option>'}).join('')+'</select></label>'}
 function side(keep){
@@ -244,6 +260,7 @@ function side(keep){
  cancelAnimationFrame(G.r1);clearTimeout(G.r2);var h=S.mode==='agency'?agency():S.d?card(DB.by[S.d]):cityList(),i=y?-1:h.indexOf('<!--2-->');
  s.innerHTML=i<0?h:h.slice(0,i);if(i>0)G.r1=requestAnimationFrame(function(){G.r2=setTimeout(function(){s.insertAdjacentHTML('beforeend',h.slice(i))})});
  s.querySelectorAll('img').forEach(function(i){i.addEventListener('error',function(){var f=i.closest('figure');var p=i.closest('.photo');f.remove();if(!$('figure',p))p.remove()})});
+ s.querySelectorAll('.sl').forEach(finger);
  if(y)s.scrollTop=y;
 }
 /* секция с подписью сверху */
