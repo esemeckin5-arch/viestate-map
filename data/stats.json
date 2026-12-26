@@ -842,8 +842,8 @@
   }
  },
  "local": {
-  "updated": "2026-12-25",
-  "from": "2025-12-25",
+  "updated": "2026-12-26",
+  "from": "2025-12-26",
   "sources": {
    "viestate.gr": 111
   },
@@ -1099,25 +1099,14 @@
     }
    },
    "analipsi-botsari": {
-    "sale": [
-     2639,
-     1
-    ],
+    "sale": null,
     "rent": [
      5.8,
      1
     ],
     "shell": null,
-    "fin": [
-     2639,
-     1
-    ],
-    "cond": {
-     "renov": [
-      2639,
-      1
-     ]
-    }
+    "fin": null,
+    "cond": {}
    },
    "nea-paralia": {
     "sale": null,
@@ -1149,19 +1138,26 @@
    },
    "historic-centre-aristotelous": {
     "sale": [
-     5778,
-     1
+     4003,
+     3
     ],
     "rent": null,
-    "shell": null,
-    "fin": [
-     5778,
+    "shell": [
+     4003,
      1
     ],
+    "fin": [
+     4562,
+     2
+    ],
     "cond": {
-     "renov": [
-      5778,
+     "shell": [
+      4003,
       1
+     ],
+     "renov": [
+      4562,
+      2
      ]
     }
    },
@@ -1201,31 +1197,6 @@
      ]
     }
    },
-   "vardaris": {
-    "sale": [
-     3675,
-     2
-    ],
-    "rent": null,
-    "shell": [
-     4003,
-     1
-    ],
-    "fin": [
-     3347,
-     1
-    ],
-    "cond": {
-     "shell": [
-      4003,
-      1
-     ],
-     "renov": [
-      3347,
-      1
-     ]
-    }
-   },
    "railway-station": {
     "sale": [
      2222,
@@ -1258,6 +1229,24 @@
     "cond": {
      "renov": [
       3333,
+      1
+     ]
+    }
+   },
+   "faliro-ippokratio": {
+    "sale": [
+     2639,
+     1
+    ],
+    "rent": null,
+    "shell": null,
+    "fin": [
+     2639,
+     1
+    ],
+    "cond": {
+     "renov": [
+      2639,
       1
      ]
     }
