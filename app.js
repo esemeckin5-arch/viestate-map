@@ -8,10 +8,10 @@ var Q=new URLSearchParams(location.search),H=new URLSearchParams((HOST.hash.leng
 var lang=[H.get('lang'),Q.get('lang'),up,C.defaultLang,'el'].find(function(l){return LANGS.indexOf(l)>=0});
 var I={
 ru:{addOne:'Добавьте ещё район',bestN:'Точкой отмечено лучшее значение в строке. ',totalD:'Районов',tapD:'Нажмите на район на карте или в списке',tb:{o:'Обзор',p:'Цены',n:'Рядом',a:'Объекты'},share:'Поделиться',copied:'Ссылка скопирована',open:'Открыть объявление',call:'Позвонить',about:'О районе',backL:'К списку объектов',flr:'Этаж',yb:'Год постройки',stt:'Состояние',
-sorts:{'':'По умолчанию',pa:'Сначала дешевле',pd:'Сначала дороже',md:'Сначала просторнее'},sort:'Порядок',here:'В одной точке',objsV:'Объекты Vi.Estate в районе',objsB:'Объекты Vi.Estate до ',objsM:'Показать эти объекты на карте',drop:'Убрать условие',req:'Не нашли подходящее? Оставьте заявку',isNew:'Новое',cut:'Цена снижена',retry:'Повторить',sqmT:'Метров на ',
+sorts:{'':'По умолчанию',pa:'Сначала дешевле',pd:'Сначала дороже',md:'Сначала просторнее'},sortS:{'':'По умолчанию',pa:'Дешевле',pd:'Дороже',md:'Просторнее'},sort:'Порядок',here:'В одной точке',objsV:'Объекты Vi.Estate в районе',objsB:'Объекты Vi.Estate до ',objsM:'Показать эти объекты на карте',drop:'Убрать условие',req:'Не нашли подходящее? Оставьте заявку',isNew:'Новое',cut:'Цена снижена',retry:'Повторить',sqmT:'Метров на ',
 capT:'Тип',capR:'Готовность',capG:'Регион',rdy:{done:'Готовые',uc:'Строится'},noUc:'Строящееся жильё в аренду не сдают',moreP:'Ещё параметры',ind:'Другой показатель',srcP:'Какую цену показывать',noR:'Готовность не указана на сайте у объектов: ',pm:'€/м²',ar:'Площадь',rs:'Спальни',bt:'Ванные',ppmO:'Цена за м²',dt:'Детали',sq:'м²',mp:'На карте',avd:'Средняя цена предложений в районе',city:'Салоники',agency:'Vi.Estate',leadCity:'Районы города: цены и инфраструктура',leadAg:'Объекты агентства Vi.Estate на карте',
 yld:'Доходность',yoy:'Рост цены за год',avg:'Предложения',rd:{s:'Сделки',m:'Сделки, €/м²',mid:'Половина сделок в пределах',old:'Дома старше 25 лет',fresh:'Дома до 10 лет',note:'Медиана по квартирам. В скобках число сделок. Цена взята из договоров и может быть ниже фактической',wide:'Отдельных данных по району мало или нет, показана зона',src:'Министерство финансов Греции, реестр сделок'},shell:'Под отделку',fin:'С отделкой',
-groups:{centre:'Центр',east:'Восток','east-coast':'Восточное побережье',north:'Север',west:'Запад'},find:'Найти район',reset:'Сбросить фильтры',
+groups:{centre:'Центр',east:'Восток','east-coast':'Восточное побережье',north:'Север',west:'Запад'},find:'Найти район',findP:'Например, Тумба',reset:'Сбросить фильтры',
 maxSale:'Цена продажи за м² до',maxRent:'Аренда за м² до',capB:'Мой бюджет',capBm:'Мой бюджет в месяц',budP:'Введите сумму',budL:'Сумма от {n}',budC:'Очистить бюджет',budT:'Сколько метров на ',budH:'На {b} здесь выходит примерно {m}',budN:'Площадь примерная: сумма делится на цену за м² в районе',perM:'за м²',maxPrice:'Цена до',any:'Любая',anyF:'Не важно',purpose:'Для чего',
 tags:{live:'Жить самому',family:'Семья с детьми',students:'Студенты',invest:'Инвестиции',long:'Долгая аренда',short:'Посуточно'},
 near:'Рядом',nearO:{sea:'Море до 1 км',center:'Центр до 3 км',metro:'Метро до 1 км',school:'5+ школ',uni:'Университет'},
@@ -34,11 +34,11 @@ types:{flat:'Квартира',maisonette:'Мезонет',villa:'Вилла',ho
 state:'Состояние',market:'Рынок',prim:'Первичный',sec:'Вторичный',rooms:'Спальни от',found:'Объектов',ask:'–',bnd:'Граница',bs:{mun:'Градостроительная единица мэрии Салоник, ФЕК 199/Δ/2024, на карте слегка сглажена',part:'По градостроительным единицам мэрии и общинам, линия с соседним районом приблизительная',elstat:'По общине, ELSTAT 2021, на карте слегка сглажена',osm:'OpenStreetMap, официальной границы нет',approx:'Приблизительно по улицам, официальной границы нет',hand:'Изменена вручную'},mo:'/мес.',bd:['спальня','спальни','спален'],approx:'Место показано примерно',thess:'Салоники',halk:'Халкидики',
 noGeo:'без точки на карте',km:'км',err:'Не удалось загрузить данные карты. Обновите страницу.',photo:'Фото',approxB:'Границы: мэрия Салоник, ELSTAT 2021, OpenStreetMap. У районов без официальной границы это указано в карточке.',less3:'Нет данных: меньше 3 объектов',less:'меньше',more:'больше'},
 el:{addOne:'Προσθέστε άλλη μία',bestN:'Η κουκκίδα δείχνει την καλύτερη τιμή της γραμμής. ',totalD:'Περιοχές',tapD:'Επιλέξτε περιοχή στον χάρτη ή στη λίστα',tb:{o:'Σύνοψη',p:'Τιμές',n:'Κοντά',a:'Ακίνητα'},share:'Κοινοποίηση',copied:'Ο σύνδεσμος αντιγράφηκε',open:'Δείτε την αγγελία',call:'Κλήση',about:'Η περιοχή',backL:'Στη λίστα ακινήτων',flr:'Όροφος',yb:'Έτος κατασκευής',stt:'Κατάσταση',
-sorts:{'':'Προεπιλογή',pa:'Φθηνότερα πρώτα',pd:'Ακριβότερα πρώτα',md:'Μεγαλύτερα πρώτα'},sort:'Ταξινόμηση',here:'Στο ίδιο σημείο',objsV:'Ακίνητα Vi.Estate στην περιοχή',objsB:'Ακίνητα Vi.Estate έως ',objsM:'Δείτε αυτά τα ακίνητα στον χάρτη',drop:'Αφαίρεση φίλτρου',req:'Δεν βρήκατε αυτό που ψάχνετε; Στείλτε μας τη ζήτησή σας',isNew:'Νέο',cut:'Μείωση τιμής',retry:'Δοκιμάστε ξανά',sqmT:'Τ.μ. με ',
+sorts:{'':'Προεπιλογή',pa:'Φθηνότερα πρώτα',pd:'Ακριβότερα πρώτα',md:'Μεγαλύτερα πρώτα'},sortS:{'':'Προεπιλογή',pa:'Φθηνότερα',pd:'Ακριβότερα',md:'Μεγαλύτερα'},sort:'Ταξινόμηση',here:'Στο ίδιο σημείο',objsV:'Ακίνητα Vi.Estate στην περιοχή',objsB:'Ακίνητα Vi.Estate έως ',objsM:'Δείτε αυτά τα ακίνητα στον χάρτη',drop:'Αφαίρεση φίλτρου',req:'Δεν βρήκατε αυτό που ψάχνετε; Στείλτε μας τη ζήτησή σας',isNew:'Νέο',cut:'Μείωση τιμής',retry:'Δοκιμάστε ξανά',sqmT:'Τ.μ. με ',
 capT:'Τύπος',capR:'Στάδιο κατασκευής',capG:'Περιοχή',rdy:{done:'Έτοιμα',uc:'Υπό κατασκευή'},noUc:'Τα ακίνητα υπό κατασκευή δεν ενοικιάζονται',moreP:'Περισσότερα κριτήρια',ind:'Άλλος δείκτης',srcP:'Ποια τιμή να εμφανίζεται',noR:'Ακίνητα χωρίς δηλωμένη κατάσταση στον ιστότοπο: ',pm:'€/τ.μ.',ar:'Εμβαδόν',rs:'Υπνοδωμάτια',bt:'Μπάνια',ppmO:'Τιμή ανά τ.μ.',dt:'Λεπτομέρειες',sq:'τ.μ.',mp:'Στον χάρτη',avd:'Μέση ζητούμενη τιμή στην περιοχή',city:'Θεσσαλονίκη',agency:'Vi.Estate',leadCity:'Περιοχές της πόλης: τιμές και υποδομές',leadAg:'Τα ακίνητα της Vi.Estate στον χάρτη',
 yld:'Απόδοση',yoy:'Ετήσια μεταβολή τιμής',avg:'Ζητούμενες',rd:{s:'Συναλλαγές',m:'Συναλλαγές, €/τ.μ.',mid:'Εύρος για τις μισές συναλλαγές',old:'Κτίρια άνω των 25 ετών',fresh:'Κτίρια έως 10 ετών',note:'Διάμεση τιμή διαμερισμάτων. Σε παρένθεση το πλήθος συναλλαγών. Η τιμή προέρχεται από τα συμβόλαια και μπορεί να είναι χαμηλότερη από την πραγματική',wide:'Δεν υπάρχουν αρκετά στοιχεία μόνο για την περιοχή, εμφανίζεται η ζώνη',src:'Υπουργείο Οικονομικών, Μητρώο Αξιών Μεταβιβάσεων Ακινήτων'},shell:'Ημιτελή',fin:'Έτοιμα',
-groups:{centre:'Κέντρο',east:'Ανατολικά','east-coast':'Θερμαϊκός',north:'Βόρεια',west:'Δυτικά'},find:'Βρείτε περιοχή',reset:'Καθαρισμός φίλτρων',
-maxSale:'Τιμή πώλησης ανά τ.μ. έως',maxRent:'Ενοίκιο ανά τ.μ. έως',capB:'Ο προϋπολογισμός μου',capBm:'Ο μηνιαίος προϋπολογισμός μου',budP:'Γράψτε ένα ποσό',budL:'Ποσό από {n}',budC:'Καθαρισμός ποσού',budT:'Πόσα τ.μ. με ',budH:'Με {b} βρίσκετε εδώ περίπου {m}',budN:'Το εμβαδόν είναι ενδεικτικό: το ποσό διά την τιμή ανά τ.μ. της περιοχής',perM:'ανά τ.μ.',maxPrice:'Τιμή έως',any:'Χωρίς όριο',anyF:'Όλα',purpose:'Σκοπός',
+groups:{centre:'Κέντρο',east:'Ανατολικά','east-coast':'Θερμαϊκός',north:'Βόρεια',west:'Δυτικά'},find:'Βρείτε περιοχή',findP:'π.χ. Τούμπα',reset:'Καθαρισμός φίλτρων',
+maxSale:'Τιμή πώλησης ανά τ.μ. έως',maxRent:'Ενοίκιο ανά τ.μ. έως',capB:'Ο προϋπολογισμός μου',capBm:'Ο μηνιαίος προϋπολογισμός μου',budP:'Γράψτε ένα ποσό',budL:'Ελάχιστο ποσό: {n}',budC:'Καθαρισμός ποσού',budT:'Πόσα τ.μ. με ',budH:'Με {b} βρίσκετε εδώ περίπου {m}',budN:'Το εμβαδόν είναι ενδεικτικό: το ποσό διά την τιμή ανά τ.μ. της περιοχής',perM:'ανά τ.μ.',maxPrice:'Τιμή έως',any:'Χωρίς όριο',anyF:'Όλα',purpose:'Σκοπός',
 tags:{live:'Ιδιοκατοίκηση',family:'Οικογένεια',students:'Φοιτητές',invest:'Επένδυση',long:'Μακροχρόνια',short:'Βραχυχρόνια'},
 near:'Κοντά σε',nearO:{sea:'Θάλασσα έως 1 χλμ.',center:'Κέντρο έως 3 χλμ.',metro:'Μετρό έως 1 χλμ.',school:'5+ σχολεία',uni:'Πανεπιστήμιο'},
 shown:'Περιοχές που ταιριάζουν',ofn:'από',none:'Δεν βρέθηκαν αποτελέσματα. Δοκιμάστε με λιγότερα φίλτρα.',nd:'Δεν υπάρχουν στοιχεία',
@@ -60,10 +60,10 @@ types:{flat:'Διαμέρισμα',maisonette:'Μεζονέτα',villa:'Βίλα
 state:'Κατάσταση',market:'Παλαιότητα',prim:'Νεόδμητα',sec:'Μεταχειρισμένα',rooms:'Υπνοδωμάτια από',found:'Ακίνητα',ask:'–',bnd:'Όριο',bs:{mun:'Πολεοδομική ενότητα Δήμου Θεσσαλονίκης, ΦΕΚ 199/Δ/2024, ελαφρώς εξομαλυμένο στον χάρτη',part:'Με βάση πολεοδομικές ενότητες και κοινότητες, η γραμμή με τη γειτονική περιοχή είναι κατά προσέγγιση',elstat:'Δημοτικής κοινότητας, ΕΛΣΤΑΤ 2021, ελαφρώς εξομαλυμένο στον χάρτη',osm:'OpenStreetMap, δεν υπάρχει επίσημο όριο',approx:'Κατά προσέγγιση με βάση τους δρόμους, δεν υπάρχει επίσημο όριο',hand:'Τροποποιήθηκε χειροκίνητα'},mo:'/μήνα',bd:['υ/δ'],approx:'Η θέση είναι κατά προσέγγιση',thess:'Θεσσαλονίκη',halk:'Χαλκιδική',
 noGeo:'χωρίς σημείο στον χάρτη',km:'χλμ.',err:'Η φόρτωση των δεδομένων απέτυχε. Ανανεώστε τη σελίδα.',photo:'Φωτογραφία',approxB:'Όρια: Δήμος Θεσσαλονίκης, ΕΛΣΤΑΤ 2021, OpenStreetMap. Όπου δεν υπάρχει επίσημο όριο, αναφέρεται στην καρτέλα.',less3:'Χωρίς στοιχεία: λιγότερα από 3 ακίνητα',less:'κάτω από',more:'πάνω από'},
 en:{addOne:'Add one more',bestN:'A dot marks the best value in each row. ',totalD:'Districts',tapD:'Select a district on the map or in the list',tb:{o:'Overview',p:'Prices',n:'Nearby',a:'Listings'},share:'Share',copied:'Link copied',open:'View listing',call:'Call',about:'About the area',backL:'Back to listings',flr:'Floor',yb:'Year built',stt:'Condition',
-sorts:{'':'Default order',pa:'Cheapest first',pd:'Most expensive first',md:'Largest first'},sort:'Sort by',here:'At the same spot',objsV:'Vi.Estate listings in this district',objsB:'Vi.Estate listings up to ',objsM:'Show these listings on the map',drop:'Remove filter',req:'Didn’t find the right one? Send us a request',isNew:'New',cut:'Price reduced',retry:'Try again',sqmT:'Floor area for ',
+sorts:{'':'Default order',pa:'Cheapest first',pd:'Most expensive first',md:'Largest first'},sortS:{'':'Default order',pa:'Cheapest',pd:'Priciest',md:'Largest'},sort:'Sort by',here:'At the same spot',objsV:'Vi.Estate listings in this district',objsB:'Vi.Estate listings up to ',objsM:'Show these listings on the map',drop:'Remove filter',req:'Didn’t find the right one? Send us a request',isNew:'New',cut:'Price reduced',retry:'Try again',sqmT:'Floor area for ',
 capT:'Type',capR:'Construction status',capG:'Region',rdy:{done:'Ready',uc:'Under construction'},noUc:'Homes under construction are not rented out',moreP:'More options',ind:'Other measure',srcP:'Which sale price to show',noR:'Properties with no status given on the website: ',pm:'€/m²',ar:'Area',rs:'Bedrooms',bt:'Bathrooms',ppmO:'Price per m²',dt:'Details',sq:'m²',mp:'On map',avd:'Average asking price in the district',city:'Thessaloniki',agency:'Vi.Estate',leadCity:'City districts: prices and amenities',leadAg:'Vi.Estate listings on the map',
 yld:'Yield',yoy:'Annual price change',avg:'Asking',rd:{s:'Actual sales',m:'Actual sales, €/m²',mid:'Half of all sales fall within',old:'Buildings over 25 years old',fresh:'Buildings up to 10 years old',note:'Median for apartments. Number of sales in brackets. Prices come from sale contracts and may be below the amount actually paid',wide:'Too little data for this district alone; showing the zone',src:'Greek Ministry of Finance, property transfer registry'},shell:'Unfinished',fin:'Finished',
-groups:{centre:'Centre',east:'East','east-coast':'East coast',north:'North',west:'West'},find:'Find a district',reset:'Clear filters',
+groups:{centre:'Centre',east:'East','east-coast':'East coast',north:'North',west:'West'},find:'Find a district',findP:'e.g. Toumba',reset:'Clear filters',
 maxSale:'Sale price per m² up to',maxRent:'Rent per m² up to',capB:'My budget',capBm:'My monthly budget',budP:'Enter an amount',budL:'Enter {n} or more',budC:'Clear the budget',budT:'Floor area for ',budH:'For {b} you get about {m} here',budN:'Approximate: the amount divided by the price per m² in the district',perM:'per m²',maxPrice:'Price up to',any:'Any',anyF:'Any',purpose:'Purpose',
 tags:{live:'Own home',family:'Family',students:'Students',invest:'Investment',long:'Long let',short:'Short let'},
 near:'Near',nearO:{sea:'Sea within 1 km',center:'Centre within 3 km',metro:'Metro within 1 km',school:'5+ schools',uni:'University'},
@@ -215,6 +215,8 @@ function imgOff(e){var i=e.target,f;if(i.tagName!=='IMG')return;f=i.closest('fig
 function byId(id){return DB.listings.items.concat(DB.city||[]).find(function(o){return String(o.id)===String(id)})}
 /* телефон и планшет стоя: панель снизу, поэтому объект открывается в ней, а не окном поверх карты */
 function small(){return $('.tab').offsetWidth>0}
+/* объект открывается в панели, а не окном на карте: телефон, в том числе на боку, и низкое окно */
+function inside(){return small()||innerHeight<=520}
 /* прокрутить панель так, чтобы e оказался на gap точек ниже её верха */
 function toTop(e,gap){var s=$('.side');s.scrollTop+=e.getBoundingClientRect().top-s.getBoundingClientRect().top-gap}
 /* с клавиатуры: фокус переходит в открытую карточку */
@@ -340,10 +342,11 @@ function budBox(){
  return'<div class="sec reg bud"><label class="cap" for="bud">'+(k==='rent'?T.capBm:T.capB)+'</label><div class="bf"><input id="bud" data-k="bud" inputmode="numeric" autocomplete="off" placeholder="'+T.budP+'" value="'+(v?nf(v):'')+'"><button data-a="budx" aria-label="'+T.budC+'"'+(v?'':' hidden')+'>×</button></div><p class="low" role="status">'+budLow()+'</p>'+slide('id="budr" data-k="budr" aria-label="'+(k==='rent'?T.capBm:T.capB)+'"',v,b[0]-b[2],b[1],b[2])+'</div>'}
 function chips(a,arr,names,on){return arr.map(function(k){return'<button class="chip" data-a="'+a+'" data-v="'+k+'" aria-pressed="'+on(k)+'">'+names[k]+'</button>'}).join('')}
 /* виды недвижимости, которые сейчас есть у агентства */
-function typesIn(){var o={},T=t().types;Object.keys(T).forEach(function(k){if(S.type===k||DB.listings.items.some(function(x){return x.type===k}))o[k]=T[k]});return o}
-function sel(k,label,opts){return'<label><span class="lbl">'+label+'</span><select data-k="'+k+'"><option value="">'+t().anyF+'</option>'+Object.keys(opts).map(function(o){return'<option value="'+o+'"'+(String(S[k])===o?' selected':'')+'>'+opts[o]+'</option>'}).join('')+'</select></label>'}
+/* в списках фильтров только то, что сейчас есть у агентства */
+function present(f,T){var o={};Object.keys(T).forEach(function(k){if(S[f]===k||DB.listings.items.some(function(x){return x[f]===k}))o[k]=T[k]});return o}
+function sel(k,label,opts){return'<label class="s-'+k+'"><span class="lbl">'+label+'</span><select data-k="'+k+'"><option value="">'+t().anyF+'</option>'+Object.keys(opts).map(function(o){return'<option value="'+o+'"'+(String(S[k])===o?' selected':'')+'>'+opts[o]+'</option>'}).join('')+'</select></label>'}
 function side(keep){
- var s=$('.side'),y=keep===0?0:s.scrollTop,fo=$('details.f'),op=S.o&&small()&&byId(S.o),R='.reg:not(.bud) .opts',x=$(R)?$(R).scrollLeft:0,a=document.activeElement,f=s.contains(a)&&a.dataset.a?'[data-a="'+a.dataset.a+'"]'+(a.dataset.v!=null?'[data-v="'+a.dataset.v+'"]':''):'';
+ var s=$('.side'),y=keep===0?0:s.scrollTop,fo=$('details.f'),op=S.o&&inside()&&byId(S.o),R='.reg:not(.bud) .opts',x=$(R)?$(R).scrollLeft:0,a=document.activeElement,f=s.contains(a)&&a.dataset.a?'[data-a="'+a.dataset.a+'"]'+(a.dataset.v!=null?'[data-v="'+a.dataset.v+'"]':''):'';
  if(fo)S.filt=fo.open;
  s.innerHTML=op?objCard(op):S.mode==='agency'?agency():S.d?card(DB.by[S.d]):cityList();
  s.querySelectorAll('.sl').forEach(finger);
@@ -366,7 +369,7 @@ function cityList(){
  var T=t(),src={avg:T.avg,deal:T.rd.s,shell:T.shell,fin:T.fin},ind=['yld','yoy'].filter(has);
  return main3()
  +moreHead()+(ind.length?sec(T.ind,chips('metric',ind,T,function(k){return S.metric===k}),'w'):'')
- +sec(T.srcP,chips('fin',['avg','deal','shell','fin'].filter(function(m){return m==='shell'||m==='fin'||has(m)}),src,function(k){return S.metric==='sale'&&S.fin===k}),'w')+'<label class="w"><span class="lbl">'+t().find+'</span><input type="search" data-k="q" value="'+esc(S.q)+'"></label>'
+ +sec(T.srcP,chips('fin',['avg','deal','shell','fin'].filter(function(m){return m==='shell'||m==='fin'||has(m)}),src,function(k){return S.metric==='sale'&&S.fin===k}),'w')+'<label class="w"><span class="lbl">'+t().find+'</span><input type="search" data-k="q" autocomplete="off" placeholder="'+t().findP+'" value="'+esc(S.q)+'"></label>'
  +range('maxSale',t().maxSale,4000,100,900)+range('maxRent',t().maxRent,16,.5,5.5)
  +sec(T.purpose,chips('tag',Object.keys(T.tags),T.tags,function(k){return S.tags.indexOf(k)>=0}),'w')
  +sec(T.near,chips('near',Object.keys(T.nearO),T.nearO,function(k){return S.near.indexOf(k)>=0}),'w')
@@ -377,12 +380,12 @@ function listCity(){
  return'<p class="cnt"><b>'+(B?t().budT+budSum():ttl())+'</b>'+(a.length<DB.districts.length?t().shown+': '+a.length+' '+t().ofn+' '+DB.districts.length:t().totalD+': '+a.length+'. '+t().tapD)+'</p>'+(B&&bo?'<button class="btn alt go" data-a="budag">'+t().objsB+budSum()+': '+bo+'</button>':'')+(a.length?a.map(function(d){var v=val(d),m=sqms(d);return'<button class="row" data-a="d" data-v="'+d.id+'"><b>'+nm(d)+'</b><span class="v'+(v==null?' nd':'')+'">'+(m!=null?'<small>'+fmt(v,d)+' '+t().perM+'</small><b>'+m2(m)+'</b>':fmt(v,d))+'</span><span class="bar"><i style="width:'+(v>0?(B?m:v)/mx*100:0)+'%;background:'+color(v)+'"></i></span></button>'}).join(''):'<p>'+t().none+'</p><button class="btn alt" data-a="reset">'+t().reset+'</button>')
  +(askOn()?askSrc():'')+'<p class="src">'+(B?t().budN+'. ':'')+(askOn()?t().offer+'. '+(S.metric==='rent'?t().ak.mid+'. ':S.metric==='yld'?t().ak.yN+'. ':''):isReg()?regSrc()+' ':S.metric==='sale'&&S.fin!=='avg'?t().less3+'. '+t().condNote.replace(/\.[^.]*\.$/,'.')+' '+t().upd+' '+dt(DB.listings.updated)+'. ':t().offer+'. '+srcL()+' ')+t().approxB+'</p>';
 }
-function dt(s){var p=String(s).split('-');if(p.length<2)return esc(s);return(p[2]?+p[2]+' ':'')+MON[lang][p[2]?0:1].split(' ')[p[1]-1]+' '+p[0]}
+function dt(s){var p=String(s).split('-');if(p.length<2)return esc(s);return(p[2]?+p[2]+'\u00a0':'')+MON[lang][p[2]?0:1].split(' ')[p[1]-1]+' '+p[0]}
 /* месяцы: с числом и отдельно */
 var MON={ru:['января февраля марта апреля мая июня июля августа сентября октября ноября декабря','январь февраль март апрель май июнь июль август сентябрь октябрь ноябрь декабрь'],
  el:['Ιανουαρίου Φεβρουαρίου Μαρτίου Απριλίου Μαΐου Ιουνίου Ιουλίου Αυγούστου Σεπτεμβρίου Οκτωβρίου Νοεμβρίου Δεκεμβρίου','Ιανουάριος Φεβρουάριος Μάρτιος Απρίλιος Μάιος Ιούνιος Ιούλιος Αύγουστος Σεπτέμβριος Οκτώβριος Νοέμβριος Δεκέμβριος'],
  en:Array(2).fill('January February March April May June July August September October November December')};
-function regSrc(){var r=DB.stats.registry,R=t().rd;return r?R.note+'. '+t().src+': '+ext(r.url,R.src)+', '+dt(r.from)+' – '+dt(r.to)+'.':''}
+function regSrc(){var r=DB.stats.registry,R=t().rd;return r?R.note+'. '+t().src+': '+ext(r.url,R.src)+', '+dt(r.from)+'\u00a0– '+dt(r.to)+'.':''}
 function regRows(d){var g=d.reg,R=t().rd;if(!g)return'';var f=function(l,a){return a?tr(l,eur(a[0])+' ('+nf(a[1])+')'):''};return'<h3>'+t().deals+', '+t().pm+'</h3><table>'+f(R.m.replace(/,.*/,''),g.all)+tr(R.mid,eur(g.mid[0])+'–'+nf(g.mid[1]))+f(R.fresh,g.new)+f(R.old,g.old)+'</table><p class="src">'+(d.st.regWide?R.wide+': '+esc(g.name)+'. ':'')+regSrc()+'</p>'}
 function askOn(){return!!DB.stats.asking&&S.mode==='city'&&(S.metric!=='sale'||S.fin==='avg')}
 /* подпись источника появляется, если он записан в stats.asking.source и включён в config.js */
@@ -428,7 +431,7 @@ p:function(d){
  return(k?'<h3>'+K.cT+', '+T.pm+'</h3><table>'+tr(K.no,eur(k.no))+tr(K.reno,eur(k.reno))+tr(K.neu,eur(k.neu))+tr(K.yT,k.rent.map(function(x){return nf(x*1200/k.avg,1)}).join('–')+pct())+'</table><p class="src">'+K.cN+'. '+askBy('','. ')+K.yT+': '+low(K.yN)+'.</p>':'')
  +'<h3>'+T.calc+'</h3><div class="box pad"><label><span class="lbl">'+T.m2+'</span><input type="number" inputmode="numeric" min="10" max="1000" data-k="m2" value="'+S.m2+'"></label><table id="calc">'+calc(d)+'</table></div>'+(k&&(CR!=='off'||d.f_deal.v)?'<p class="src">'+(askBy('',d.f_deal.v?'; ':'.'))+(d.f_deal.v?T.rd.s+': '+T.rd.src+'.':'')+'</p>':'')
  +regRows(d)+(!k&&(d.sale||d.rent)?'<p class="src">'+T.offer+': n = '+(d.sale?d.loc.sale[1]:d.loc.rent[1])+'. '+srcL()+'</p>':'')
- +'<h3>'+T.byCond+(k?', Vi.Estate':'')+'</h3><table>'+(k&&d.loc?(d.loc.sale?tr(K.vs,eur(d.loc.sale[0])+' ('+d.loc.sale[1]+')'):'')+(d.loc.rent?tr(K.vr,eur(d.loc.rent[0],1)+' ('+d.loc.rent[1]+')'):''):'')+condRows(d)+'</table><p class="src">'+T.condNote+' '+srcL()+'</p>'
+ +'<h3>'+T.byCond+(k?', Vi.Estate':'')+'</h3>'+(d.obj.length||!k?'<table>'+(k&&d.loc?(d.loc.sale?tr(K.vs,eur(d.loc.sale[0])+' ('+d.loc.sale[1]+')'):'')+(d.loc.rent?tr(K.vr,eur(d.loc.rent[0],1)+' ('+d.loc.rent[1]+')'):''):'')+condRows(d)+'</table><p class="src">'+T.condNote+' '+srcL()+'</p>':'<p>'+T.noObj+'</p>')
  +(d.rng?'<h3>'+T.range+', '+T.pm+'</h3><table>'+tr(T.newR,rg(d.rng.new))+tr(T.oldR,rg(d.rng.old))+tr(T.rentNew,rg(d.rng.rnew,1))+tr(T.rentOld,rg(d.rng.rold,1))+'</table><p class="src">'+T.src+': '+ext(st.ranges.url,esc(st.ranges.source))+', '+dt(st.ranges.period)+'.</p>':'')
  +(de||!d.reg?'<h3>'+T.deals+(d.reg?', REMAX':'')+', '+T.pm+'</h3><table>'+(de?tr(T.dNew,eur(de[0]))+tr(T.dOld,eur(de[1])):tr(T.deals,T.nd,1))+'</table>':'')+(de?'<p class="src">'+cap(T.dealsBelt[d.st.belt])+'. '+T.src+': '+ext(st.deals.url,esc(st.deals.source))+', '+esc(st.deals.period)+'.</p>':'')
  +'<h3>'+T.str+'</h3><table>'+tr(T.adr,eur(st.str.adr))+tr(T.occ,nf(st.str.occ,1)+pct())+tr(T.yr,eur(st.str.year))+'</table><p class="src">'+T.strCity+'. '+T.src+': '+ext(st.str.url,esc(st.str.source))+', '+span(st.str.period)+'.</p>'},
@@ -442,7 +445,7 @@ a:function(d){
  var T=t(),n=d.obj.length;
  return(n?'<button class="btn" data-a="dist" data-v="'+d.id+'">'+T.objsM+'</button><div class="cards">'+d.obj.map(obj).join('')+'</div>':'<p>'+T.noObj+'</p>')+'<button class="btn alt" data-a="allag">'+T.allAg+'</button>'+reqLink()}};
 /* период вида 2025-12 – 2026-11 словами */
-function span(s){var a=String(s).split(/\s*[–—]\s*/);return a.length===2&&a.every(function(x){return/^\d{4}-\d\d$/.test(x)})?dt(a[0])+' – '+dt(a[1]):esc(s)}
+function span(s){var a=String(s).split(/\s*[–—]\s*/);return a.length===2&&a.every(function(x){return/^\d{4}-\d\d$/.test(x)})?dt(a[0])+'\u00a0– '+dt(a[1]):esc(s)}
 function reqLink(){var l=C.request&&C.request[lang];return l?'<p class="req">'+ext((C.site||'')+l,t().req)+'</p>':''}
 var LINK={ru:'/ru/nedvizhimost/',el:'/el/akinito/',en:'/en/propertyDetails/'};
 function url(o){return o.city?esc(httpUrl(o.url)):(C.site||'https://www.viestate.gr')+LINK[lang]+(+o.id)}
@@ -478,16 +481,16 @@ function agency(){
  var T=t();
  return main3()
  +moreHead()+(S.deal==='rent'?range('maxP',T.maxPrice,2000,50,500):range('maxP',T.maxPrice,1200000,10000,80000))
- +sel('type',T.type,typesIn())+sel('cond',T.state,T.cond)+sel('market',T.market,{prim:T.prim,sec:T.sec})+sel('rooms',T.rooms,{1:'1',2:'2',3:'3',4:'4'})
+ +sel('type',T.type,present('type',T.types))+sel('rooms',T.rooms,{1:'1',2:'2',3:'3',4:'4'})+sel('cond',T.state,present('cond',T.cond))+sel('market',T.market,{prim:T.prim,sec:T.sec})
  +'<button class="link w" data-a="reset">'+T.reset+'</button></div></details><div id="list">'+listAg()+'</div>';
 }
 var SORT={pa:function(a,b){return(a.price||1e12)-(b.price||1e12)},pd:function(a,b){return b.price-a.price},md:function(a,b){return b.m2-a.m2}};
 function listAg(){
- var T=t(),I=DB.listings.items,a=I.filter(function(o){return S.at?S.at.indexOf(o.id)>=0:mObj(o)}),q=S.at?'':S.ready,nr=0,x=function(k,l){return'<button class="act" data-a="drop" data-v="'+k+'" title="'+T.drop+'">'+l+'<i>×</i></button>'};
+ var tight=$('.side').clientWidth<460,T=t(),I=DB.listings.items,a=I.filter(function(o){return S.at?S.at.indexOf(o.id)>=0:mObj(o)}),q=S.at?'':S.ready,nr=0,x=function(k,l){return'<button class="act" data-a="drop" data-v="'+k+'" title="'+T.drop+'">'+l+'<i>×</i></button>'};
  if(q){S.ready='';nr=I.filter(function(o){return mObj(o)&&!rdy(o)}).length;S.ready=q}
  if(S.sort)a=a.slice().sort(SORT[S.sort]);
  var ch=(S.dist?x('dist',esc(DB.by[S.dist].name[lang])):'')+(S.at?x('at',T.here):'')+(S.maxP?x('maxP',T.maxPrice+' '+eur(S.maxP)):'');
- return'<div class="lh"><p class="cnt"><b>'+(a.length<I.length?T.agT:T.allAg)+'</b>'+T.found+': '+a.length+(a.length<I.length?' '+T.ofn+' '+I.length:'')+', '+T.upd+' '+dt(DB.listings.updated)+'</p>'+(a.length>1?'<label><span class="vh">'+T.sort+'</span><select data-k="sort">'+Object.keys(T.sorts).map(function(k){return'<option value="'+k+'"'+(S.sort===k?' selected':'')+'>'+T.sorts[k]+'</option>'}).join('')+'</select></label>':'')+'</div>'
+ return'<div class="lh"><p class="cnt"><b>'+(a.length<I.length?T.agT:T.allAg)+'</b>'+T.found+': '+a.length+(a.length<I.length?' '+T.ofn+' '+I.length:'')+', '+T.upd+' '+dt(DB.listings.updated)+'</p>'+(a.length>1?'<label><span class="vh">'+T.sort+'</span><select data-k="sort">'+Object.keys(T.sorts).map(function(k){return'<option value="'+k+'"'+(S.sort===k?' selected':'')+'>'+(tight?T.sortS:T.sorts)[k]+'</option>'}).join('')+'</select></label>':'')+'</div>'
  +(ch?'<div class="acs">'+ch+'</div>':'')+(q&&nr?'<p class="src">'+T.noR+nr+'.</p>':'')
  +(a.length?'<div class="cards">'+a.slice(0,S.limit).map(obj).join('')+'</div>'+(a.length>S.limit?'<button class="btn alt" data-a="more">+'+Math.min(30,a.length-S.limit)+'</button>':''):'<p>'+T.none+'</p><button class="btn alt" data-a="reset">'+T.reset+'</button>')+reqLink()}
 
@@ -743,14 +746,14 @@ function init(){
  /* компас: карта не поворачивается, это знак севера */
  map.getContainer().insertAdjacentHTML('beforeend','<svg class="north" viewBox="0 0 38 62" aria-hidden="true"><g><text x="19" y="11"></text><circle cx="19" cy="42" r="13"/><path d="M19 16V60M19 16 26.5 52.6 19 47Z"/></g></svg>');
  var nn=$('.north');nn.insertBefore(nn.firstChild.cloneNode(true),nn.firstChild);
- map.on('popupopen popupclose',function(e){var on=e.type==='popupopen';map.getContainer().classList.toggle('pp',on);if(!on&&e.popup===G.pop&&S.o&&!small()){S.o=0;pinOn();unhist()}});
+ map.on('popupopen popupclose',function(e){var on=e.type==='popupopen';map.getContainer().classList.toggle('pp',on);if(!on&&e.popup===G.pop&&S.o&&!inside()){S.o=0;pinOn();unhist()}});
  labInit();metroInit();pins=L.layerGroup().addTo(map);
  map.on('click',function(e){var d=over(e);if(d)pick(d.id,1)});
  if(HOVER)map.on('mousemove',function(e){if(!run.on)hover(map.dragging.moving()?null:over(e),e.latlng)}).on('mouseout',function(){hover(null)});
  var hid;document.addEventListener('visibilitychange',function(){if(document.hidden)hid=Date.now();else if(hid&&Date.now()-hid>60000)base.redo()}); /* после сна видеокарта могла забыть картинки */
  map.on('zoomend',function(){cancelAnimationFrame(G.raf);G.raf=requestAnimationFrame(function(){labels();metro()})});
  var o0=S.mode==='agency'&&byId(H.get('o'));if(S.d&&S.mode==='city')pick(S.d,0,1);else{S.mode==='city'?fit():fitObj();render();if(o0&&o0.lat){map.setView([o0.lat,o0.lon],15,{animate:false});openObj(o0,1)}}
- var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){map.invalidateSize();minZ();var m=small();if(G.sm!==m){G.sm=m;var o=S.o&&byId(S.o);if(o){if(m){S.o=0;map.closePopup();S.o=o.id}else side(0);openObj(o,1)}}},120)});G.sm=small();
+ var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){map.invalidateSize();minZ();var m=inside(),o=S.o&&byId(S.o);if(G.sm!==m){G.sm=m;if(o){if(m){S.o=0;map.closePopup();S.o=o.id}else side(0);openObj(o,1)}}else if(o&&m)seePin(o)},120)});G.sm=inside();
 }
 /* дальше этого масштаба на экран попал бы край данных */
 function minZ(){map.setMinZoom(Math.max(8,map.getBoundsZoom(BB,true)))}
@@ -761,6 +764,7 @@ function fit(){var a=DB.districts.filter(match);if(!a.length)return;if(S.group||
 /* районы (один из списка или весь регион): показать целиком и по возможности так, чтобы контур и подпись не попали под легенду, кнопки и компас.
    Пробуем места ближе к середине, потом чуть мельче; если нигде не выходит, просто по центру */
 function fitD(a){
+ legend(); /* размер легенды зависит от режима, а при открытии по ссылке она ещё пустая */
  var b=L.latLngBounds([]),n=small()?22:40,step=HOVER?.5:.1,sz=map.getSize(),o=map.getContainer().getBoundingClientRect(),
  bad=['.leg','.tab','.north','.leaflet-control-zoom'].map(function(q){var e=$(q),r=e&&e.getBoundingClientRect();return r&&r.width?[r.left-o.left-8,r.top-o.top-8,r.right-o.left+8,r.bottom-o.top+8]:0}).filter(Boolean),z0;
  a.forEach(function(d){b.extend(dl[d.id])});z0=Math.min(15,map.getBoundsZoom(b,false,L.point(2*n,2*n)));
@@ -808,7 +812,11 @@ function labInit(){
  TOWN.forEach(function(w){add({ll:w,n:{ru:w[2][0],el:w[2][1],en:w[2][2]}})});
  ruler=document.createElement('canvas').getContext('2d');wide={};
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){wide={};G.lm=G.lk=G.ls='';labels()});
- map.on('zoom viewreset',function(){showPins();labels(1)})}
+ map.on('zoom viewreset',function(){showPins();labels(1)});map.on('moveend resize',under)}
+/* подпись не печатается поверх компаса */
+function under(){
+ var o=map._getMapPanePos(),x=map.getSize().x-50-o.x,y=78-o.y;
+ LB.forEach(function(l){if(l.k<0||!l.p)return;var s=l.s[l.k],a=l.p.x+l.o[0],b=l.p.y+l.o[1],v=a+s.x>x&&a-s.x<x+42&&b-s.y<y&&b+s.y>y-68?'hidden':'';if(l.v!==v)l.el.style.visibility=l.v=v})}
 function labPlan(){
  var B=bud(),T=t(),n=0,k=lang+S.d+'|'+B+(B?S.metric+S.fin:'');if(G.lm===k)return;G.lm=k;
  LB.forEach(function(l){var m=B&&l.d?sqms(l.d):null;l.m=m==null?'':'<i>'+m2(m)+'</i>';n=Math.max(n,m==null?0:nf(m).length)});
@@ -830,9 +838,11 @@ function labPlan(){
 /* live: карта прямо сейчас меняет размер, подписи не сдвигаются вбок, только сокращаются и раскрываются */
 function labels(live){
  labPlan();
- var z=map.getZoom(),city=S.mode==='city',near=city||z>=12,A=near?G.la:G.lb,st=[],pt=function(a){return map.latLngToLayerPoint(a)},
+ var z=map.getZoom(),city=S.mode==='city',near=city||z>=12,A=near?G.la:G.lb,st=[],ln=st,pt=function(a){return map.latLngToLayerPoint(a)},
   pin=(S.pinBox||[]).map(function(b){var p=pt([b[0],b[1]]);return[p.x-b[2],p.y-13,p.x+b[2],p.y+13]});
  if(city&&z>=12)st=MS.map(function(p){var q=pt([p[0],p[1]]);return[q.x-5,q.y-5,q.x+5,q.y+5]});
+ /* вблизи подпись по возможности сходит и с самой линии метро: точки вдоль неё через 7 px */
+ if(city&&!live){ln=st.slice();if(z>=13)ML.forEach(function(L){L.map(function(n){var m=MS.find(function(m){return m[2]===n});return pt([m[0],m[1]])}).forEach(function(b,i,a){if(i)for(var p=a[i-1],n=Math.ceil(p.distanceTo(b)/7),j=1;j<n;j++){var x=p.x+(b.x-p.x)*j/n,y=p.y+(b.y-p.y)*j/n;ln.push([x-2,y-2,x+2,y+2])}})})}
  function hit(a,r,m){for(var i=0;i<a.length;i++){var b=a[i];if(b&&r[0]-m<b[2]&&r[2]+m>b[0]&&r[1]-m<b[3]&&r[3]+m>b[1])return true}return false}
  function at(l,k,o){var s=l.s[k];return[l.p.x-s.x+o[0],l.p.y-s.y+o[1],l.p.x+s.x+o[0],l.p.y+s.y+o[1]]}
  (near?G.lb:G.la).forEach(function(l){l.k=-1});
@@ -841,9 +851,9 @@ function labels(live){
  lay(live);
  if(live&&A.some(function(l,i){return(l.o[0]||l.o[1])&&hit(box.slice(0,i).concat(box.slice(i+1)),box[i],0)}))lay();
  A.forEach(function(l,i){
-  var me=box[i];if(!hit(pin,me,0)&&(live||!hit(st,me,0)))return;box[i]=null;
-  var look=function(k,free){return(live?[l.o]:l.d?OFF:TOFF).find(function(o){var r=at(l,k,o);return!hit(pin,r,0)&&!(free&&hit(st,r,0))&&!hit(box,r,1)&&(live||!l.d||o===OFF[0]||fits(l.d,l.p.x+o[0],l.p.y+o[1],0,0))})},
-   o=look(l.k,1)||look(l.k);while(!o&&l.k){l.k--;o=look(l.k,1)||look(l.k)}
+  var me=box[i];if(!hit(pin,me,0)&&(live||!hit(ln,me,0)))return;box[i]=null;
+  var look=function(k,free){return(live?[l.o]:l.d?OFF:TOFF).find(function(o){var r=at(l,k,o);return!hit(pin,r,0)&&!(free&&hit(free,r,0))&&!hit(box,r,1)&&(live||!l.d||o===OFF[0]||fits(l.d,l.p.x+o[0],l.p.y+o[1],0,0))})},
+   any=function(){return look(l.k,ln)||look(l.k,st)||look(l.k)},o=any();while(!o&&l.k){l.k--;o=any()}
   if(o){l.o=o;box[i]=at(l,l.k,o)}else l.k=-1});
  LB.forEach(function(l){
   if(l.k<0){if(l.c){l.c='';l.el.style.display='none'}return}
@@ -851,7 +861,7 @@ function labels(live){
   if(l.c!==c){if(!l.c)l.el.style.display='';l.el.className=l.c=c}
   var h=s.h+(s.h&&l.m?'<br>':'')+l.m;if(l.t!==h)l.el.innerHTML=l.t=h;
   L.DomUtil.setTransform(l.el,new L.Point(l.p.x+l.o[0],l.p.y+l.o[1]))});
-}
+ if(!live)under()}
 var TOWN=[[40.638,22.944,['Салоники','Θεσσαλονίκη','Thessaloniki']],[40.75,23.066,['Лангадас','Λαγκαδάς','Lagkadas']],[40.503,22.928,['Перея','Περαία','Peraia']],[40.427,22.929,['Эпаноми','Επανομή','Epanomi']],[40.312,23.063,['Неа Калликратия','Νέα Καλλικράτεια','Nea Kallikrateia']],[40.24,23.285,['Неа Муданья','Νέα Μουδανιά','Nea Moudania']],[40.378,23.442,['Полигирос','Πολύγυρος','Polygyros']],[40.223,23.669,['Никити','Νικήτη','Nikiti']],[40.048,23.415,['Кассандрия','Κασσάνδρεια','Kassandreia']],[39.988,23.612,['Пефкохори','Πευκοχώρι','Pefkochori']]];
 function area(d){if(d._a)return d._a;var b=L.latLngBounds(d.ring);return d._a=(b.getNorth()-b.getSouth())*(b.getEast()-b.getWest())}
 function askAttr(){if(!DB.stats.asking||CR==='off')return;var h=t().avg+': '+askLink();if(G.attr===h)return;if(G.attr)map.attributionControl.removeAttribution(G.attr);map.attributionControl.addAttribution(G.attr=h)}
@@ -895,16 +905,18 @@ function pin(c){
  return L.marker([c.la,c.lo],{title:n>1?t().found+': '+n:price(o)+', '+meta(o),icon:L.divIcon({className:'pin'+(n>1?' c':'')+(ag?'':' city')+(n===1&&o.deal==='rent'&&ag?' r':''),html:String(n>1?HOME+n:short(o)),iconSize:null}),zIndexOffset:1000})
  .on('click',function(){if(n===1)return openObj(o);var b=L.latLngBounds(c.o.map(function(x){return[x.lat,x.lon]}));if(map.getZoom()<17&&b.getNorthEast().distanceTo(b.getSouthWest())>25)map.fitBounds(b,{padding:[70,70],maxZoom:17,animate:false});else openMany(c.o)})}
 function pop(ll,o,f){G.pop=L.popup(o).setLatLng(ll).setContent(f());G.pop.f=f;G.pop.openOn(map)}
+/* ценник открытого объекта должен быть на экране */
+function seePin(o){var p=map.latLngToContainerPoint([o.lat,o.lon]),z=map.getSize();if(p.x<30||p.x>z.x-30||p.y<20||p.y>z.y-40)map.panTo([o.lat,o.lon],{animate:false})}
 /* nav: открыт по ссылке или кнопкой «Назад», запись в истории уже есть */
 function openObj(o,nav){
- var had=S.o,low=$('#map').clientHeight<430;
- if(small()){
+ var had=S.o;
+ if(inside()){
   if(!had)G.lt=$('.side').scrollTop;S.o=o.id;side(0);pinOn();
-  var see=function(){var p=map.latLngToContainerPoint([o.lat,o.lon]),z=map.getSize();if(p.x<30||p.x>z.x-30||p.y<20||p.y>z.y-40)map.panTo([o.lat,o.lon],{animate:false})};off()?panel(true,see):see()}
- else{pop([o.lat,o.lon],{offset:[0,-8],maxWidth:270,className:low?'low':''},function(){return obj(o,true)});S.o=o.id;pinOn()}
+  var see=function(){seePin(o)};off()?panel(true,see):see()}
+ else{pop([o.lat,o.lon],{offset:[0,-8],maxWidth:270},function(){return obj(o,true)});S.o=o.id;pinOn()}
  hash(!nav&&!had)}
 function closeObj(nav){
- if(!S.o)return;if(!small())return map.closePopup();
+ if(!S.o)return;if(!inside())return map.closePopup();
  S.o=0;side(0);if(G.lt)$('.side').scrollTop=G.lt;pinOn();nav?hash():unhist()}
 /* id: объект под курсором в списке; выбранный объект отмечен всегда. Объект внутри группы отмечает всю группу */
 function pinOn(id){
